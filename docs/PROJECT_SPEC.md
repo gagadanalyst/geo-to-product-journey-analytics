@@ -111,17 +111,27 @@ Record missing or unavailable values explicitly rather than fabricating them.
 - Do not overwrite raw observations during parsing or analysis.
 - Keep API credentials in environment variables; never commit secrets.
 
-### Analytical layer
+### Processing layer
 
-- Store processed GEO records and the DuckDB database under collected_geo_data/processed/.
-- Use Python to parse and structure JSONL records.
-- Store processed GEO observations in DuckDB.
+- Use Python in data_pipeline/ to parse, validate and structure JSONL records.
+- Load processed GEO observations into DuckDB under collected_geo_data/processed/.
 - Retain source/run identifiers so analytical rows can be traced to raw observations.
 - Make processing repeatable and handle malformed or incomplete records without silently discarding them.
 
+### Analytics engineering layer
+
+Use dbt Core with the dbt-duckdb adapter. The dbt project will live under analytics_engineering/ and own analytical transformations, tests and model documentation.
+
+Keep the model layers intentionally small:
+- **Staging:** standardize source entities such as responses, mentions and citations.
+- **Intermediate:** combine normalized entities into prompt/platform visibility measures.
+- **Marts:** expose analytical outputs such as platform visibility, citation frequency and visibility by prompt category/run.
+
+Use dbt tests for meaningful key, required-field and relationship checks. Avoid snapshots, complex incremental strategies and orchestration unless a demonstrated requirement justifies them.
+
 ### Initial GEO measures
 
-Provide reproducible SQL for:
+Provide reproducible dbt models/SQL for:
 - Platform/product mention frequency.
 - Citation frequency and cited-domain/source patterns.
 - Competitor presence.
@@ -162,11 +172,11 @@ The initial analysis should answer:
 7. Is any AI referral traffic identifiable in GA4, and what engagement is observable for that traffic?
 8. What are the data limitations and what should be tested next?
 
-A separate dashboard is not required. SQL outputs, concise tables and written findings are sufficient.
+A separate dashboard is not required. dbt models/SQL outputs, concise tables and written findings are sufficient.
 
 ## 8. Quality and acceptance criteria
 
-### Website
+### Product
 - [ ] The site builds and deploys successfully to GitHub Pages.
 - [ ] All four platform profiles are available.
 - [ ] Capability selection and comparison work.
@@ -186,7 +196,7 @@ A separate dashboard is not required. SQL outputs, concise tables and written fi
 - [ ] API failures and incomplete responses are recorded.
 - [ ] Python processing creates queryable DuckDB records.
 - [ ] Processed records can be traced to raw observations.
-- [ ] SQL measures are reproducible and their counting units are documented.
+- [ ] dbt models produce reproducible analytical measures and meaningful tests pass.
 
 ### Documentation
 - [ ] Setup and execution instructions are present.
@@ -197,10 +207,11 @@ A separate dashboard is not required. SQL outputs, concise tables and written fi
 ## 9. Constraints and exclusions
 
 - Initial effort cap: 30 hours.
-- Astro + JavaScript website, hosted on GitHub Pages.
+- Astro + JavaScript product, hosted on GitHub Pages.
 - GA4 for product analytics; BigQuery deferred.
 - Gemini API as the initial GEO provider.
-- JSONL raw storage and DuckDB analytical storage.
+- Python processing, JSONL raw storage and DuckDB analytical storage.
+- dbt Core + dbt-duckdb for analytical transformations.
 - No custom backend, authentication, user accounts or database server.
 - No standalone dashboard in the initial MVP.
 - Prefer free/existing service tiers, subject to current terms and quotas.
