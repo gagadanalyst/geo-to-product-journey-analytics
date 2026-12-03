@@ -1,2 +1,2 @@
 # geo-to-product-journey-analytics
-geo-to-product-journey-analytics portfolio project
+Measuring generative engine visibility, AI-driven acquisition and downstream product engagement using GEO, GA4 and Python
