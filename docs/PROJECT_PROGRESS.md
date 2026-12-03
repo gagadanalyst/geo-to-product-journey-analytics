@@ -17,8 +17,8 @@
 - [x] Deferred BigQuery and a separate dashboard.
 - [x] Created project goals, execution plan and development specification.
 - [x] Agreed the repository layout, including collected_geo_data/raw/ and collected_geo_data/processed/.
-- [ ] Move project documentation into docs/ and update repository links.
-- [ ] Add the progress/restart record and baseline .gitignore.
+- [x] Move project documentation into docs/ and update repository links.
+- [x] Add the progress/restart record and baseline .gitignore.
 - [ ] Add minimal data-contract examples for website platform data and GEO observations.
 
 ## Current repository layout target
@@ -46,7 +46,7 @@
         ├── PROJECT_SPEC.md
         └── PROJECT_PROGRESS.md
 
-The Astro configuration and application files will be introduced when the Astro setup task begins. src/data/ is for static website platform/capability data. collected_geo_data/ is for GEO prompt-runner outputs and derived analytical data.
+The initial repository scaffold and ignore rules are now present. Astro configuration and application files will be introduced when the Astro setup task begins. src/data/ is for static website platform/capability data. collected_geo_data/ is for GEO prompt-runner outputs and derived analytical data.
 
 ## Decisions to preserve
 
