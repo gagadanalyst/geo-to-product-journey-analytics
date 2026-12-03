@@ -17,8 +17,8 @@ Build the initial **GEO-to-Product Journey Analytics** MVP within a **30-hour ca
 | Collector and processing | Python |
 | Raw observations | JSONL in collected_geo_data/raw/ |
 | Analytical storage | DuckDB in collected_geo_data/processed/ |
-| Analysis and reporting | SQL queries and concise written findings |
-| Quality checks | pytest and Ruff |
+| Analytics transformations | dbt Core + dbt-duckdb |
+| Quality checks | pytest, Ruff and dbt tests |
 
 BigQuery is deferred. No separate dashboard is planned for the MVP.
 
@@ -32,7 +32,7 @@ BigQuery is deferred. No separate dashboard is planned for the MVP.
 | 4 | GA4 setup, event instrumentation and verification | 3.5 |
 | 5 | GEO prompt library and collection protocol | 2.0 |
 | 6 | Gemini API runner, response capture and failure handling | 5.0 |
-| 7 | JSONL processing, DuckDB schema and analytical SQL | 4.0 |
+| 7 | JSONL processing, DuckDB loading and dbt analytical models/tests | 4.0 |
 | 8 | End-to-end QA, findings and documentation | 3.0 |
 |  | Contingency | 3.5 |
 | **Total** |  | **30.0** |
@@ -47,8 +47,8 @@ Hours are estimates and should be tracked against actual effort. Contingency abs
 - Define the GEO observation fields and raw-record format.
 - Create a minimal local development and test workflow.
 
-### 2. Website
-- Build a responsive static Astro site.
+### 2. Product website
+- Build a responsive static Astro site under product/.
 - Present profiles for PostHog, Amplitude, Mixpanel and Pendo.
 - Support capability selection and platform comparison.
 - Show a recommendation based on the selected requirements.
@@ -80,11 +80,13 @@ Hours are estimates and should be tracked against actual effort. Contingency abs
 - Append raw observations to JSONL under collected_geo_data/raw/ rather than overwriting previous runs.
 - Handle API errors, incomplete responses and rate limits explicitly.
 
-### 7. Processing and analysis
-- Parse raw JSONL into structured records using Python.
+### 7. Data processing and analytics engineering
+- Parse raw JSONL into structured records using Python in data_pipeline/.
 - Load processed observations into DuckDB under collected_geo_data/processed/.
 - Retain provenance back to raw records.
-- Write SQL for mention frequency, citation frequency, competitor presence and breakdowns by prompt category/model/run.
+- Use dbt staging, intermediate and mart models for reusable analytical transformations.
+- Add a small number of meaningful dbt tests for keys, required fields and relationships.
+- Produce models for platform visibility, citation frequency and visibility by prompt category/run.
 - Keep GEO observations separate from GA4 reporting.
 
 ### 8. QA and reporting
@@ -115,7 +117,7 @@ Keep changes small and understandable. Avoid speculative abstractions, unnecessa
 - One GEO provider and a fixed prompt set for the first iteration.
 - Public product information and non-sensitive prompts only.
 - GA4 is sufficient for initial website analytics. BigQuery can be reconsidered only if raw event-level SQL, joins with GEO observations or reproducible external analysis becomes necessary.
-- No standalone dashboard in the MVP; use SQL and concise findings.
+- No standalone dashboard in the MVP; use dbt models/SQL and concise findings.
 
 ## Main risks and responses
 
@@ -135,7 +137,7 @@ Keep changes small and understandable. Avoid speculative abstractions, unnecessa
 - [ ] The fixed prompt set can be run through the Gemini API.
 - [ ] Raw responses and metadata are preserved in JSONL.
 - [ ] Processed GEO records are queryable in DuckDB.
-- [ ] SQL analysis can reproduce basic mention and citation measures.
+- [ ] dbt models and tests reproduce the agreed visibility and citation measures.
 - [ ] Basic GA4 acquisition and engagement analysis is documented.
 - [ ] Tests, setup instructions, limitations and findings are recorded.
 - [ ] Actual effort is tracked against the 30-hour cap.

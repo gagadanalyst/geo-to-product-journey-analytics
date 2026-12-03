@@ -6,8 +6,8 @@
 
 - **Project:** GEO-to-Product Journey Analytics
 - **Current phase:** Phase 1 — planning, repository setup and data contracts
-- **Status:** Project goals, execution plan and specification drafted; repository organization is being established.
-- **Implementation status:** Application and collector implementation have not started.
+- **Status:** Project goals, execution plan, specification and component-level repository scaffold are in place.
+- **Implementation status:** Product, collector, processing and dbt implementation have not started.
 - **Time tracking:** Record actual hours from the start of implementation/setup. Do not infer time spent from commit dates.
 
 ## Completed
@@ -15,20 +15,21 @@
 - [x] Agreed the MVP purpose, scope and success criteria.
 - [x] Locked the initial toolchain: Astro + JavaScript, GitHub Pages, Codex CLI with manual review, GA4, Gemini API, Python, JSONL and DuckDB.
 - [x] Deferred BigQuery and a separate dashboard.
+- [x] Agreed dbt Core + dbt-duckdb for analytical transformations.
+- [x] Agreed the component structure: product, collector, data_pipeline, analytics_engineering, collected_geo_data and docs.
 - [x] Created project goals, execution plan and development specification.
 - [x] Agreed the repository layout, including collected_geo_data/raw/ and collected_geo_data/processed/.
 - [x] Move project documentation into docs/ and update repository links.
 - [x] Add the progress/restart record and baseline .gitignore.
-- [ ] Add minimal data-contract examples for website platform data and GEO observations.
+- [ ] Define the static product platform/capability data contract.
+- [ ] Define the raw GEO JSONL observation contract and processed DuckDB entities.
+- [ ] Configure the dbt project after the data contracts are agreed.
 
-## Current repository layout target
+## Current repository layout
 
     geo-to-product-journey-analytics/
     ├── README.md
-    ├── .gitignore
-    ├── package.json
-    ├── astro.config.mjs
-    ├── src/
+    ├── product/
     │   ├── pages/
     │   ├── components/
     │   └── data/
@@ -36,23 +37,28 @@
     │   ├── prompts/
     │   ├── src/
     │   └── tests/
+    ├── data_pipeline/
+    │   ├── src/
+    │   └── tests/
+    ├── analytics_engineering/
+    │   ├── models/
+    │   │   ├── staging/
+    │   │   ├── intermediate/
+    │   │   └── marts/
+    │   └── tests/
     ├── collected_geo_data/
     │   ├── raw/
     │   └── processed/
-    ├── sql/
     └── docs/
-        ├── PROJECT_GOALS.md
-        ├── PROJECT_EXECUTION_PLAN.md
-        ├── PROJECT_SPEC.md
-        └── PROJECT_PROGRESS.md
 
-The initial repository scaffold and ignore rules are now present. Astro configuration and application files will be introduced when the Astro setup task begins. src/data/ is for static website platform/capability data. collected_geo_data/ is for GEO prompt-runner outputs and derived analytical data.
+Astro configuration and package management will be added when product implementation begins. Configure Astro to use product/ as its source directory. Add dbt project configuration after the analytical data contract is agreed. Keep collected datasets and DuckDB files out of Git.
 
 ## Decisions to preserve
 
 - Four comparison platforms: PostHog, Amplitude, Mixpanel and Pendo.
 - GEO collection starts with Gemini API and approximately 10–12 fixed prompts.
-- GEO raw observations are append-only JSONL; processed observations are stored in DuckDB.
+- Raw GEO observations are append-only JSONL; Python processing loads normalized observations into DuckDB.
+- dbt Core + dbt-duckdb owns analytical SQL transformations, tests and model documentation.
 - Keep GEO observations separate from GA4 visitor analytics.
 - Never equate an AI mention/citation with an impression/click or claim causation for website behaviour.
 - Do not commit API keys, raw collected data or generated DuckDB files.
@@ -95,4 +101,4 @@ Finish the repository organization and baseline ignore rules, then define the tw
 - Static platform/capability records used by the Astro site.
 - GEO prompt-runner JSONL observation records and the corresponding processed DuckDB entities.
 
-Do not start full website or collector implementation until these contracts are agreed.
+Then configure dbt-duckdb against the agreed analytical schema. Do not start full product or collector implementation until the contracts are agreed.
