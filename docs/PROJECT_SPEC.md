@@ -105,6 +105,7 @@ Record missing or unavailable values explicitly rather than fabricating them.
 
 ### Raw layer
 
+- Store GEO prompt-runner outputs under collected_geo_data/raw/.
 - Append full collection results to JSONL.
 - Preserve original response text and metadata.
 - Do not overwrite raw observations during parsing or analysis.
@@ -112,6 +113,7 @@ Record missing or unavailable values explicitly rather than fabricating them.
 
 ### Analytical layer
 
+- Store processed GEO records and the DuckDB database under collected_geo_data/processed/.
 - Use Python to parse and structure JSONL records.
 - Store processed GEO observations in DuckDB.
 - Retain source/run identifiers so analytical rows can be traced to raw observations.
@@ -127,6 +129,12 @@ Provide reproducible SQL for:
 - Results by provider/model and collection run, where applicable.
 
 Define the counting unit clearly (for example, response-level presence versus raw mention count). Avoid mixing those measures.
+
+### Local data and version control
+
+- collected_geo_data/ is reserved for collected GEO prompt-runner data, not website content.
+- Keep collected raw and processed data out of Git by default; preserve only directory placeholders such as .gitkeep where needed.
+- Back up collected data separately. Do not treat Git history as the data backup.
 
 ## 6. Analytical separation and interpretation
 

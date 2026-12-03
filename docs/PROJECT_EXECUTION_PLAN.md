@@ -15,8 +15,8 @@ Build the initial **GEO-to-Product Journey Analytics** MVP within a **30-hour ca
 | Product analytics | Google Analytics 4 (GA4) |
 | GEO collection | Gemini API |
 | Collector and processing | Python |
-| Raw observations | JSONL |
-| Analytical storage | DuckDB |
+| Raw observations | JSONL in collected_geo_data/raw/ |
+| Analytical storage | DuckDB in collected_geo_data/processed/ |
 | Analysis and reporting | SQL queries and concise written findings |
 | Quality checks | pytest and Ruff |
 
@@ -77,12 +77,12 @@ Hours are estimates and should be tracked against actual effort. Contingency abs
 ### 6. Gemini collection
 - Call the Gemini API using an environment-supplied API key.
 - Capture the prompt, provider/model, run timestamp, full response, cited URLs, detected platform mentions, status and available API metadata.
-- Append raw observations to JSONL rather than overwriting previous runs.
+- Append raw observations to JSONL under collected_geo_data/raw/ rather than overwriting previous runs.
 - Handle API errors, incomplete responses and rate limits explicitly.
 
 ### 7. Processing and analysis
 - Parse raw JSONL into structured records using Python.
-- Load processed observations into DuckDB.
+- Load processed observations into DuckDB under collected_geo_data/processed/.
 - Retain provenance back to raw records.
 - Write SQL for mention frequency, citation frequency, competitor presence and breakdowns by prompt category/model/run.
 - Keep GEO observations separate from GA4 reporting.
