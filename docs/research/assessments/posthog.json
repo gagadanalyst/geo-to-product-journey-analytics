@@ -219,7 +219,23 @@
         "https://posthog.com/docs/product-analytics"
       ],
       "unresolved_questions": [],
-      "assessment_date": "2026-12-03"
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Unknown",
+          "evidence_record_ids": [],
+          "note": "Captured API evidence describes creating/reading insights and analytics queries, but does not establish external event or customer data ingestion."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-posthog-apis-001"
+          ],
+          "note": "Analytics queries expose product analytics data through the API."
+        }
+      }
     },
     {
       "capability_id": "data_export",
@@ -237,7 +253,23 @@
       "unresolved_questions": [
         "Which named destinations and usage limits are available?"
       ],
-      "assessment_date": "2026-12-04"
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "not_applicable",
+          "status": "Not Applicable",
+          "evidence_record_ids": [],
+          "note": "Data export is defined as outbound movement only."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-posthog-data-export-destinations-001"
+          ],
+          "note": "Data Pipelines exports events to destinations and HTTP webhooks."
+        }
+      }
     },
     {
       "capability_id": "data_warehouse_integration",
@@ -255,7 +287,25 @@
       "unresolved_questions": [
         "Does PostHog integrate directly with external warehouses, and can it both ingest from and export to them?"
       ],
-      "assessment_date": "2026-12-04"
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Unknown",
+          "evidence_record_ids": [
+            "ev-posthog-warehouse-sync-beta-001"
+          ],
+          "note": "The captured source describes external sources syncing into PostHog’s own beta Warehouse, not integration with an external warehouse. Beta access via the PostHog team is context, not a support-status downgrade."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Unknown",
+          "evidence_record_ids": [
+            "ev-posthog-warehouse-sync-beta-001"
+          ],
+          "note": "The captured source describes PostHog’s internal Warehouse and does not establish export to an external warehouse."
+        }
+      }
     },
     {
       "capability_id": "third_party_data_integration",
@@ -275,7 +325,25 @@
       "unresolved_questions": [
         "Which named destinations and inbound source connectors are currently supported?"
       ],
-      "assessment_date": "2026-12-04"
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-posthog-third-party-inbound-integrations-001"
+          ],
+          "note": "Stripe, HubSpot, Postgres and other external sources sync into PostHog Warehouse."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-posthog-third-party-outbound-destinations-001"
+          ],
+          "note": "Data Pipelines sends events to third-party destinations and custom HTTP endpoints."
+        }
+      }
     }
   ]
 }

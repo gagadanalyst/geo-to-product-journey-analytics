@@ -213,7 +213,26 @@
       "unresolved_questions": [
         "Whether all lower-tier plan entitlements and all supported platform/connector combinations match the currently captured documentation remains to be confirmed."
       ],
-      "assessment_date": "2026-12-04"
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-amplitude-cohorts-api-write-001"
+          ],
+          "note": "Behavioral Cohorts API accepts uploaded and incremental cohort membership updates."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-amplitude-analytics-api-read-001",
+            "ev-amplitude-cohorts-api-write-001"
+          ],
+          "note": "Dashboard REST exposes graph data; Cohorts API lists and exports cohorts."
+        }
+      }
     },
     {
       "capability_id": "data_export",
@@ -233,7 +252,24 @@
       "unresolved_questions": [
         "Whether all lower-tier plan entitlements and all supported platform/connector combinations match the currently captured documentation remains to be confirmed."
       ],
-      "assessment_date": "2026-12-04"
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "not_applicable",
+          "status": "Not Applicable",
+          "evidence_record_ids": [],
+          "note": "Data export is defined as outbound movement only."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-amplitude-export-api-001",
+            "ev-amplitude-snowflake-outbound-export-001"
+          ],
+          "note": "Raw events are available through Export API and recurring/historical Snowflake export."
+        }
+      }
     },
     {
       "capability_id": "data_warehouse_integration",
@@ -251,7 +287,25 @@
         "https://amplitude.com/docs/data/destination-catalog/snowflake"
       ],
       "unresolved_questions": [],
-      "assessment_date": "2026-12-04"
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-amplitude-snowflake-integration-001"
+          ],
+          "note": "Amplitude Data imports events, users, groups and metrics from Snowflake."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-amplitude-snowflake-destination-001"
+          ],
+          "note": "Amplitude Data exports events, merged IDs and supported definitions to Snowflake."
+        }
+      }
     },
     {
       "capability_id": "third_party_data_integration",
@@ -271,7 +325,25 @@
       "unresolved_questions": [
         "Whether all lower-tier plan entitlements and all supported platform/connector combinations match the currently captured documentation remains to be confirmed."
       ],
-      "assessment_date": "2026-12-04"
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-amplitude-segment-inbound-001"
+          ],
+          "note": "Segment forwards external source data into Amplitude; Segment is a separate partner platform."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-amplitude-destination-catalog-outbound-001"
+          ],
+          "note": "Amplitude Data destination catalog documents forwarding data to external systems."
+        }
+      }
     }
   ]
 }

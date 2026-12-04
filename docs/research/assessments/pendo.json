@@ -229,7 +229,26 @@
       "unresolved_questions": [
         "Verify API endpoint/rate limits."
       ],
-      "assessment_date": "2026-12-03"
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-pendo-apis-001"
+          ],
+          "note": "Track Events API sends custom UI and server-side events into Pendo."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Unknown",
+          "evidence_record_ids": [
+            "ev-pendo-apis-001",
+            "ev-pendo-apis-addon-001"
+          ],
+          "note": "The sources mention custom APIs/webhooks and a paid API add-on, but do not establish an API that exposes Pendo product data outbound."
+        }
+      }
     },
     {
       "capability_id": "data_export",
@@ -248,7 +267,24 @@
       "unresolved_questions": [
         "Verify plans, destinations and limits."
       ],
-      "assessment_date": "2026-12-03"
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "not_applicable",
+          "status": "Not Applicable",
+          "evidence_record_ids": [],
+          "note": "Data export is defined as outbound movement only."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-pendo-data-export-001",
+            "ev-pendo-data-export-addon-001"
+          ],
+          "note": "Data Sync sends bulk Pendo event data to cloud storage for downstream use; Data Sync is a paid add-on."
+        }
+      }
     },
     {
       "capability_id": "data_warehouse_integration",
@@ -267,7 +303,25 @@
       "unresolved_questions": [
         "Verify direct connectors/destinations."
       ],
-      "assessment_date": "2026-12-03"
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Unknown",
+          "evidence_record_ids": [],
+          "note": "Captured warehouse evidence documents Pendo data leaving for warehouses, not external warehouse data being imported into Pendo."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-pendo-data-warehouse-integration-001",
+            "ev-pendo-data-warehouse-integration-addon-001",
+            "ev-pendo-data-warehouse-destination-001"
+          ],
+          "note": "Pendo documents outbound Data Destination integrations and explicitly gives sending Pendo data to an external data warehouse as an example. Data Sync also supports bulk export to cloud storage for downstream loading."
+        }
+      }
     },
     {
       "capability_id": "third_party_data_integration",
@@ -286,7 +340,25 @@
       "unresolved_questions": [
         "Verify named connectors and entitlements."
       ],
-      "assessment_date": "2026-12-03"
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-pendo-third-party-data-integration-001"
+          ],
+          "note": "Pendo documents data-source integrations that bring external CRM metadata or product feedback into Pendo."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-pendo-third-party-data-integration-001"
+          ],
+          "note": "Pendo documents data-destination integrations and bi-directional Salesforce synchronization; paid add-on requirements for particular integrations remain separate from status."
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,363 @@
+{
+  "vendor_id": "mixpanel",
+  "vendor_name": "Mixpanel",
+  "assessment_date": "2026-12-03",
+  "capabilities": [
+    {
+      "capability_id": "event_analytics",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Free (up to 1M events/month); Growth; Enterprise",
+      "product_delivery_boundary": "Native Insights",
+      "explanation": "The plan matrix lists Insights and custom events across the plans.",
+      "evidence_record_ids": [
+        "ev-mixpanel-event-analytics-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "funnels",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Available on Free, Growth and Enterprise",
+      "product_delivery_boundary": "Native Funnels report",
+      "explanation": "The matrix lists funnel analysis and Free includes funnels.",
+      "evidence_record_ids": [
+        "ev-mixpanel-funnels-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "retention_analysis",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Available on all three plans",
+      "product_delivery_boundary": "Native Retention report",
+      "explanation": "Retention analysis is explicitly described and listed across plans.",
+      "evidence_record_ids": [
+        "ev-mixpanel-retention-analysis-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "user_segmentation",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Growth and Enterprise list behavioral cohorts; Free allows creation but not saving. Group Analytics is an extra-fee add-on for group-level analysis and group cohort targeting.",
+      "product_delivery_boundary": "Native Mixpanel behavioral cohorts; Group Analytics is a separate paid add-on for account/company-level analysis.",
+      "explanation": "Behavioral cohorts are explicitly available on Growth and Enterprise; Free users can create but not save them. The Group Analytics add-on applies to group-level analysis, not ordinary user cohorts.",
+      "evidence_record_ids": [
+        "ev-mixpanel-cohort-plan-availability-002",
+        "ev-mixpanel-user-segmentation-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [
+        "The cited sources do not specify the full set of cohort filters or cohort sharing permissions."
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "user_journeys",
+      "category_id": "user_behaviour",
+      "status": "Full",
+      "vendor_plan_and_availability": "Available on all plans",
+      "product_delivery_boundary": "Native Flows report",
+      "explanation": "Flows identifies top user paths.",
+      "evidence_record_ids": [
+        "ev-mixpanel-user-journeys-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "session_replay",
+      "category_id": "user_behaviour",
+      "status": "Full",
+      "vendor_plan_and_availability": "Free: 10K session replays/month and 30-day default retention; Growth: up to 500K/month and 30-day default retention; Enterprise: custom volume, with 7–360-day retention available through the Session Replay add-on.",
+      "product_delivery_boundary": "First-party Session Replay integrated with Mixpanel analytics; extended Enterprise retention uses a paid add-on.",
+      "explanation": "Mixpanel documents replaying website and app sessions, event/cohort filters, supported web/mobile/desktop platforms and default privacy masking. Plan limits and the Enterprise retention add-on affect volume/retention, not the presence of replay.",
+      "evidence_record_ids": [
+        "ev-mixpanel-session-replay-001",
+        "ev-mixpanel-session-replay-workflow-001",
+        "ev-mixpanel-session-replay-platforms-001",
+        "ev-mixpanel-session-replay-privacy-001",
+        "ev-mixpanel-session-replay-retention-addon-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/",
+        "https://mixpanel.com/platform/session-replay/"
+      ],
+      "unresolved_questions": [
+        "The sources do not detail plan-specific recording configuration or sampling controls."
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "heatmaps",
+      "category_id": "user_behaviour",
+      "status": "Full",
+      "vendor_plan_and_availability": "Pricing lists heatmaps/clickmaps on Free, Growth and Enterprise; the Session Replay page says heatmaps are included at no extra cost and do not count toward MTUs or billable events.",
+      "product_delivery_boundary": "Mixpanel Heatmaps within the analytics/replay workflow; web-page heatmaps are directly described.",
+      "explanation": "The dedicated page describes visualizing web-page hot spots and dead zones, with heatmaps used alongside replay for investigation. The evidence establishes web heatmap functionality; mobile heatmap availability is not stated.",
+      "evidence_record_ids": [
+        "ev-mixpanel-heatmaps-001",
+        "ev-mixpanel-heatmaps-web-visualization-001",
+        "ev-mixpanel-heatmaps-usage-inclusion-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/",
+        "https://mixpanel.com/platform/session-replay/"
+      ],
+      "unresolved_questions": [
+        "The sources do not specify all mapped interaction types (such as click or scroll maps) or whether heatmaps are available on mobile."
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "ab_testing",
+      "category_id": "experimentation",
+      "status": "Full",
+      "vendor_plan_and_availability": "Free 1K monthly experiment users; Growth 5K included with higher purchase limits; Enterprise custom",
+      "product_delivery_boundary": "Native Experiments",
+      "explanation": "Multi-variant experiments and usage limits are stated.",
+      "evidence_record_ids": [
+        "ev-mixpanel-ab-testing-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [
+        "Verify enterprise usage/add-on details."
+      ],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "feature_flags",
+      "category_id": "experimentation",
+      "status": "Unknown",
+      "vendor_plan_and_availability": "Pricing lists Feature Flags on all plans: Free up to 10 active flags; Growth up to 50 (up to 500 with additional MEU); Enterprise custom. Group cohort targeting is unavailable on Free and included with purchase of Group Analytics on Growth and Enterprise.",
+      "product_delivery_boundary": "Mixpanel Feature Flags are listed in plan materials; operational flag-management behavior is not established by the captured sources.",
+      "explanation": "The pricing matrix establishes feature availability, active-flag limits and cohort-targeting entitlements, but does not establish flag creation, rollout, disable/rollback or the full targeting behavior needed to assess the capability.",
+      "evidence_record_ids": [
+        "ev-mixpanel-feature-flags-001",
+        "ev-mixpanel-feature-flag-cohort-targeting-boundary-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [
+        "Does Mixpanel support flag creation, gradual rollouts, disabling or rollback, and which targeting conditions are supported?"
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "in_app_guidance_onboarding",
+      "category_id": "engagement",
+      "status": "Unknown",
+      "vendor_plan_and_availability": "Not established for native Mixpanel guidance; partner product availability is not stated in the captured pages.",
+      "product_delivery_boundary": "Native Mixpanel tours/guides are not established. UserGuiding and Product Fruits are separate third-party onboarding products with Mixpanel partner listings.",
+      "explanation": "Captured partner pages document third-party tours, walkthroughs and onboarding interactions that can be analyzed in Mixpanel. They do not establish that Mixpanel itself creates or delivers end-user guidance.",
+      "evidence_record_ids": [
+        "ev-mixpanel-userguiding-onboarding-partner-001",
+        "ev-mixpanel-product-fruits-onboarding-partner-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/partners/integrations/userguiding",
+        "https://mixpanel.com/partners/integrations/product-fruits"
+      ],
+      "unresolved_questions": [
+        "Does Mixpanel itself provide end-user product tours, walkthroughs, contextual tooltips or onboarding guides?"
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "surveys_feedback",
+      "category_id": "engagement",
+      "status": "Unknown",
+      "vendor_plan_and_availability": "Not established for native Mixpanel surveys; Sprig and Survicate subscription/plan details are not stated in the captured pages.",
+      "product_delivery_boundary": "Native Mixpanel survey creation is not established. Sprig and Survicate are separate survey/feedback products whose responses can be sent to Mixpanel.",
+      "explanation": "Captured partner pages establish survey collection by Sprig and Survicate and response-data integrations into Mixpanel, but do not establish native Mixpanel survey creation or in-app response collection.",
+      "evidence_record_ids": [
+        "ev-mixpanel-sprig-survey-partner-001",
+        "ev-mixpanel-survicate-survey-partner-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/partners/integrations/sprig",
+        "https://mixpanel.com/partners/integrations/survicate"
+      ],
+      "unresolved_questions": [
+        "Does Mixpanel itself provide survey creation, NPS/CSAT collection or in-app questionnaires?"
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "apis",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "Ingestion/export API on all; Query API Growth/Enterprise",
+      "product_delivery_boundary": "Native APIs",
+      "explanation": "The matrix distinguishes ingestion/export and Query APIs.",
+      "evidence_record_ids": [
+        "ev-mixpanel-apis-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [
+        "Verify endpoints/quotas."
+      ],
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-mixpanel-apis-001"
+          ],
+          "note": "Ingestion API access supports importing historical data into Mixpanel."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-mixpanel-apis-001"
+          ],
+          "note": "Query API returns report data for download/export; Query API access is Growth/Enterprise in the captured pricing matrix."
+        }
+      }
+    },
+    {
+      "capability_id": "data_export",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "Query API paid-plan only; Data Pipelines paid add-on",
+      "product_delivery_boundary": "APIs plus separate Data Pipelines add-on",
+      "explanation": "The matrix describes API export and event/profile export to cloud storage.",
+      "evidence_record_ids": [
+        "ev-mixpanel-data-export-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [
+        "Verify export formats/destinations."
+      ],
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "not_applicable",
+          "status": "Not Applicable",
+          "evidence_record_ids": [],
+          "note": "Data export is defined as outbound movement only."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-mixpanel-data-export-001"
+          ],
+          "note": "API export is listed; Data Pipelines exports events and user profiles to cloud storage as a paid add-on."
+        }
+      }
+    },
+    {
+      "capability_id": "data_warehouse_integration",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "Connectors unavailable on Free; available Growth/Enterprise",
+      "product_delivery_boundary": "First-party warehouse connectors; outbound pipelines add-on",
+      "explanation": "Warehouse import and outbound export are distinct features.",
+      "evidence_record_ids": [
+        "ev-mixpanel-data-warehouse-integration-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/"
+      ],
+      "unresolved_questions": [
+        "Verify supported warehouses and setup."
+      ],
+      "assessment_date": "2026-12-03",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-mixpanel-data-warehouse-integration-001"
+          ],
+          "note": "Warehouse connectors bring warehouse data into Mixpanel; Growth/Enterprise availability is stated."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Unknown",
+          "evidence_record_ids": [
+            "ev-mixpanel-data-warehouse-integration-001"
+          ],
+          "note": "The source documents outbound Data Pipelines to cloud storage, not a warehouse destination. External-warehouse export direction remains unestablished."
+        }
+      }
+    },
+    {
+      "capability_id": "third_party_data_integration",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "Pricing lists integrations (including CDP, DevOps and ETL categories) on Free, Growth and Enterprise. Named partner pages document inbound interaction or survey data flows; partner-specific plan requirements are not stated.",
+      "product_delivery_boundary": "Mixpanel analytics connected through third-party partner integrations. The evidence demonstrates several inbound flows and does not claim a comprehensive connector catalog or outbound coverage.",
+      "explanation": "Pricing lists integration categories across plans, and captured partner pages describe UserGuiding interaction data, Sprig survey responses and Survicate responses flowing into Mixpanel. This establishes third-party data integration without treating partner products as native Mixpanel modules.",
+      "evidence_record_ids": [
+        "ev-mixpanel-third-party-data-integration-001",
+        "ev-mixpanel-partner-directory-process-001",
+        "ev-mixpanel-userguiding-data-flow-001",
+        "ev-mixpanel-product-fruits-data-flow-context-001",
+        "ev-mixpanel-sprig-data-flow-001",
+        "ev-mixpanel-survicate-data-flow-001"
+      ],
+      "source_urls": [
+        "https://mixpanel.com/pricing/",
+        "https://mixpanel.com/partners/integrations",
+        "https://mixpanel.com/partners/integrations/userguiding",
+        "https://mixpanel.com/partners/integrations/product-fruits",
+        "https://mixpanel.com/partners/integrations/sprig",
+        "https://mixpanel.com/partners/integrations/survicate"
+      ],
+      "unresolved_questions": [
+        "Which additional named integrations are operational, in which directions do they move data, and what plan/dependency conditions apply beyond these examples?"
+      ],
+      "assessment_date": "2026-12-04",
+      "directional_assessments": {
+        "inbound": {
+          "applicability": "applicable",
+          "status": "Full",
+          "evidence_record_ids": [
+            "ev-mixpanel-userguiding-data-flow-001",
+            "ev-mixpanel-sprig-data-flow-001",
+            "ev-mixpanel-survicate-data-flow-001"
+          ],
+          "note": "Named partner integrations send onboarding events and survey responses into Mixpanel."
+        },
+        "outbound": {
+          "applicability": "applicable",
+          "status": "Unknown",
+          "evidence_record_ids": [],
+          "note": "Existing third-party integration evidence establishes inbound flows; it does not establish product data flowing from Mixpanel to external integration partners."
+        }
+      }
+    }
+  ]
+}

@@ -3046,3 +3046,464 @@ Pendo `feature_flags` changed from Unknown to Partial. The first-party Novus art
 **Files changed by Task 19:** `docs/research/vendor_sources/amplitude.md`, `docs/research/assessments/amplitude.json`, `docs/research/evidence_records/amplitude.jsonl`, `docs/research/vendor_sources/pendo.md`, `docs/research/assessments/pendo.json`, `docs/research/evidence_records/pendo.jsonl`, and `docs/development/CODEX_TASK_LOG.md`. Pre-existing changes to the vendor README, Mixpanel source inventory/artifacts, shared research workflow and other untracked assessment/evidence files were preserved and were not included. The earlier 2026-12-03 discovery sections in the Amplitude and Pendo source snapshots also remain unstaged; only their Task 19 supplementary sections are staged. Raw captures and extraction JSONL remain local and are not staged.
 
 **Publication:** The seven-file Task 19 assessment change was committed on `main` as `b5a207a3933357a19c768d5b508b0132c6192eec` (`Complete Amplitude and Pendo capability assessments`). `git push origin main` advanced GitHub from `2929c2075179b2b5a649be9024c350872f9c121f` to that commit. A subsequent `git ls-remote origin refs/heads/main` returned `b5a207a3933357a19c768d5b508b0132c6192eec`, verifying publication. This log publication record is being added in a follow-up documentation commit. No branch, pull request, force push, history rewrite, or amendment was used. Raw capture/extraction files were not included. Earlier discovery additions in the Amplitude and Pendo snapshots and unrelated existing README, Mixpanel, and workflow changes remain unstaged and uncommitted.
+
+## Task 20 — Introduce inbound/outbound integration assessments
+
+### Verbatim Task 20 prompt
+
+````text
+# Task 20 — Introduce inbound/outbound integration assessments
+
+## Objective
+
+Introduce a consistent inbound/outbound assessment dimension for integration capabilities across PostHog, Amplitude, Mixpanel, and Pendo.
+
+The project currently has 15 capabilities. Preserve that catalogue.
+
+This task prioritizes the assessment structure, consistency, and methodology. It is not a comprehensive vendor research or evidence-collection exercise.
+
+## Important execution constraints
+
+Only approximately 15% of the monthly Codex usage allowance remains.
+
+Work economically:
+- Inspect only files necessary for this task.
+- Prefer existing evidence and source inventories.
+- Do not repeat research or recapture already captured pages.
+- Do not run broad web searches.
+- Do not refactor unrelated code.
+- Avoid adding dependencies.
+- Keep changes small and reviewable.
+- Do not spend time resolving every Unknown status.
+
+If the task cannot be completed safely within a focused implementation, finish the essential data-model and methodology work, document what remains, and stop.
+
+## Baseline and repository safety
+
+Before editing:
+
+1. Verify Task 19's published baseline. Its final remote commit was `3568244f4ad6a3413c722975d459a83577645297` on `main`.
+2. Inspect the current branch, working tree, and remote state.
+3. Inspect the relevant assessment, evidence schema, methodology, and comparison UI files.
+4. Preserve existing local changes.
+
+Known pre-existing local changes include discovery edits in Amplitude and Pendo source snapshots and unrelated README, Mixpanel, and workflow changes. These must not be discarded, overwritten, or included in this task's commit.
+
+Verify the next task number in `docs/development/CODEX_TASK_LOG.md`.
+
+If the working tree or remote state prevents safe implementation or publication, stop and report the issue.
+
+## Capabilities in scope
+
+Apply directionality to these four existing capabilities for all four vendors:
+
+1. `apis`
+2. `data_export`
+3. `data_warehouse_integration`
+4. `third_party_data_integration`
+
+### Direction definitions
+
+**Inbound:** Data flows from an external system into the assessed product.
+
+Examples:
+- External event or customer data sent through an API.
+- Data imported from an external warehouse.
+- Third-party data supplied to the product.
+
+**Outbound:** Data flows from the assessed product to an external system.
+
+Examples:
+- Product data exposed through an API.
+- Analytics data exported to an external warehouse.
+- Product data delivered to third-party services.
+
+### Applicability
+
+Not every direction applies to every capability.
+
+`data_export` is outbound-only in this comparison. Represent inbound as Not Applicable, not None or Unknown.
+
+For the other three capabilities, assess both directions where meaningful.
+
+## Assessment model
+
+Use the existing statuses:
+
+- Full
+- Partial
+- None
+- Unknown
+
+Each applicable direction receives its own status and evidence references.
+
+Keep the existing overall capability status for compatibility with the current comparison.
+
+Add a documented, consistent rule for deriving or retaining the overall status. At minimum:
+
+- One applicable direction: overall status follows that direction.
+- Both directions Full: overall status can be Full.
+- A meaningful limitation in either direction must remain visible.
+- Unknown evidence must not be silently treated as None or Full.
+- Not Applicable must not count as a failure.
+
+Do not change existing overall assessments merely because directional evidence is missing.
+
+If a directional status cannot be established from existing evidence, use Unknown and document the gap.
+
+Keep plan requirements, beta labels, third-party dependencies, and separate products distinguishable from the support status.
+
+Do not infer inbound support from outbound evidence or vice versa.
+
+## Implementation
+
+### 1. Evidence and assessment structure
+
+Inspect the existing schema and four vendor assessment files.
+
+Make the smallest maintainable change that supports:
+- Directional applicability.
+- Directional status.
+- Direction-specific evidence references.
+- Brief directional notes or limitations.
+- Existing overall status.
+
+Preserve all 15 capabilities for each vendor.
+
+Avoid duplicating evidence records. Reuse existing references when their content genuinely supports the relevant direction.
+
+Do not weaken existing validation rules.
+
+### 2. Reassess the existing evidence
+
+Apply the directional model to all four vendors.
+
+Use existing captured evidence first. Do not assume a capability previously marked Full is Full in both directions.
+
+For each direction:
+- Assign a status only when the evidence supports it.
+- Use Unknown when evidence does not establish the direction.
+- Record concise reasons for Unknown.
+- Preserve existing evidence provenance.
+
+Do not undertake broad new source collection.
+
+### 3. PostHog source leads
+
+Include these official pages in the PostHog source inventory or relevant assessment notes if they are not already recorded:
+
+- https://posthog.com/docs/data-warehouse/warehouse
+- https://posthog.com/docs/data-pipelines/destinations/elt-destinations
+
+Use existing captures if available. Do not recapture them solely for this task.
+
+Distinguish PostHog's internal Data Warehouse from inbound or outbound integration with external warehouses.
+
+The beta label should be recorded as context or a dependency, not automatically treated as Partial.
+
+### 4. Methodology and UI
+
+Update the methodology to explain inbound, outbound, applicability, and directional statuses.
+
+Inspect the existing comparison page.
+
+If a compact directional disclosure can be implemented without significant restructuring, show inbound/outbound status details when users expand one of the four integration capabilities.
+
+Do not redesign the site, add pages, or change the 15-capability catalogue.
+
+If the UI change would consume disproportionate effort, complete the assessment model and methodology and report the UI work as deferred.
+
+## Explicitly out of scope
+
+- Comprehensive new vendor research.
+- Broad recapture of vendor documentation.
+- Resolving every Unknown directional status.
+- Reassessing unrelated capabilities.
+- Changing the existing capability taxonomy.
+- Weighted scoring or vendor rankings.
+- New infrastructure or dependencies.
+- Collector or extractor redesign.
+- Unrelated README or workflow changes.
+
+## Validation
+
+Run the smallest relevant validation set:
+
+1. All four assessment files parse.
+2. Each vendor retains exactly 15 unique capabilities.
+3. Every directional status is valid.
+4. Not Applicable is represented consistently.
+5. Directional evidence references resolve to the correct vendor and capability.
+6. Existing evidence records remain valid.
+7. Run `python scripts/validate_evidence_record_schema.py`.
+8. Run `python -m unittest discover -s collector/tests -v` only if the schema or shared validation code changes.
+9. Run the relevant website build if the UI changes.
+10. Run `git diff --check`.
+11. Review the complete diff and verify unrelated changes are preserved.
+
+Do not weaken tests to make validation pass.
+
+## Task log
+
+Append the complete verbatim task prompt and verified outcomes to `docs/development/CODEX_TASK_LOG.md`.
+
+Preserve chronology and existing entries. Update an existing entry if resuming rather than duplicating it.
+
+Follow the established task-log concurrency and reconciliation rules.
+
+If the exact prompt cannot be recovered during a resume, document that limitation rather than reconstructing it.
+
+## Git and publication
+
+After implementation and validation:
+
+1. Inspect the full working-tree status and diff.
+2. Stage only files intentionally changed for Task 20.
+3. Exclude all known pre-existing changes.
+4. Commit and push to the existing repository and current branch if safe.
+5. Do not force-push, create a branch, or open a PR.
+6. Verify the published remote commit.
+
+If safe publication is not possible, leave all changes intact and explain why.
+
+## Final report
+
+Report:
+- Assessment structure implemented.
+- Directional statuses for the four capabilities across all vendors.
+- Remaining Unknown directions.
+- Methodology and UI changes.
+- Validation results.
+- Files changed.
+- Task-log update.
+- Commit hash and remote verification if published.
+
+Clearly distinguish verified directional support from unresolved evidence gaps.
+````
+
+### Verified Task 20 outcomes — 2026-12-04
+
+**Baseline and repository reconciliation:** Confirmed repository `gagadanalyst/geo-to-product-journey-analytics`, branch `main`, and `origin` remote. At task start the local `HEAD` was `3568244f4ad6a3413c722975d459a83577645297`; `git ls-remote origin refs/heads/main` returned the same commit. Task 19 is the latest task-log entry; Task 20 is the next sequential task and was not already present. The Task N heading is a template. Existing uncommitted README, Mixpanel, Amplitude/Pendo source-snapshot, and research-workflow changes were inspected and preserved. No Task 20 source collection or capture was run.
+
+**Assessment structure:** Added `directional_assessments.inbound` and `.outbound` to the four scoped capabilities in each of the four assessment files. Each direction has `applicability`, `status`, `evidence_record_ids`, and a concise `note`. Overall capability status fields and the 15-capability catalogue were preserved. `data_export.inbound` is consistently `applicability: not_applicable`, `status: Not Applicable`, and has no evidence IDs.
+
+**Directional status matrix (Inbound / Outbound):**
+
+| Vendor | `apis` | `data_export` | `data_warehouse_integration` | `third_party_data_integration` |
+|---|---|---|---|---|
+| PostHog | Unknown / Full | Not Applicable / Full | Unknown / Unknown | Full / Full |
+| Amplitude | Full / Full | Not Applicable / Full | Full / Full | Full / Full |
+| Mixpanel | Full / Full | Not Applicable / Full | Full / Unknown | Full / Unknown |
+| Pendo | Full / Unknown | Not Applicable / Full | Unknown / Full | Full / Full |
+
+Unknowns represent direction-specific gaps in the existing captured records. PostHog's API evidence supports analytics queries out but not external event/customer data ingestion. Its captured Warehouse is PostHog's own beta database, with external sources syncing into it; that does not establish import from or export to an external warehouse. Mixpanel documents warehouse import and separately documents Data Pipelines to cloud storage, but no outbound warehouse destination; its named partner examples establish inbound third-party flows, not outbound partner delivery. Pendo documents Track Events flowing into Pendo, but its general API/webhook material does not establish outbound API data exposure. Data Sync exports bulk event data to cloud storage for subsequent loading into a data lake, warehouse, or BI tool; this does not establish a direct warehouse destination integration or external warehouse data import. Pendo's plan/add-on conditions and PostHog Warehouse beta access remain context and do not reduce support statuses by themselves. Existing overall statuses were not changed merely because a direction remains Unknown.
+
+**Post-task manual evidence review and correction — 2026-12-04:** Review of the captured Pendo integration overview confirmed inbound Data Source integrations, outbound Data Destination integrations, and explicit bidirectional Salesforce synchronization (referenced extracted blocks 3, 7–9, and 13). Pendo's Data Sync documentation confirms bulk event export to cloud storage for subsequent loading into a warehouse or BI tool (referenced extracted blocks 12 and 125), but does not establish a direct warehouse destination. Accordingly, Pendo `data_warehouse_integration` outbound was corrected from Full to Unknown; its inbound Unknown and overall Full statuses were preserved. Pendo `third_party_data_integration` remains Full / Full. Amplitude `apis` remains Full / Full after confirming that the Behavioral Cohorts API documents both read and write cohort operations and the Dashboard REST API returns analytics graph data. No evidence records were added or modified. The correction changes only `docs/research/assessments/pendo.json` and this task-log entry. **Evidence:** No evidence records or source captures were added or modified. Directional references reuse existing evidence records mapped to the same vendor/capability. Four assessment files, each with 15 unique capabilities, are retained. The PostHog source inventory now lists the supplied URLs `https://posthog.com/docs/data-warehouse/warehouse` and `https://posthog.com/docs/data-pipelines/destinations/elt-destinations` as uncaptured research leads; they are not cited as evidence and were not recaptured.
+
+Manual review of the captured Pendo integrations overview confirmed that block [8] explicitly defines Data Destination integrations as outbound and gives an external data warehouse as an example. A separate capability-specific evidence record, `ev-pendo-data-warehouse-destination-001`, was added using that captured source block. Pendo `data_warehouse_integration` outbound is therefore Full; inbound remains Unknown and the overall capability remains Full. The separate Data Sync evidence describes bulk export to cloud storage for downstream loading and is not, by itself, evidence of a direct warehouse destination. Pendo `third_party_data_integration` remains Full / Full, supported by its own capability-mapped evidence. Amplitude `apis` remains Full / Full based on documented read and write API operations.
+
+**Validation:** All four assessment JSON files parse and contain exactly 15 unique capability entries. A focused custom check validated allowed direction statuses, consistent `data_export` inbound Not Applicable representation, and all directional evidence IDs against the corresponding vendor and capability. The existing evidence-record files pass the project schema and cross-field checks; their records were not modified. `python scripts/validate_evidence_record_schema.py` passed. `git diff --check` passed. Collector tests and a website build were not run because neither shared validation code nor UI code changed.
+
+**Task 20 files changed:** `docs/research/assessments/{posthog,amplitude,mixpanel,pendo}.json`, `docs/research/INTEGRATION_DIRECTIONAL_ASSESSMENT_METHOD.md`, `docs/research/vendor_sources/posthog.md`, and this task log. The pre-existing README, Mixpanel evidence/source snapshot, Amplitude/Pendo source snapshots, and untracked `RESEARCH_AND_ASSESSMENT_WORKFLOW.md` were not modified by Task 20.
+
+**Publication:** Not attempted. `docs/research/assessments/mixpanel.json` was already untracked before Task 20 and contains the existing 15-capability Mixpanel assessment. Task 20 adds the required directional dimension to that file, but staging it would also publish the full pre-existing untracked assessment content, which the task explicitly requires excluding. Publishing only the other vendors would leave the four-vendor directional assessment incomplete. All Task 20 changes remain unstaged and intact pending a safe publication baseline or user direction.
+
+## Task 21 — Resolve remaining Mixpanel evidence gaps
+
+**Date:** 2026-12-04<br>
+**Prompt source:** Current Codex conversation; exact prompt retained below.
+**Status:** Completed as a targeted evidence review. The robots-aware collector could not retrieve `docs.mixpanel.com` robots.txt on the first new attempt, so collection stopped and affected unknowns remain unresolved.
+
+### Exact prompt (verbatim)
+
+````text
+# Task 21 — Resolve remaining Mixpanel evidence gaps
+
+## Objective
+
+Investigate five remaining Mixpanel assessment gaps using the supplied official documentation leads and existing captured evidence.
+
+Three overall capability Unknowns:
+1. feature_flags
+2. in_app_guidance_onboarding
+3. surveys_feedback
+
+Two directional Unknowns:
+4. data_warehouse_integration outbound
+5. third_party_data_integration outbound
+
+This is a targeted evidence task, not a full vendor reassessment.
+
+## Sources supplied
+
+1. Surveys and feedback:
+   https://mixpanel.com/partners/integrations/partner/survicate
+
+2. Onboarding:
+   https://docs.mixpanel.com/guides/strategic-playbooks/onboarding-playbook
+
+3. Feature flags:
+   https://docs.mixpanel.com/docs/featureflags
+
+4. Data integrations:
+   https://docs.mixpanel.com/docs/data-pipelines/integrations
+
+## Budget constraint
+
+Approximately 9% of the monthly Codex allowance remains.
+
+- Inspect existing evidence first.
+- Do not repeat completed research.
+- Limit new capture attempts to the four supplied URLs.
+- Do not conduct broad searches or explore unrelated vendor pages.
+- Do not redesign the schema, validator, or UI.
+- Stop if the existing capture mechanism encounters the same blocking problem.
+- Do not introduce an alternate retrieval mechanism, bypass robots.txt, or repeatedly retry blocked pages.
+
+## Repository safety
+
+Inspect the current branch and working tree before editing.
+
+Preserve all existing local and untracked changes. In particular, the Mixpanel assessment was previously untracked and contains existing assessment content. Do not overwrite or discard it.
+
+Do not stage unrelated changes.
+
+Verify the current Task 20 local state and task-log sequence before beginning.
+
+## Assessment questions
+
+### 1. Feature flags
+
+Determine whether Mixpanel provides native feature-flag management.
+
+Look for evidence of:
+- Creating and managing flags.
+- Targeting users or cohorts.
+- Percentage or gradual rollout.
+- Enabling and disabling flags.
+- Runtime evaluation or SDK support.
+- Rollback or release controls, if documented.
+
+Distinguish actual flag functionality from analytics-based targeting or third-party integrations.
+
+Reassess `feature_flags` only if the evidence supports a defensible status.
+
+### 2. In-app guidance and onboarding
+
+Determine whether the onboarding playbook describes:
+- Analysing onboarding funnels and user behaviour; or
+- Delivering onboarding experiences within a user's product.
+
+Only the latter supports the defined capability, which includes tours, walkthroughs, tooltips, welcome guides, and step-by-step contextual guidance.
+
+Do not classify analytics or onboarding strategy advice as in-app guidance functionality.
+
+Do not count third-party products as native Mixpanel functionality.
+
+### 3. Surveys and feedback
+
+Inspect the Survicate partner listing.
+
+Determine whether it establishes:
+- Native Mixpanel survey creation; or
+- A third-party Survicate integration that sends survey responses into Mixpanel.
+
+Keep native functionality and third-party dependency distinct.
+
+Do not change the overall capability status to Full based solely on a partner integration.
+
+### 4. Outbound data warehouse integration
+
+Inspect Data Pipelines documentation for explicit destinations that are external data warehouses.
+
+Distinguish:
+- External warehouse destinations.
+- Cloud storage destinations.
+- Internal Mixpanel storage.
+- Third-party ETL services that may subsequently load data into a warehouse.
+
+Only establish outbound warehouse support when the documented flow actually delivers Mixpanel data to an external warehouse.
+
+### 5. Outbound third-party data integration
+
+Inspect Data Pipelines documentation for explicit outbound integrations to external services.
+
+Distinguish outbound data delivery from inbound sources.
+
+Do not infer outbound support merely because an integration exists or because Mixpanel receives data from a partner.
+
+## Evidence and assessment changes
+
+Use the existing evidence schema and record conventions.
+
+- Preserve existing evidence.
+- Add only necessary evidence records.
+- Preserve source provenance and extraction references.
+- Do not use search snippets as evidence.
+- Do not change unrelated capability assessments.
+- Do not change the directional assessment methodology.
+- Preserve existing overall statuses unless newly captured evidence justifies reassessment.
+
+If a source cannot be captured under the existing robots-aware process, document the failure and leave the corresponding assessment Unknown.
+
+## Validation
+
+Run:
+- Mixpanel assessment JSON parsing.
+- Exactly 15 unique capabilities.
+- Evidence schema and cross-field validation.
+- Evidence-reference resolution.
+- Existing schema validator.
+- `git diff --check`.
+
+Run collector tests only if shared collector or validation code changes, which should not be necessary.
+
+## Task log
+
+Append the exact prompt and verified outcomes to `docs/development/CODEX_TASK_LOG.md`, preserving previous entries and chronology.
+
+## Publication
+
+Do not commit or push automatically.
+
+The Mixpanel assessment's previous untracked state must be resolved before publication. Do not stage the entire file without reviewing its complete contents and provenance.
+
+Report the working-tree state and leave changes intact for manual review if safe publication cannot be established.
+
+## Final report
+
+For each of the five gaps, report:
+- Existing status.
+- Evidence found.
+- Whether the evidence is native, third-party, inbound, or outbound.
+- Recommended status.
+- Remaining uncertainty.
+
+Also report capture failures, validation results, changed files, and task-log completion.
+````
+
+### Verified outcomes
+
+**Starting state and safety:** At start, branch was `main`. Task 20 was the latest numbered entry and Task 21 had no existing entry. The Mixpanel assessment and evidence JSONL were already untracked; the assessment contained all existing 15 capabilities and directional fields. No files were staged. Other pre-existing changes shown by `git status --short` were preserved. Assessment SHA-256 before this task: `625c1f6e3a1043d8e026a1afdf2e72630b8ed4742eb2b08061593c49c8fe16ad`. Evidence JSONL SHA-256 before this task: `264540f15dabb39a872642daa49e51ef87ddc7acea9404c34c44dd11df8d4d80`.
+
+**Existing evidence review:** The supplied Survicate final URL already matches the final URL of the captured official Mixpanel partner listing; it was not recaptured. Existing `ev-mixpanel-survicate-survey-partner-001` describes Survicate as the survey platform and its integration as sending responses to Mixpanel. `ev-mixpanel-survicate-data-flow-001` maps that same data flow to inbound third-party integration. Existing feature-flag records cite the pricing page's Feature Flags label, active-flag limits and cohort-targeting plan entitlements, but no operational flag creation, rollout or runtime evaluation details. Existing UserGuiding and Product Fruits records establish separate third-party onboarding products and inbound interaction data, not native Mixpanel guidance. Existing warehouse evidence describes inbound warehouse connectors and a separate Data Pipelines add-on; the captured plan material does not establish external warehouse destinations. Existing directional assessments correctly leave outbound warehouse integration and outbound third-party integration Unknown.
+
+**Collection:** One new page was attempted: `https://docs.mixpanel.com/guides/strategic-playbooks/onboarding-playbook`. The existing robots-aware probe could not retrieve `docs.mixpanel.com/robots.txt` (DNS resolution failure) before making a page request. Collection stopped immediately; the feature-flags and Data Pipelines URLs were not attempted. The Survicate source was already captured, so it was not retried. Capture metadata is at `/tmp/geo-product-source-pilot/run-20261204T084032.795747Z/`; zero pages were captured and no extraction was run. No alternate retrieval was used.
+
+**Five gap findings and recommended statuses:**
+
+| Gap | Existing status | Evidence and direction | Recommended status | Remaining uncertainty |
+|---|---|---|---|---|
+| `feature_flags` overall | Unknown | Native Mixpanel pricing lists Feature Flags, active-flag limits and cohort targeting; evidence does not document flag operations. | Retain Unknown | Creation/editing, percentage rollout, runtime SDK/evaluation, disable/rollback and release controls remain undocumented in captured evidence. |
+| `in_app_guidance_onboarding` overall | Unknown | UserGuiding and Product Fruits are separate third-party onboarding products; existing records describe their interaction data flowing into Mixpanel. | Retain Unknown | Native Mixpanel tours, walkthroughs, tooltips or guides are not established; onboarding playbook could not be captured. |
+| `surveys_feedback` overall | Unknown | Survicate is a separate survey platform; the existing partner listing says survey responses flow into Mixpanel as events/properties (inbound third-party integration). | Retain Unknown | Native Mixpanel survey authoring and delivery remain unestablished. The partner integration does not make Mixpanel’s overall surveys capability Full. |
+| `data_warehouse_integration` outbound | Unknown (overall capability Full) | Existing evidence establishes warehouse connectors inbound to Mixpanel and separately lists Data Pipelines/cloud-storage export; no external warehouse destination is cited. | Retain outbound Unknown | Whether Data Pipelines directly delivers to an external warehouse, which warehouses, and any ETL/add-on dependency remains unknown. |
+| `third_party_data_integration` outbound | Unknown (overall capability Full) | Existing named partner evidence establishes inbound flows from UserGuiding, Sprig and Survicate; it does not establish Mixpanel-to-service outbound delivery. | Retain outbound Unknown | Outbound destinations and integration direction remain undocumented in captured evidence. |
+
+No overall or directional assessment was changed, and no evidence record was added: existing captured evidence already supports the Survicate finding, while the other official pages were inaccessible or not attempted after the robots failure.
+
+**Validation:** Mixpanel assessment JSON parsed and contains exactly 15 unique capabilities. All Mixpanel evidence records passed the existing schema and cross-field checks; overall and directional evidence IDs resolve to records mapped to the same capability. The existing schema validator passed all 8 embedded examples. `git diff --check` passed. Collector tests were not run because no shared collector or validation code changed. No dependencies were unavailable.
+
+**Files changed by Task 21:** This task log only. The Mixpanel assessment and evidence JSONL hashes remained unchanged; no assessment, evidence, schema, validator, collector, extractor or test file was modified. No other vendor file was changed by this task.
+
+**Working tree and publication:** Existing modifications and untracked files remain intact and unstaged. The Mixpanel assessment remains untracked with its prior assessment content; safe publication cannot be established from the current local state. No file was staged, and no commit or push occurred.
