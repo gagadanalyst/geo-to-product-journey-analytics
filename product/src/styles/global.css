@@ -168,3 +168,55 @@ tbody tr[data-capability-row]:hover > * {
 @media (prefers-reduced-motion: reduce) {
   tbody tr[data-capability-row] > * { transition: none; }
 }
+
+
+/* Give the compared platforms and research scope a clear place in the introduction. */
+.vendor-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 22px;
+  color: var(--ink);
+  font-size: clamp(1.08rem, 2vw, 1.32rem);
+  font-weight: 720;
+  letter-spacing: -.025em;
+}
+.vendor-line span {
+  color: #9aa5b1;
+  font-weight: 450;
+}
+.hero-meta {
+  align-items: center;
+  gap: 10px 22px;
+}
+.scope-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.scope-stat strong {
+  font-size: 1.18rem;
+  font-weight: 760;
+}
+.scope-note {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.site-header nav a {
+  padding: 9px 11px;
+  border-radius: 7px;
+  transition: color .15s ease, background-color .15s ease;
+}
+.site-header nav a:hover {
+  color: var(--ink);
+  background: #f1f4f7;
+}
+@media (max-width: 600px) {
+  .vendor-line { gap: 6px 9px; font-size: 1rem; }
+  .hero-meta { gap: 8px 14px; }
+  .scope-stat strong { font-size: 1.05rem; }
+  .scope-note { font-size: .76rem; }
+  .site-header nav { gap: 4px; }
+  .site-header nav a { padding: 8px; }
+}

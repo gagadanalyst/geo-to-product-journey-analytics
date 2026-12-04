@@ -10,10 +10,13 @@ const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) =>
     <section class="hero page-width">
       <p class="eyebrow">Independent product research</p>
       <h1>Product analytics platforms, compared by capability.</h1>
-      <p class="hero-copy">Compare PostHog, Amplitude, Mixpanel and Pendo across 15 product analytics capabilities. See what each platform supports, where limitations apply, and the evidence behind every assessment.</p>
+      <p class="hero-copy">Compare the platforms against the product analytics requirements that matter to your team. Explore what each supports, where limitations apply, and the evidence behind every assessment.</p>
+      <p class="vendor-line" aria-label="Platforms compared">PostHog <span>·</span> Amplitude <span>·</span> Mixpanel <span>·</span> Pendo</p>
       <div class="hero-meta">
-        <span><strong>4</strong> platforms</span><span><strong>{totalCapabilities}</strong> capabilities</span>
-        <span><strong>{totalAssessments}</strong> assessments</span><span>Research last reviewed {latestDate}</span>
+        <span class="scope-stat"><strong>{totalCapabilities}</strong> product capabilities</span>
+        <span class="scope-stat"><strong>{totalAssessments}</strong> assessments</span>
+        <span class="scope-note">Across 4 platforms</span>
+        <span class="scope-note">Research last reviewed {latestDate}</span>
       </div>
     </section>
 
