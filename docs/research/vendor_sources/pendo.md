@@ -54,6 +54,15 @@ Evidence references use zero-based block indexes from the validated JSONL. All c
 
 The existing pilot notes list [Pendo pricing](https://www.pendo.io/pricing/), [Product Analytics](https://www.pendo.io/product/analytics/), [Paths documentation](https://support.pendo.io/hc/en-us/articles/360049997812-Paths), [Funnel documentation](https://support.pendo.io/hc/en-us/articles/360031863292-Funnels) and [Reporting overview](https://support.pendo.io/hc/en-us/articles/22172817933595-Understand-user-behavior-with-reports). These references were recorded in the pilot notes; this extraction did not surface their destination URLs as standalone link blocks.
 
+## Consolidated discovery starting pages — checked 2026-12-03
+
+- [Pricing and plan comparison](https://www.pendo.io/pricing/) opened at the supplied URL with no redirect observed; it is not part of the historical capture.
+- [Product overview](https://www.pendo.io/) opened at the supplied URL with no redirect observed; it is not part of the historical capture.
+- [Official documentation/help centre](https://support.pendo.io/) redirects to <https://support.pendo.io/hc/en-us>; neither page is part of the historical article capture.
+- [Product tour article](https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo) opened at the supplied URL with no redirect observed and is the historical captured page documented above. This URL check does not add or revise its captured evidence.
+
+These are discovery entry points only. Their listing does not imply that the pages have been newly captured, assessed, or found sufficient for all 15 capabilities.
+
 ## Gaps and ambiguities
 
 - The article is broad and mixes analytics with other named modules. Dedicated product/pricing pages are needed to establish which modules are bundled, separate subscriptions or add-ons.

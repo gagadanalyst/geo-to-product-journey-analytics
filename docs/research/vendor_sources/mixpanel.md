@@ -52,6 +52,15 @@ Evidence references use zero-based block indexes from the validated JSONL. Block
 
 The existing pilot notes list [Session Replay and Heatmaps](https://mixpanel.com/platform/session-replay/) and a [Mixpanel experimentation/feature flags announcement](https://mixpanel.com/blog/mixpanel-experimentation-feature-flags/). The source page itself links to its plan builder and [Startup Program](https://mixpanel.com/startups/) (for example, blocks #0040 and #0090; `link`; main); these are commercial actions rather than technical documentation.
 
+## Consolidated discovery starting pages — checked 2026-12-03
+
+- [Pricing and feature comparison](https://mixpanel.com/pricing/) opened at the supplied URL and is the historical captured page documented above. This check does not add or revise its captured evidence.
+- [Official documentation index](https://docs.mixpanel.com/) redirects to <https://docs.mixpanel.com/docs/what-is-mixpanel>. The redirected page is Mixpanel's official “What is Mixpanel?” documentation page.
+- The supplied [Data Pipelines product URL](https://mixpanel.com/data-pipelines/) could not be opened by the URL verification tool. Whether it redirects or is currently available could not be established. Do not use this unresolved URL as verified evidence.
+- The related official [Data Pipelines documentation](https://docs.mixpanel.com/docs/data-pipelines) opened successfully at that URL and documents the add-on. It is recorded separately; it is not being silently substituted for the unverified product URL.
+
+These are discovery entry points only. The docs root and Data Pipelines documentation have not been added to the historical capture or assessed against the capability catalogue. Listing them does not imply sufficiency for all 15 capabilities.
+
 ## Gaps and ambiguities
 
 - The page does not define feature semantics or implementation details; use dedicated technical documentation before making capability claims beyond the plan matrix.

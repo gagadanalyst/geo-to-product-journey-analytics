@@ -115,3 +115,11 @@ The resumed collection used `collector/src/vendor_page_probe.py`'s existing `cap
 | `posthog_com_docs_data-b50999ec47eb` | [Data management - Docs - PostHog](https://posthog.com/docs/data) | 2026-12-04T07:34:03.676327+00:00 | 200 | 1461672 | 04ecfa49a37418b2fa84a8557d9d544ac51860cf5906c65e1e5994c23eabd6b7 | 35 |
 
 **Capability relevance:** The segmentation article describes exploring segmented users with Product Analytics tools, but does not specify reusable cohort creation. Session Replay documentation details recording, replay, supported web/mobile SDKs, timelines and privacy controls. The Heatmaps page describes click, movement, scroll and frustration maps and their capture prerequisites. Experiments covers test types, targeting, metrics, variants and statistical engines. Feature Flags covers boolean/multivariate flags, targeting, rollout, SDK/API evaluation and kill switches. Surveys covers in-product/API delivery, question types, targeting and response analysis; AI Observability feedback is a distinct beta integration with Surveys. Data Pipelines destinations describes outbound realtime exports. Warehouse describes external sources syncing into PostHog's own beta Warehouse; it does not establish a connection to external data warehouses. The captured source set does not establish native product tours or contextual guidance.
+# Task 20 directionality research leads (not captured in the current evidence set)
+
+These official pages were supplied as leads for distinguishing PostHog's internal Warehouse from integration with external warehouses. They were not recaptured for Task 20, and no directional claim below treats these URLs as captured evidence:
+
+- https://posthog.com/docs/data-warehouse/warehouse
+- https://posthog.com/docs/data-pipelines/destinations/elt-destinations
+
+The existing captured Warehouse page describes external sources syncing into PostHog's own beta Warehouse. It does not establish import from or export to an external data warehouse. The existing directional assessment therefore retains Unknown for both external-warehouse directions; the beta/access note remains contextual rather than a Partial status.

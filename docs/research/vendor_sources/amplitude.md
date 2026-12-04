@@ -50,6 +50,18 @@ Evidence references use zero-based block indexes from the validated JSONL.
 
 The existing pilot notes also list [Analytics documentation](https://amplitude.com/docs/analytics), [Experiment overview](https://amplitude.com/docs/feature-experiment/overview), [Pricing](https://www.amplitude.com/pricing) and the [documentation home](https://amplitude.com/docs). These were pilot-note references, not links emitted as blocks from this page.
 
+## Consolidated discovery starting pages — checked 2026-12-03
+
+The following official pages opened at the supplied URLs with no redirect observed. None is the historical Product Analytics capture above; this URL check does not add or revise captured evidence:
+
+- [Documentation index](https://amplitude.com/docs)
+- [Analytics documentation](https://amplitude.com/docs/analytics)
+- [Product overview](https://www.amplitude.com/solutions/product)
+- [Pricing](https://www.amplitude.com/pricing)
+- [Heatmaps documentation](https://amplitude.com/docs/heatmaps)
+
+These are discovery entry points only. Their listing does not imply that the pages have been newly captured, assessed, or found sufficient for all 15 capabilities.
+
 ## Gaps and ambiguities
 
 - Clarify whether users on plans below Growth can view/use prebuilt views even though creating/updating views is restricted.
