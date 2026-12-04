@@ -2749,3 +2749,300 @@ In-app guidance remains Unknown: the captured pages do not establish native tour
 ### Task 18 publication verification
 
 The validated Task 18 changes were committed on branch `main` as `9beaeb395f2b19d21036fb728d0a7bf0a66cf989` (`Complete PostHog capability evidence assessment`). The commit changes exactly the four intended files listed above. `git push origin main` succeeded as a fast-forward from remote `d134fbf7a9e877b0a89157d92d03dd31985b5bca` to `9beaeb395f2b19d21036fb728d0a7bf0a66cf989`; `git ls-remote origin refs/heads/main` independently returned that same commit for `refs/heads/main`. The push also advanced the pre-existing local source-research commit `b9c00b5` that was already ahead of the fetched remote; it was not amended or included in the Task 18 commit's file changes. No branch or pull request was created, and no force push or history rewrite occurred. Pre-existing unrelated working-tree changes remain unstaged and uncommitted.
+
+## Task 19 — Complete Amplitude and Pendo capability evidence assessments
+
+### Verbatim Task 19 prompt
+
+````text
+# Task 19 — Complete Amplitude and Pendo capability evidence assessments
+
+Continue the GEO-to-Product Journey Analytics project. Assess the remaining Unknown capabilities for Amplitude and Pendo in one task, completing Amplitude before starting Pendo.
+
+First inspect the repository and existing task history to confirm the next sequential task number. Task 18 has been completed and published; Task 19 is expected, but verify rather than assume.
+
+## 1. Objectives
+
+Complete the evidence-based assessment of:
+
+**Amplitude — 11 currently Unknown capabilities**
+
+1. `user_journeys`
+2. `session_replay`
+3. `heatmaps`
+4. `ab_testing`
+5. `feature_flags`
+6. `in_app_guidance_onboarding`
+7. `surveys_feedback`
+8. `apis`
+9. `data_export`
+10. `data_warehouse_integration`
+11. `third_party_data_integration`
+
+**Pendo — 1 currently Unknown capability**
+
+1. `feature_flags`
+
+Do not reassess unrelated capabilities unless newly captured evidence directly contradicts an existing assessment. Preserve all existing evidence and statuses otherwise.
+
+## 2. Research approach
+
+Use the user-supplied official URLs below as starting points. Also perform targeted web searches to discover additional relevant official vendor documentation and product pages.
+
+Prioritize:
+- Official product documentation and support articles.
+- Official product feature pages.
+- Official integration documentation and directories.
+- Official pricing and plan documentation where relevant to limitations.
+- Official release notes or technical documentation when necessary to resolve ambiguity.
+
+Search snippets and AI-generated summaries are discovery aids only. Do not use them as evidence records. Follow relevant links to the actual official pages and capture their content.
+
+Do not require multiple sources where one authoritative source sufficiently establishes a capability. Equally, do not assume that a marketing page establishes every technical detail implied by a capability definition.
+
+### Amplitude source leads
+
+1. User journeys: https://amplitude.com/explore/product/user-journey-mapping-tools
+2. Session replay:
+   - https://amplitude.com/explore/analytics/session-replay-vs-heatmaps
+   - https://amplitude.com/session-replay
+3. Heatmaps:
+   - https://amplitude.com/explore/analytics/session-replay-vs-heatmaps
+   - https://amplitude.com/heatmaps
+4. A/B testing: https://amplitude.com/explore/experiment/feature-flags-vs-ab-testing
+5. Feature flags: https://amplitude.com/compare/best-analytics-platforms-session-replay-feature-flags
+6. In-app guidance and onboarding: https://amplitude.com/explore/product/product-discoverability
+7. Surveys and feedback: https://amplitude.com/explore/product/in-app-surveys
+8. APIs: https://amplitude.com/integrations
+9. Data export: https://amplitude.com/integrations
+10. Data warehouse integration: https://amplitude.com/integrations
+11. Third-party data integration: https://amplitude.com/integrations
+
+The integrations page is a discovery lead for four separate capabilities, not sufficient evidence by itself. Find specific documentation or integration descriptions that establish what is supported and in which direction.
+
+### Pendo source lead
+
+Feature flags:
+https://support.pendo.io/hc/en-us/articles/360043325411-Optimizely-Full-Stack-Use-Pendo-Segments-in-Feature-Flags-and-Experimentation
+
+This page documents an Optimizely integration. Determine precisely what Pendo supplies and what Optimizely supplies. Do not classify third-party flag functionality as native Pendo feature-flag management.
+
+Search official Pendo documentation for any separate native feature-flag capability or product. Do not infer absence from a lack of documentation.
+
+## 3. Capability definitions and assessment rules
+
+Use the project's existing canonical capability definitions and status definitions. Do not modify the schema or definitions.
+
+Status meanings:
+
+- **Full:** Directly supports the capability as defined.
+- **Partial:** Supports some, but not all, of the capability or has meaningful functional limitations.
+- **None:** Affirmative evidence establishes that the capability is unavailable within the defined scope.
+- **Unknown:** Available evidence is insufficient, ambiguous, or conflicting.
+
+Important distinctions:
+
+- User journeys means analysis of paths users take through a product; do not confuse it with generic funnel analysis.
+- Session replay and heatmaps are separate capabilities.
+- A/B testing and feature flags are separate capabilities. A flag used for rollout does not automatically establish experimentation.
+- In-app guidance and onboarding means product tours, walkthroughs, contextual tooltips, welcome guides, and step-by-step in-product guidance. Analytics, onboarding emails, surveys, and feature flags alone do not establish this capability.
+- Surveys and feedback means mechanisms for collecting user opinions or feedback; distinguish native functionality from integrations.
+- APIs means documented programmatic interfaces, not merely an integration directory.
+- Data export means outbound movement of product data.
+- Data warehouse integration means integration with external data warehouses, including supported direction and mechanisms. A vendor's own internal or proprietary warehouse is not automatically an external warehouse integration.
+- Third-party data integration means inbound or bidirectional integration with external data sources. Distinguish it from outbound export.
+- Distinguish native functionality, separate vendor products, add-ons, partner products, and third-party integrations.
+- Paid-plan restrictions alone do not make a capability Partial. Record plan restrictions separately.
+- Do not infer None from source silence.
+- Explain the specific evidence gap for every remaining Unknown.
+
+## 4. Collection and extraction
+
+Use the existing project tools:
+
+- `collector/src/vendor_page_probe.py`
+- `collector/src/extract_vendor_page_text.py`
+
+Inspect their actual CLI usage and current configuration before executing them. Do not invent arguments or alter their behavior without authorization.
+
+Use approved unsandboxed network access for collection if the Codex sandbox encounters DNS failures. The previous PostHog run established that sandbox DNS resolution can fail while approved unsandboxed access succeeds.
+
+For every URL:
+1. Perform the collector's normal robots.txt check.
+2. Capture the actual page body where permitted.
+3. Record HTTP status and individual failures.
+4. Continue with other permitted URLs when one page fails, if the existing collector supports independent per-URL processing.
+5. Do not bypass robots.txt or repeatedly retry failed URLs.
+
+Keep raw HTML and extracted JSONL in the existing local-only storage location. Do not commit raw captures or extracted source data.
+
+Capture enough relevant official pages to resolve the 12 Unknowns. Avoid collecting unrelated pages simply to increase the number of sources.
+
+## 5. Vendor-by-vendor execution order
+
+### Phase A — Amplitude
+
+Complete all 11 Amplitude Unknowns before beginning the Pendo assessment.
+
+For each capability:
+- Review the supplied URL leads.
+- Search official Amplitude sources for additional relevant documentation.
+- Capture and extract relevant pages.
+- Evaluate the capability independently.
+- Add evidence records only for claims supported by captured source content.
+- Update the status only when the evidence justifies it.
+- Document plan restrictions, dependencies, product boundaries, and unresolved gaps.
+
+Update:
+- `docs/research/vendor_sources/amplitude.md`
+- `docs/research/assessments/amplitude.json`
+- `docs/research/evidence_records/amplitude.jsonl`
+
+Preserve the existing four Amplitude evidence records and all unrelated assessment entries.
+
+### Phase B — Pendo
+
+Only after Phase A is complete, investigate Pendo's remaining `feature_flags` Unknown.
+
+Review the supplied Optimizely integration article and search official Pendo documentation for any native feature-flag capability.
+
+Determine:
+- Whether Pendo itself provides flag creation and management.
+- Whether Pendo only supplies visitor segments or analytics to an external flagging platform.
+- Which product controls targeting, rollout, experimentation, and flag lifecycle.
+- Whether any separate native Pendo capability is documented.
+- What remains Unknown if the evidence does not establish native functionality.
+
+Update:
+- `docs/research/vendor_sources/pendo.md`
+- `docs/research/assessments/pendo.json`
+- `docs/research/evidence_records/pendo.jsonl`
+
+Preserve all existing Pendo evidence records and unrelated assessment entries.
+
+## 6. Evidence record requirements
+
+Follow `docs/research/EVIDENCE_RECORD_SCHEMA.md` and the existing vendor evidence-record conventions.
+
+For every new record:
+- Use captured source content.
+- Preserve source URL, title, capture and extraction provenance.
+- Include exact extraction run ID and SHA-256.
+- Reference valid block indexes.
+- Use the appropriate evidence type: support, limitation, dependency, or context.
+- Explain the interpretation and relevant product boundary.
+- Keep assessment status separate from evidence records.
+
+Do not alter the schema, validator, extractor, collector, or tests.
+
+Update the vendor source inventory documents with the new source pages, their capture outcomes, and their relevance to the capabilities.
+
+## 7. Mandatory GitHub task-log reconciliation
+
+Before implementation:
+
+1. Identify the current repository, branch, and GitHub remote.
+2. Fetch the latest remote branch without overwriting local work.
+3. Inspect the latest committed `docs/development/CODEX_TASK_LOG.md` on GitHub.
+4. Compare it with the local task log.
+5. Identify the most recent published task, missing task entries, and incomplete entries.
+6. Reconcile recoverable historical entries using local files, Git history, and available task records.
+7. Preserve chronology and avoid duplicates.
+
+Historical accuracy:
+- Recover exact prompts and outcomes where available.
+- Never fabricate supposedly verbatim historical prompts.
+- Mark unrecoverable information explicitly as unavailable.
+- Preserve existing valid task-log content.
+
+At task completion:
+- Add the complete verbatim Task 19 prompt.
+- Append verified outcomes chronologically.
+- Include both vendor phases, capture and extraction run IDs, paths, hashes, per-URL outcomes, status changes, evidence additions, validation results, and publication details.
+- Record any historical log reconciliation and remaining gaps.
+- Update the existing task entry if it already exists; do not duplicate it.
+
+## 8. Validation
+
+After both vendor assessments are updated:
+
+1. Confirm all four assessment JSON files parse.
+2. Confirm each vendor assessment contains exactly 15 unique capability entries.
+3. Validate all Amplitude and Pendo evidence records against the existing schema and cross-field rules.
+4. Confirm every assessment evidence reference resolves to an existing evidence record for the correct vendor and capability.
+5. Verify all new extraction run IDs, hashes, URLs, block indexes, and provenance against actual local artifacts.
+6. Confirm existing evidence records remain intact.
+7. Run the existing schema validator.
+8. Run `python -m unittest discover -s collector/tests -v`.
+9. Run `git diff --check`.
+10. Review the complete final diff and `git status`.
+11. Confirm no raw HTML, extracted JSONL, credentials, secrets, or unrelated files are staged.
+
+Do not publish if validation fails or unexpected changes are included.
+
+## 9. Commit and publish to GitHub — required
+
+After both vendor phases, task-log reconciliation, and all validation succeed:
+
+1. Inspect all pre-existing local changes before staging anything.
+2. Preserve pre-existing user changes. Do not discard, overwrite, or accidentally include them.
+3. Stage only the intended Amplitude and Pendo research files and the task log.
+4. Review the staged diff.
+5. Commit with a descriptive message, for example:
+
+   `Complete Amplitude and Pendo capability assessments`
+
+6. Push to the existing repository `gagadanalyst/geo-to-product-journey-analytics`, on the current working branch.
+7. Do not create a new branch or pull request.
+8. Do not force-push, rewrite history, or amend unrelated commits.
+9. Verify the remote contains the pushed commit.
+
+If safe publication is not possible, stop and explain why. Never discard or overwrite pre-existing work to force a push.
+
+## 10. Completion report
+
+Report the following separately for Amplitude and Pendo:
+
+- Previous and final status for every capability assessed.
+- Final totals of Full, Partial, None, and Unknown.
+- Evidence records added.
+- Official sources captured and their coverage.
+- Capture and extraction run IDs, paths, hashes, and per-URL outcomes.
+- Remaining Unknowns and their specific evidence gaps.
+- Important product boundaries, dependencies, and plan restrictions.
+
+Also report:
+- Validation results.
+- GitHub task-log reconciliation and any unrecoverable historical gaps.
+- Changed files.
+- Commit hash and branch.
+- GitHub repository URL.
+- Confirmation that the remote contains the commit.
+
+Do not claim a successful capture, status change, validation, commit, or push unless verified from actual outputs.
+````
+
+### Verified Task 19 outcomes — 2026-12-04
+
+**Task history and remote reconciliation.** Confirmed the repository and `origin` remote as `https://github.com/gagadanalyst/geo-to-product-journey-analytics.git`, branch `main`. Before implementation, local `HEAD` was `2929c2075179b2b5a649be9024c350872f9c121f`, matching the fetched remote branch in the prior run record. The most recent published task entry was Task 18. Tasks 1–18 are present in the local task log. The log identifies Task 17's exact historical prompt as unavailable; it was not reconstructed. Task N is a template. Task 19 was not already present, so this entry is appended once.
+
+**Amplitude Phase A.** The existing robots-aware collector captured 19 of 20 official pages with HTTP 200; `https://amplitude.com/docs/apis/analytics` returned HTTP 404 and no body. No URL was bypassed. Capture run `run-20261204T075631.696575Z-amplitude-task19` is stored under `/home/mrae/.local/share/geo-product-source-pilot/run-20261204T075631.696575Z-amplitude-task19/`. Successful capture timestamps and original HTML hashes are listed in [the Amplitude source inventory](../research/vendor_sources/amplitude.md). The successful captures were staged as source/body pairs outside Git because the extractor requires matching metadata and body files and the collector's fixed-page CLI cannot isolate a failed page. Extraction run `extraction-run-20261204T075743.559512Z` produced 19 pages at `/home/mrae/.local/share/geo-product-source-pilot/extraction-run-20261204T075743.559512Z/vendor_page_text.jsonl`, SHA-256 `2f9edbea08e8ae1ffa65ed475d1da11f50b960d8e64c0f6299da5b31391fd5ff`; extractor version is undeclared/null. A first extractor attempt failed on the 404 metadata record, and a staging filename mismatch also failed; the corrected successful-pair staging/extraction is the run cited by records. No collector or extractor code was changed.
+
+Amplitude moved all 11 targeted capabilities from Unknown to Full: `user_journeys`, `session_replay`, `heatmaps`, `ab_testing`, `feature_flags`, `in_app_guidance_onboarding`, `surveys_feedback`, `apis`, `data_export`, `data_warehouse_integration`, and `third_party_data_integration`. Existing four assessment entries stayed Full. Final totals are 15 Full, 0 Partial, 0 None, 0 Unknown. Nineteen evidence records were appended; existing four were preserved. IDs: `ev-amplitude-user-journeys-path-001`, `ev-amplitude-session-replay-workflow-001`, `ev-amplitude-session-replay-retention-001`, `ev-amplitude-session-replay-privacy-001`, `ev-amplitude-heatmaps-types-dependency-001`, `ev-amplitude-ab-testing-experiment-001`, `ev-amplitude-feature-flags-management-001`, `ev-amplitude-feature-flags-cohort-dependency-001`, `ev-amplitude-in-app-guides-001`, `ev-amplitude-in-app-guide-targeting-001`, `ev-amplitude-surveys-analytics-001`, `ev-amplitude-analytics-api-read-001`, `ev-amplitude-cohorts-api-write-001`, `ev-amplitude-export-api-001`, `ev-amplitude-snowflake-outbound-export-001`, `ev-amplitude-snowflake-integration-001`, `ev-amplitude-snowflake-destination-001`, `ev-amplitude-segment-inbound-001`, and `ev-amplitude-destination-catalog-outbound-001`. Product boundaries are recorded for Amplitude Analytics, Amplitude Experiment, Guides and Surveys, Amplitude Data, and third-party Segment. Retention, masking limits, SDK/data dependencies, add-on/plan constraints and export limits remain in evidence; heatmap native mobile support and some entitlement details remain open questions, while capability status is Full based on the documented supported scope.
+
+**Pendo Phase B.** Only after completing Amplitude, collected four official pages through the existing per-URL robots-aware collector. Capture run `run-20261204T080203.222881Z-pendo-task19` is stored under `/home/mrae/.local/share/geo-product-source-pilot/run-20261204T080203.222881Z-pendo-task19/`; all four returned HTTP 200. The helper returns metadata to the caller without writing JSON files, so the exact returned metadata was persisted beside each body, with byte counts and body hashes checked, before extraction. Extraction run `extraction-run-20261204T080257.167735Z` is at `/home/mrae/.local/share/geo-product-source-pilot/extraction-run-20261204T080257.167735Z/vendor_page_text.jsonl`, SHA-256 `c5d020aefd8d30a8693e294883c250497a2e9c29056cee470069c970b1f5fd65`; it contains 4 pages and the extractor version is undeclared/null. Per-page outcomes:
+
+| URL | Outcome | HTML SHA-256 | Blocks |
+|---|---|---|---:|
+| `https://support.pendo.io/hc/en-us/articles/360043325411-Optimizely-Full-Stack-Use-Pendo-Segments-in-Feature-Flags-and-Experimentation` | HTTP 200 | `1ff0d9a1a8ac7ecf8810f0c48ff70f1cc3c60c688c89d1b950400727974f3034` | 25 |
+| `https://support.pendo.io/hc/en-us/articles/42476316360731-Pendo-MCP-tools-for-AI-agents` | HTTP 200 | `48efaed6713805544d1ef926f3db3a0e0e9123425ca460560d55eb9b26ca4ef3` | 704 |
+| `https://www.pendo.io/pendo-blog/introducing-novus/` | HTTP 200 | `ab1650a7c826c67da70190a1030fb9a9422a8b13efac398fd2bba353e59c4d64` | 66 |
+| `https://www.pendo.io/integrations/optimizely/` | HTTP 200 | `52caaecb14ebb53269f353eb1efae928cb7b20831db8f904a395855963700467` | 17 |
+
+Pendo `feature_flags` changed from Unknown to Partial. The first-party Novus article describes setting up a flag with compound rollout segments, but does not establish flag runtime evaluation, SDK/API delivery, disablement or rollback. The MCP page mentions feature-flag tools for segments but does not define their operations, so it is ambiguous context. In the separate Optimizely integration, Pendo provides visitor segment/report data and Optimizely evaluates experiments and controls flag rollout. Two records were appended: `ev-pendo-novus-flag-rollout-001` and `ev-pendo-mcp-flag-tools-context-001`. Existing 30 records were preserved. Pendo totals across all 15 capabilities are 12 Full, 3 Partial, 0 None and 0 Unknown (the other two Partial statuses predate Task 19).
+
+**Validation.** All four assessment JSON files parse and contain 15 unique capabilities. The schema validator passed; all 30 collector tests passed; `git diff --check` passed. A custom validation applied the schema and cross-field checks to all 23 Amplitude and 32 Pendo records; all assessment evidence references resolved to the same capability; extraction run IDs, JSONL hashes, source IDs/URLs, capture timestamps, original HTML hashes and block ranges matched local extraction artifacts. The custom check first caught `open_questions` values entered as strings in the two new Pendo records; they were corrected to arrays, and the complete check then passed. The 4 Amplitude and 30 Pendo pre-existing evidence records remain in their JSONL files. Only the eleven targeted Amplitude entries and the single targeted Pendo entry were changed.
+
+**Files changed by Task 19:** `docs/research/vendor_sources/amplitude.md`, `docs/research/assessments/amplitude.json`, `docs/research/evidence_records/amplitude.jsonl`, `docs/research/vendor_sources/pendo.md`, `docs/research/assessments/pendo.json`, `docs/research/evidence_records/pendo.jsonl`, and `docs/development/CODEX_TASK_LOG.md`. Pre-existing changes to the vendor README, Mixpanel source inventory/artifacts, shared research workflow and other untracked assessment/evidence files were preserved and were not included. The earlier 2026-12-03 discovery sections in the Amplitude and Pendo source snapshots also remain unstaged; only their Task 19 supplementary sections are staged. Raw captures and extraction JSONL remain local and are not staged.
+
+**Publication:** Pending final staged diff review and GitHub network verification. No Task 19 commit or push has been made yet.

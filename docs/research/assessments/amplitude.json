@@ -1,0 +1,277 @@
+{
+  "vendor_id": "amplitude",
+  "vendor_name": "Amplitude",
+  "assessment_date": "2026-12-03",
+  "capabilities": [
+    {
+      "capability_id": "event_analytics",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Product Analytics stated to support all plans; view permissions separately restricted",
+      "product_delivery_boundary": "First-party Analytics views",
+      "explanation": "Events, metrics and property breakdowns are described.",
+      "evidence_record_ids": [
+        "ev-amplitude-event-analytics-001"
+      ],
+      "source_urls": [
+        "https://www.amplitude.com/docs/analytics/product-analytics"
+      ],
+      "unresolved_questions": [
+        "Clarify lower-plan use and limits."
+      ],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "funnels",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Product Analytics all plans; view edit on Growth/Enterprise Administrator or Manager",
+      "product_delivery_boundary": "First-party Onboarding view",
+      "explanation": "Configured event steps form a conversion funnel.",
+      "evidence_record_ids": [
+        "ev-amplitude-funnels-001"
+      ],
+      "source_urls": [
+        "https://www.amplitude.com/docs/analytics/product-analytics"
+      ],
+      "unresolved_questions": [
+        "Clarify prebuilt views and advanced limits."
+      ],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "retention_analysis",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Product Analytics all plans; view edit restrictions apply",
+      "product_delivery_boundary": "First-party Retention view",
+      "explanation": "A dedicated retention view is described.",
+      "evidence_record_ids": [
+        "ev-amplitude-retention-analysis-001"
+      ],
+      "source_urls": [
+        "https://www.amplitude.com/docs/analytics/product-analytics"
+      ],
+      "unresolved_questions": [
+        "Clarify prebuilt views and limits."
+      ],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "user_segmentation",
+      "category_id": "core_analytics",
+      "status": "Full",
+      "vendor_plan_and_availability": "Product Analytics all plans; creating/updating views requires Growth/Enterprise admin/manager",
+      "product_delivery_boundary": "First-party view controls",
+      "explanation": "Shared filters and segmentation controls are described.",
+      "evidence_record_ids": [
+        "ev-amplitude-user-segmentation-001"
+      ],
+      "source_urls": [
+        "https://www.amplitude.com/docs/analytics/product-analytics"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-03"
+    },
+    {
+      "capability_id": "user_journeys",
+      "category_id": "user_behaviour",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Amplitude Analytics Journeys has Pathfinder and Journey Map path visualizations, sequence exploration, drop-offs and conversion analysis. Dropped-off paths cannot generate cohorts.",
+      "explanation": "Amplitude Analytics Journeys has Pathfinder and Journey Map path visualizations, sequence exploration, drop-offs and conversion analysis. Dropped-off paths cannot generate cohorts.",
+      "evidence_record_ids": [
+        "ev-amplitude-user-journeys-path-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/analytics/charts/journeys/journeys-understand-visualizations"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "session_replay",
+      "category_id": "user_behaviour",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Session Replay records and plays individual web/mobile sessions with event timelines, filters and replay analysis. Default retention is 30 days when included; extended retention and privacy controls have documented conditions.",
+      "explanation": "Session Replay records and plays individual web/mobile sessions with event timelines, filters and replay analysis. Default retention is 30 days when included; extended retention and privacy controls have documented conditions.",
+      "evidence_record_ids": [
+        "ev-amplitude-session-replay-workflow-001",
+        "ev-amplitude-session-replay-retention-001",
+        "ev-amplitude-session-replay-privacy-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/session-replay/overview",
+        "https://amplitude.com/docs/session-replay/replay-data-lifecycle",
+        "https://amplitude.com/docs/session-replay/manage-privacy-settings-for-session-replay"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "heatmaps",
+      "category_id": "user_behaviour",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Heatmaps provides web click, selector and scroll maps over aggregate replay capture; it requires Session Replay web instrumentation and sufficient sampled data.",
+      "explanation": "Heatmaps provides web click, selector and scroll maps over aggregate replay capture; it requires Session Replay web instrumentation and sufficient sampled data.",
+      "evidence_record_ids": [
+        "ev-amplitude-heatmaps-types-dependency-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/heatmaps/heatmaps-vs-session-replay"
+      ],
+      "unresolved_questions": [
+        "Whether all lower-tier plan entitlements and all supported platform/connector combinations match the currently captured documentation remains to be confirmed."
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "ab_testing",
+      "category_id": "experimentation",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Amplitude Experiment supports variants, allocation, audience/page targeting, success and guardrail metrics, and experiment analysis.",
+      "explanation": "Amplitude Experiment supports variants, allocation, audience/page targeting, success and guardrail metrics, and experiment analysis.",
+      "evidence_record_ids": [
+        "ev-amplitude-ab-testing-experiment-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/feature-experiment/experiment-quick-start"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "feature_flags",
+      "category_id": "experimentation",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Amplitude Experiment provides managed flags, variants, deployments, targeting and local/remote evaluation; experiments add analysis beyond standard flags.",
+      "explanation": "Amplitude Experiment provides managed flags, variants, deployments, targeting and local/remote evaluation; experiments add analysis beyond standard flags.",
+      "evidence_record_ids": [
+        "ev-amplitude-feature-flags-management-001",
+        "ev-amplitude-feature-flags-cohort-dependency-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/feature-experiment/data-model",
+        "https://amplitude.com/docs/feature-experiment/cohort-targeting"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "in_app_guidance_onboarding",
+      "category_id": "engagement",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Guides and Surveys delivers native tours, walkthroughs, checklists, tooltips and contextual triggers in web/mobile products; analytics onboarding is a separate workflow.",
+      "explanation": "Guides and Surveys delivers native tours, walkthroughs, checklists, tooltips and contextual triggers in web/mobile products; analytics onboarding is a separate workflow.",
+      "evidence_record_ids": [
+        "ev-amplitude-in-app-guides-001",
+        "ev-amplitude-in-app-guide-targeting-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/guides-and-surveys/guide-overview",
+        "https://amplitude.com/docs/guides-and-surveys/setup-and-target"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "surveys_feedback",
+      "category_id": "engagement",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Guides and Surveys supports survey responses, NPS and other insights, user-level review, filters and CSV exports.",
+      "explanation": "Guides and Surveys supports survey responses, NPS and other insights, user-level review, filters and CSV exports.",
+      "evidence_record_ids": [
+        "ev-amplitude-surveys-analytics-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/guides-and-surveys/analyze-a-survey"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "apis",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Amplitude documents Analytics Dashboard REST, raw Export and Behavioral Cohorts APIs, including read/write use cases, authentication and limits.",
+      "explanation": "Amplitude documents Analytics Dashboard REST, raw Export and Behavioral Cohorts APIs, including read/write use cases, authentication and limits.",
+      "evidence_record_ids": [
+        "ev-amplitude-analytics-api-read-001",
+        "ev-amplitude-cohorts-api-write-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/apis/analytics/dashboard-rest",
+        "https://amplitude.com/docs/apis/analytics/behavioral-cohorts"
+      ],
+      "unresolved_questions": [
+        "Whether all lower-tier plan entitlements and all supported platform/connector combinations match the currently captured documentation remains to be confirmed."
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "data_export",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Amplitude provides raw event Export API output and recurring/historical warehouse destinations, with limits and plan-dependent forwarding modes.",
+      "explanation": "Amplitude provides raw event Export API output and recurring/historical warehouse destinations, with limits and plan-dependent forwarding modes.",
+      "evidence_record_ids": [
+        "ev-amplitude-export-api-001",
+        "ev-amplitude-snowflake-outbound-export-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/apis/analytics/export",
+        "https://amplitude.com/docs/data/destination-catalog/snowflake"
+      ],
+      "unresolved_questions": [
+        "Whether all lower-tier plan entitlements and all supported platform/connector combinations match the currently captured documentation remains to be confirmed."
+      ],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "data_warehouse_integration",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Amplitude Data supports inbound Snowflake source imports and outbound Snowflake exports, with scheduled and historical sync workflows.",
+      "explanation": "Amplitude Data supports inbound Snowflake source imports and outbound Snowflake exports, with scheduled and historical sync workflows.",
+      "evidence_record_ids": [
+        "ev-amplitude-snowflake-integration-001",
+        "ev-amplitude-snowflake-destination-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/data/source-catalog/snowflake",
+        "https://amplitude.com/docs/data/destination-catalog/snowflake"
+      ],
+      "unresolved_questions": [],
+      "assessment_date": "2026-12-04"
+    },
+    {
+      "capability_id": "third_party_data_integration",
+      "category_id": "data_and_integration",
+      "status": "Full",
+      "vendor_plan_and_availability": "See cited evidence for feature-specific plan, add-on, retention and integration conditions; paid-plan conditions do not change capability status.",
+      "product_delivery_boundary": "Amplitude documents inbound data forwarding through Segment and outbound destinations through Amplitude Data; these involve distinct external integration workflows.",
+      "explanation": "Amplitude documents inbound data forwarding through Segment and outbound destinations through Amplitude Data; these involve distinct external integration workflows.",
+      "evidence_record_ids": [
+        "ev-amplitude-segment-inbound-001",
+        "ev-amplitude-destination-catalog-outbound-001"
+      ],
+      "source_urls": [
+        "https://amplitude.com/docs/data/source-catalog/segment",
+        "https://amplitude.com/docs/data/destination-catalog"
+      ],
+      "unresolved_questions": [
+        "Whether all lower-tier plan entitlements and all supported platform/connector combinations match the currently captured documentation remains to be confirmed."
+      ],
+      "assessment_date": "2026-12-04"
+    }
+  ]
+}
