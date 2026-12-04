@@ -130,3 +130,41 @@ tbody:last-child tr:last-child > * { border-bottom: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Subtle visual grouping keeps the comparison easy to scan. */
+.category-row th {
+  border-left: 3px solid transparent;
+}
+[data-category-body="core_analytics"] .category-row th {
+  background: #edf3fb;
+  border-left-color: #7b9bc7;
+}
+[data-category-body="user_behaviour"] .category-row th {
+  background: #edf5f3;
+  border-left-color: #78a99b;
+}
+[data-category-body="experimentation"] .category-row th {
+  background: #f2eff9;
+  border-left-color: #9a8bc2;
+}
+[data-category-body="engagement"] .category-row th {
+  background: #fbf3e9;
+  border-left-color: #c49a67;
+}
+[data-category-body="data_and_integration"] .category-row th {
+  background: #eff2f5;
+  border-left-color: #8796a6;
+}
+tbody tr[data-capability-row] > * {
+  transition: background-color .15s ease;
+}
+tbody tr[data-capability-row]:nth-child(even) > * {
+  background: #f8fafc;
+}
+tbody tr[data-capability-row]:hover > * {
+  background: #f0f5fb;
+}
+@media (prefers-reduced-motion: reduce) {
+  tbody tr[data-capability-row] > * { transition: none; }
+}
