@@ -1,0 +1,31 @@
+name: Product build
+
+on:
+  pull_request:
+    paths:
+      - "product/**"
+      - "docs/research/assessments/**"
+      - ".github/workflows/product-build.yml"
+  push:
+    branches: [main]
+    paths:
+      - "product/**"
+      - "docs/research/assessments/**"
+      - ".github/workflows/product-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: product
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
