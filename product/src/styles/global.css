@@ -290,3 +290,81 @@ tbody tr[data-capability-row]:hover > * {
   .methodology-grid { grid-template-columns: 1fr; }
   .page-hero { padding-block: 52px 32px; }
 }
+
+
+/* PostHog-inspired visual direction: warm neutrals, expressive orange, clear type. */
+:root {
+  color-scheme: light;
+  font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #151515;
+  background: #EEEFE9;
+  --ink: #151515;
+  --muted: #65675e;
+  --line: #d0d1c9;
+  --surface: #fffef8;
+  --accent: #F54E00;
+  --green: #176b48;
+  --amber: #805000;
+  --red: #922d35;
+  --gray: #59636e;
+}
+body { background: #EEEFE9; color: var(--ink); }
+a { color: var(--accent); }
+a:hover { color: #c63e00; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline-color: #1D4AFF; }
+.site-header {
+  background: #EEEFE9;
+  border-bottom: 1px dashed #bfc1b7;
+}
+.wordmark { color: #151515; font-weight: 800; letter-spacing: -.04em; }
+.site-header nav a { color: #374151; font-weight: 600; }
+.site-header nav a:hover { color: #151515; background: #e5e7e0; }
+h1, h2, h3 { color: #111111; font-weight: 750; }
+h1 { letter-spacing: -.045em; line-height: 1.04; }
+h2 { letter-spacing: -.035em; }
+.eyebrow { color: #a63a0b; }
+.hero-subheading { color: #a63a0b; }
+.primary-cta {
+  background: #F54E00;
+  color: #fff;
+  border: 1px solid #c83f00;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 #9f3300;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.primary-cta:hover { background: #df4500; color: #fff; transform: translateY(-1px); box-shadow: 0 3px 0 #9f3300; }
+.primary-cta:active { transform: translateY(1px); box-shadow: none; }
+.secondary-cta { border-color: #aeb1a7; border-radius: 6px; background: #fffef8; color: #151515; }
+.secondary-cta:hover { border-color: #F54E00; color: #c63e00; }
+.review-date { border-color: #e6a27e; background: #fff0e8; color: #9f3300; border-radius: 5px; }
+.home-platform-panel, .filters, .methodology-grid article, .methodology-cta {
+  background: #fffef8;
+  border-color: #d0d1c9;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(27, 29, 22, .055);
+}
+.platform-mark { background: #e5e7e0; color: #374151; border-radius: 6px; }
+.home-band { background: #e1d7c2; }
+.value-grid article, .principle-list article { border-top-color: #bfc1b7; }
+.home-section, .home-bottom, .methodology-block { border-color: #c8c9c0; }
+.hero, .page-hero { border-color: #c8c9c0; }
+.text-button { color: #c63e00; }
+.text-button:hover { color: #9f3300; }
+#capability-search { border-color: #bfc1b7; border-radius: 5px; background: #fffef8; }
+.filters { border-radius: 8px; }
+.table-scroll { border-color: #bfc1b7; border-radius: 7px; background: #fffef8; }
+thead th { background: #e5e7e0; border-color: #c8c9c0; }
+.category-row th { background: #f4f3eb; border-color: #d0d1c9; }
+[data-category-body="core_analytics"] .category-row th { background: #edf1e9; border-left-color: #8d9c78; }
+[data-category-body="user_behaviour"] .category-row th { background: #eaf1eb; border-left-color: #78a99b; }
+[data-category-body="experimentation"] .category-row th { background: #f2ede6; border-left-color: #c49a67; }
+[data-category-body="engagement"] .category-row th { background: #f8eee3; border-left-color: #c49a67; }
+[data-category-body="data_and_integration"] .category-row th { background: #eef0eb; border-left-color: #8796a6; }
+tbody tr[data-capability-row]:nth-child(even) > * { background: #fbfaf4; }
+tbody tr[data-capability-row]:hover > * { background: #f4f0e6; }
+.methodology { border-color: #c8c9c0; }
+.site-footer { background: #e5e7e0; color: #65675e; }
+.site-footer a { color: #374151; }
+@media (prefers-reduced-motion: reduce) {
+  .primary-cta { transition: none; }
+}
