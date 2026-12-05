@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/dashboard.css";
 import dashboard from "../data/geo-dashboard.json";
+import { categories, getAssessment, vendors } from "../data/vendors.js";
 const ready = dashboard.status === "ready";
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const getRun = (mode) => dashboard.runs?.find((item) => item.experiment_mode === mode);
@@ -11,6 +12,12 @@ const metrics = dashboard.metrics || {};
 const formatNumber = (value) => new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(value ?? 0);
 const formatRate = (value) => value == null ? "—" : `${(value * 100).toFixed(1)}%`;
 const visibilityVendors = ["posthog", "amplitude", "mixpanel", "pendo"];
+const candidateLineCounts = {
+  posthog: { event_analytics: [9, 5], funnels: [14, 6], retention_analysis: [11, 6], user_segmentation: [8, 11], user_journeys: [17, 13], session_replay: [16, 20], heatmaps: [11, 7], ab_testing: [24, 34], feature_flags: [23, 31], in_app_guidance_onboarding: [7, 13], surveys_feedback: [10, 13], apis: [13, 4], data_export: [7, 1], data_warehouse_integration: [11, 2], third_party_data_integration: [27, 12] },
+  amplitude: { event_analytics: [11, 3], funnels: [21, 18], retention_analysis: [20, 18], user_segmentation: [32, 30], user_journeys: [27, 17], session_replay: [13, 15], heatmaps: [11, 9], ab_testing: [31, 38], feature_flags: [14, 24], in_app_guidance_onboarding: [14, 18], surveys_feedback: [11, 11], apis: [12, 5], data_export: [9, 4], data_warehouse_integration: [13, 8], third_party_data_integration: [43, 18] },
+  mixpanel: { event_analytics: [13, 8], funnels: [27, 27], retention_analysis: [25, 25], user_segmentation: [24, 26], user_journeys: [18, 11], session_replay: [7, 12], heatmaps: [8, 8], ab_testing: [36, 32], feature_flags: [13, 19], in_app_guidance_onboarding: [12, 13], surveys_feedback: [11, 10], apis: [14, 5], data_export: [8, 3], data_warehouse_integration: [9, 3], third_party_data_integration: [35, 17] },
+  pendo: { event_analytics: [6, 3], funnels: [13, 8], retention_analysis: [13, 6], user_segmentation: [17, 17], user_journeys: [17, 10], session_replay: [11, 14], heatmaps: [9, 8], ab_testing: [18, 19], feature_flags: [14, 14], in_app_guidance_onboarding: [17, 41], surveys_feedback: [17, 18], apis: [10, 7], data_export: [10, 4], data_warehouse_integration: [8, 2], third_party_data_integration: [30, 11] }
+};
 const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mode === "baseline_no_search" ? "Baseline (no search)" : mode;
 const getVendorVisibility = (mode, vendor) => getVisibility(mode).find((item) => item.vendor_id === vendor);
 const visibilityDelta = (vendor) => {
@@ -102,6 +109,22 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
             </tbody>
           </table>
         </div>
+        <details class="crosswalk-details">
+          <summary>View all 60 vendor-capability comparisons</summary>
+          <p class="data-note">Each row shows the current ProductBench classification beside the number of candidate response lines detected in each GEO condition. A zero means the heuristic detected no line for that vendor-capability pair; it does not establish that the model omitted or denied the feature.</p>
+          <div class="table-scroll">
+            <table class="dashboard-table">
+              <thead><tr><th>Platform</th><th>Capability</th><th>ProductBench assessment</th><th>Baseline candidate lines</th><th>Search-assisted candidate lines</th></tr></thead>
+              <tbody>
+                {vendors.flatMap((vendor) => categories.flatMap((category) => category.capabilities.map(([capabilityId, capabilityName]) => {
+                  const assessment = getAssessment(vendor.vendor_id, capabilityId);
+                  const counts = candidateLineCounts[vendor.vendor_id]?.[capabilityId] || [0, 0];
+                  return <tr><th>{vendor.vendor_name}</th><td>{capabilityName}</td><td><span class={"status status-" + (assessment?.status || "Unknown").toLowerCase()}>{assessment?.status || "Unknown"}</span></td><td>{counts[0]}</td><td>{counts[1]}</td></tr>;
+                })))}
+              </tbody>
+            </table>
+          </div>
+        </details>
         <p class="data-note">Counts are candidate lines, not unique responses or independently verified claims. They were extracted from baseline run #47540278186 and search-assisted run #47517720824. A line can be associated with more than one vendor or capability, and a detected status word may not describe the capability in the way the heuristic assumes. Missing labels are not evidence of omission; None and Unknown remain distinct. The full aggregate status-concordance metric is reported above and is not a factual-accuracy score.</p>
       </section>}
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
