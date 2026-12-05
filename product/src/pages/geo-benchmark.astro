@@ -35,7 +35,19 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
       <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">Experimental conditions</p><h2>Baseline and search-assisted runs</h2></div></div>
         <p>The dashboard includes both one-repetition runs: baseline without external search and search-assisted with shared Tavily results. Each condition contains 11 prompts × 3 providers (33 successful responses). Historical search-assisted visibility was backfilled from its archived raw responses because that original workflow predated dashboard export.</p>
-        <p class="data-note">Tavily retrieved five results per prompt; the same prompt-level result set was shared across providers. Search-source records count response-level assignments (33 × 5 = 165), not unique URLs. Retrieved URLs and snippets were not independently validated as evidence for model claims.</p>
+        <p class="data-note">Tavily retrieved five results per prompt; the same prompt-level result set was shared across providers. The 165 response-level assignments represent repeated uses of shared prompt-level results, not 165 unique sources. Retrieved URLs and snippets were not independently validated as evidence for model claims.</p>
+      </section>
+      <section class="dashboard-panel" aria-labelledby="metric-definitions-title">
+        <div class="panel-heading"><div><p class="eyebrow">Reading the results</p><h2 id="metric-definitions-title">Metric definitions and interpretation</h2></div></div>
+        <dl class="metric-definitions">
+          <div><dt>Response-level brand visibility</dt><dd>A successful response counts once for a platform if its name appears at least once in the response text. This measures presence, not prominence, recommendation quality or sentiment.</dd></div>
+          <div><dt>Literal brand occurrences</dt><dd>Regex-detected brand-name matches in response text. A response can contain multiple occurrences, so this count is not the same as the number of responses mentioning a platform.</dd></div>
+          <div><dt>Brand mention records</dt><dd>Response-by-platform rows in the processed data. One response can produce records for multiple platforms; these records are not literal name repetitions.</dd></div>
+          <div><dt>Candidate capability claims</dt><dd>Lines identified through vendor and capability keyword co-occurrence. They are heuristic candidates, not semantically verified claims or factuality checks.</dd></div>
+          <div><dt>Status concordance</dt><dd>Comparison of an unambiguous extracted status with the current ProductBench assessment. It is not a measure of factual accuracy: the assessment is a reference dataset, not independent proof of truth. This is a research analysis, not a metric displayed in the summary cards above.</dd></div>
+          <div><dt>Search-source records</dt><dd>Retrieved result assignments attached to responses. Because a prompt-level result set is shared across providers, repeated assignments are not unique sources or independent citations.</dd></div>
+        </dl>
+        <p class="data-note">The GEO benchmark is exploratory. Keyword-based extraction can miss context or produce false candidates, and retrieved URLs are not independently validated as support for model claims. See the <a href={import.meta.env.BASE_URL + "methodology/"}>methodology page</a> for the full experiment design and limitations.</p>
       </section>
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">AI visibility</p><h2>Vendor visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
@@ -61,7 +73,6 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
           {dashboard.providers.map((item) => <tr><th>{item.provider}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.response_count)}</td><td>{formatNumber(item.successful_responses)}</td><td>{item.avg_latency_seconds == null ? "—" : `${item.avg_latency_seconds.toFixed(2)} s`}</td></tr>)}
         </tbody></table></div>
       </section>}
-      <p class="method-note">Interpretation limits: response-level visibility measures presence, not recommendation quality. Literal occurrences count repeated regex matches; brand mention records count response × vendor rows. Candidate claims are keyword co-occurrence heuristics, not semantic fact-checks. Retrieved URLs are not independently validated evidence.</p>
     </div> : <section class="empty-dashboard">
       <span class="empty-icon" aria-hidden="true">↗</span><h2>No published benchmark snapshot yet</h2>
       <p>Run the GEO benchmark workflow. After successful processing, GitHub Actions publishes an aggregated JSON snapshot for this page.</p>
