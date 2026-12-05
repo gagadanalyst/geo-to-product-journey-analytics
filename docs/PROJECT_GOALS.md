@@ -37,6 +37,6 @@ These are separate evidence streams. A brand mention in a model response is not 
 
 ## Scope boundaries
 
-The current MVP has no custom backend, authentication, user accounts, server-side database or BigQuery integration. GA4 reporting is refreshed through CSV exports. GEO processing uses Python and DuckDB; dbt is not part of the current execution path.
+The current MVP has no custom backend, authentication, user accounts or server-side database. GA4 reporting is refreshed through CSV exports. GEO processing uses Python and DuckDB; dbt is not part of the current execution path.
 
 A measurable improvement in AI visibility is not a success requirement. Success is a usable public product, reproducible collection and processing, useful descriptive analysis, and transparent documentation.
