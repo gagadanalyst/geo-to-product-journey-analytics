@@ -2,7 +2,13 @@
 
 import unittest
 
-from collector.src.run_geo_benchmark import EmptyProviderResponse, extract_groq_text
+from unittest.mock import patch
+
+from collector.src.run_geo_benchmark import (
+    EmptyProviderResponse,
+    call_provider,
+    extract_groq_text,
+)
 
 
 class GroqResponseDiagnosticsTests(unittest.TestCase):
@@ -63,6 +69,25 @@ class GroqResponseDiagnosticsTests(unittest.TestCase):
             extract_groq_text({"choices": [{"message": {"content": [{"type": "text"}]}}]})
         self.assertEqual(raised.exception.details["content_type"], "list")
         self.assertIsNone(raised.exception.details["content_length"])
+
+
+class GroqGenerationSettingsTests(unittest.TestCase):
+    @patch.dict("os.environ", {"GROQ_API_KEY": "test-key"})
+    @patch("collector.src.run_geo_benchmark.post_json")
+    def test_uses_low_reasoning_and_reserved_completion_budget(self, mock_post_json):
+        mock_post_json.return_value = {
+            "choices": [{"message": {"content": "A concise answer"}, "finish_reason": "stop"}]
+        }
+
+        text, settings = call_provider("groq", "Prompt", "System prompt")
+
+        self.assertEqual(text, "A concise answer")
+        self.assertEqual(mock_post_json.call_args.args[3]["max_completion_tokens"], 2000)
+        self.assertEqual(mock_post_json.call_args.args[3]["reasoning_effort"], "low")
+        self.assertIs(mock_post_json.call_args.args[3]["include_reasoning"], False)
+        self.assertEqual(settings["max_completion_tokens"], 2000)
+        self.assertEqual(settings["reasoning_effort"], "low")
+        self.assertIs(settings["include_reasoning"], False)
 
 
 if __name__ == "__main__":
