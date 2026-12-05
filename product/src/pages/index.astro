@@ -57,8 +57,7 @@ const totalAssessments = vendors.length * totalCapabilities;
 
       <div class="results">
         <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
-          <table id="comparison-table">
-            <caption>Capability support across PostHog, Amplitude, Mixpanel and Pendo</caption>
+          <table id="comparison-table" aria-label="Product analytics platform capability comparison">
             <thead><tr>
               <th scope="col" class="capability-column">Capability</th>
               {vendors.map((vendor) => (
