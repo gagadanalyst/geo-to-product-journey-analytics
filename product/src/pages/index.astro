@@ -128,7 +128,7 @@ const researchDateLabel = researchDate || "Date not established";
                       return <td class="assessment-cell">
                         <span class={"status status-" + status.toLowerCase()}>{status}</span>
                         {docLink && <a class="capability-doc-link" href={docLink.url} target="_blank" rel="noreferrer">
-                          {status === "Unknown" ? "Related docs ↗" : `${name} docs ↗`}
+                          `${name} docs ↗`
                         </a>}
                       </td>;
                     })}
