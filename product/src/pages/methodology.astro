@@ -5,67 +5,120 @@ const totalCapabilities = categories.reduce((total, category) => total + categor
 const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) => item.assessment_date || vendor.assessment_date)).sort().at(-1);
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<SiteLayout title="Methodology | ProductBench" description="How ProductBench researches and assesses product analytics platform capabilities, evidence and limitations.">
+<SiteLayout title="Methodology | ProductBench" description="How ProductBench researches product analytics capabilities, evaluates evidence, runs GEO experiments and measures website activity.">
   <main id="main" class="methodology-page">
     <section class="page-hero page-width">
       <p class="eyebrow">Research principles</p>
       <h1>Evidence before rankings.</h1>
       <p class="hero-subheading">How the comparison is researched and assessed</p>
-      <p class="hero-copy">The comparison is designed to make platform capabilities easier to evaluate—not to declare a universal winner. This page explains the framework and how to interpret its findings.</p>
-      <p class="home-reviewed">Research last reviewed <strong class="review-date">{latestDate}</strong></p>
+      <p class="hero-copy">ProductBench makes product analytics platforms easier to evaluate through a consistent, evidence-led framework. It does not declare a universal winner. This page explains the scope, research process, classifications and measurement methods behind the published work.</p>
+      <p class="home-reviewed">Latest assessment date <strong class="review-date">{latestDate}</strong></p>
     </section>
 
     <section class="methodology-content page-width">
-      <div class="methodology-lead"><p class="eyebrow">Scope</p><h2>One framework across four platforms.</h2><p>PostHog, Amplitude, Mixpanel and Pendo are assessed against {totalCapabilities} product capabilities across five groups: core analytics, user behaviour, experimentation, engagement, and data and integration.</p></div>
-      <div class="methodology-status-table-wrap">
-        <table class="methodology-status-table">
-          <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Full</th><td>Available evidence establishes that the platform supports the capability within the assessed scope.</td></tr>
-            <tr><th scope="row">Partial</th><td>The capability is supported with meaningful limitations, dependencies or boundaries described in the assessment.</td></tr>
-            <tr><th scope="row">None</th><td>Research establishes that the capability is not supported within the assessed scope.</td></tr>
-            <tr><th scope="row">Unknown</th><td>The available evidence does not establish whether the capability is supported. <strong>Unknown is not the same as None.</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <section class="methodology-block"><p class="eyebrow">Assessment principles</p><h2>How to interpret the results</h2>
+      <section class="methodology-lead">
+        <p class="eyebrow">1 · Research scope</p>
+        <h2>One framework across four platforms.</h2>
+        <p>PostHog, Amplitude, Mixpanel and Pendo are assessed against {totalCapabilities} capabilities across five groups: core analytics, user behaviour, experimentation, engagement, and data and integration. This produces 60 vendor-capability assessments.</p>
+        <p>Capabilities are defined by ProductBench in plain language so that similarly named vendor features are assessed against the same intended function. The comparison focuses on product analytics and closely related functionality; it is not an exhaustive inventory of every product or module each vendor sells.</p>
+        <p><strong>Core</strong> and <strong>Advanced</strong> are editorial groupings created for this framework, not vendor labels or a recommendation about what every team must buy. Core covers foundational product-usage measurement. Advanced covers specialist behavioural, experimentation, engagement and data-ecosystem capabilities. Data and integration is marked optional because its relevance depends on a team's existing architecture and needs.</p>
+      </section>
+
+      <section class="methodology-block">
+        <p class="eyebrow">2 · Assessment method</p>
+        <h2>How capabilities are researched.</h2>
+        <h3>Evidence hierarchy</h3>
+        <p>Research prioritises sources in this order:</p>
+        <ol>
+          <li>Official product and feature pages.</li>
+          <li>Official technical and product documentation.</li>
+          <li>Official integration documentation.</li>
+          <li>Official pricing, packaging and plan pages.</li>
+        </ol>
+        <p>Third-party material may help identify a question or research lead, but it does not replace authoritative vendor evidence for a capability classification. Source links, collection dates, verification dates, evidence notes and plan or dependency details are retained with the research records where available.</p>
+        <h3>Research and review workflow</h3>
+        <p>Researchers identify relevant official sources and map them to the project capability definitions. Public pages may be collected with a lightweight HTTP workflow that uses a researcher-maintained source list, checks site robots rules and applies retrieval limits. Extracted passages are candidate evidence, not approved conclusions. A reviewer checks the source context, product scope, capability fit, plan restrictions and dependencies before an assessment is accepted.</p>
+        <p>The collector does not assign Full, Partial, None or Unknown and does not automatically update the approved assessment dataset. If a page cannot be retrieved, requires browser rendering or does not provide enough information, the gap remains for manual review. ProductBench does not bypass access controls or treat a failed retrieval as proof that a feature is unavailable.</p>
+        <h3>Assessment classifications</h3>
+        <div class="methodology-status-table-wrap">
+          <table class="methodology-status-table">
+            <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Full</th><td>Available evidence establishes that the product directly supports the capability as defined within the assessed scope.</td></tr>
+              <tr><th scope="row">Partial</th><td>Some, but not all, of the defined functionality is supported, or meaningful limitations, plan requirements or dependencies apply.</td></tr>
+              <tr><th scope="row">None</th><td>Evidence establishes that the product does not provide the capability within the assessed scope. A missing search result or undocumented feature alone is not sufficient.</td></tr>
+              <tr><th scope="row">Unknown</th><td>Available evidence is insufficient, ambiguous or conflicting. <strong>Unknown is not the same as None.</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Classifications describe documented support, not feature quality, usability, implementation effort or suitability for a particular organisation. ProductBench does not conduct comprehensive hands-on product testing, performance benchmarking or a full trial of every plan. Those questions require direct evaluation with the vendor.</p>
+      </section>
+
+      <section class="methodology-block">
+        <p class="eyebrow">3 · Interpreting the comparison</p>
+        <h2>How to interpret the results.</h2>
         <div class="principle-list">
-          <article><h3>No universal winner</h3><p>There is no weighted score or automatic winner. The right choice depends on your team's requirements, constraints and priorities.</p></article>
-          <article><h3>Product boundaries matter</h3><p>Assessments distinguish native capabilities from separate products, add-ons, plan restrictions and partner dependencies where the research establishes those distinctions.</p></article>
-          <article><h3>Integration direction matters</h3><p>Where relevant, inbound and outbound integration support are assessed separately rather than treated as one undifferentiated capability.</p></article>
-          <article><h3>Evidence is inspectable</h3><p>Each assessment provides an explanation and links to its supporting evidence or clearly labelled research leads. Follow the sources to review the context yourself.</p></article>
-          <article><h3>Research has limits</h3><p>Product capabilities, packaging and documentation can change. Findings reflect the evidence reviewed on the displayed assessment dates and should be rechecked with vendors before making a purchasing decision.</p></article>
+          <article><h3>No universal winner</h3><p>There is no weighted score or automatic winner. The right choice depends on your team's requirements, constraints, architecture and priorities.</p></article>
+          <article><h3>Product boundaries matter</h3><p>Assessments distinguish functionality native to the assessed product from separate products, add-ons, plan restrictions, beta availability and partner dependencies where the evidence establishes those distinctions. A feature elsewhere in a vendor's portfolio is not automatically counted as native support.</p></article>
+          <article><h3>Integration direction matters</h3><p>For APIs, data export, data warehouse integration and third-party data integration, inbound and outbound flows are considered separately where applicable. Inbound means external data enters the assessed product; outbound means product data moves to an external system. Evidence for one direction does not establish the other. Data export is outbound-only, so inbound is not applicable.</p></article>
+          <article><h3>Evidence is traceable, with limits</h3><p>Assessment records retain explanations, source URLs, evidence references and research notes where available. The comparison links to vendor documentation and relevant sources; some unresolved questions remain research leads rather than confirmed evidence. A source link is an invitation to inspect context, not a guarantee that every claim has been independently tested.</p></article>
+          <article><h3>Dates and packaging can change</h3><p>Findings reflect the evidence reviewed on the displayed assessment dates. Product capabilities, plans and documentation change, so verify important details with vendors before purchasing. The intended review policy is periodic, with monthly review as the target cadence; this should not be read as proof that an automated monthly refresh is running.</p></article>
+          <article><h3>Independence</h3><p>ProductBench does not sell rankings or accept paid placement for assessment outcomes. Vendors do not determine classifications or receive preferential treatment in the comparison.</p></article>
         </div>
       </section>
+
       <section class="methodology-block">
-        <p class="eyebrow">Experiment design</p>
-        <h2>How the GEO benchmark was run</h2>
-        <p>The GEO benchmark evaluates how language models respond to a versioned library of 11 prompts about product analytics platforms. Each prompt is sent to three provider APIs using a shared system prompt. The published snapshot represents one repetition per prompt and provider: 33 successful responses in total.</p>
-        <h3>Providers and models</h3>
+        <p class="eyebrow">4 · GEO experiment design</p>
+        <h2>How the GEO benchmark was run.</h2>
+        <p>The GEO experiment examines how language-model responses describe four product analytics platforms under two prompt conditions: without external search and with shared search-assisted context. It is a controlled, descriptive experiment—not a measurement of every AI product, user query or real-world recommendation.</p>
+        <h3>Prompts and providers</h3>
+        <p>The versioned prompt library <code>productbench_geo_prompt_library</code> v1.0.0 contains 11 prompts (P001–P011): nine name one or more platforms and two are unbranded. A shared system prompt v1.0.0 is used across providers. Each condition in the published comparison used one repetition of each prompt with three provider/model combinations, yielding 33 successful responses per condition.</p>
         <ul>
           <li><strong>Groq:</strong> GPT-OSS 120B (<code>openai/gpt-oss-120b</code>).</li>
           <li><strong>Cloudflare Workers AI:</strong> Llama 3.3 70B (<code>@cf/meta/llama-3.3-70b-instruct-fp8-fast</code>).</li>
           <li><strong>Cohere:</strong> Command R7B (<code>command-r7b-12-2024</code>).</li>
         </ul>
-        <h3>Two benchmark conditions</h3>
-        <p><strong>Baseline (no search)</strong> sends the original prompt without external search context and does not call Tavily. <strong>Search-assisted</strong> uses the Tavily Search API (general topic, basic search depth) to retrieve up to five web results for each prompt and repetition. The original prompt text is preserved; retrieved result context is appended before the model request.</p>
-        <p>For a given prompt and repetition, the same Tavily result set is shared across all three providers. This keeps the search inputs consistent across models rather than allowing each provider to receive a different result set. The search-assisted condition therefore tests responses with shared Tavily-supplied context; it does not test each provider's native browsing or search feature.</p>
-        <h3>Collection and failure handling</h3>
-        <p>The benchmark is run through a manually dispatched GitHub Actions workflow. The repetition setting can be configured from one to three. Provider responses, model identifiers, prompt and system-prompt versions, experiment condition, generation settings, timing, and search metadata are retained in the raw response records. In search-assisted mode, a search failure or an empty usable result set is recorded as a failed response; the runner does not silently fall back to the baseline condition.</p>
-        <h3>Processing and interpretation</h3>
-        <p>Responses are processed into DuckDB tables for response records, literal brand mentions, URLs, candidate capability claims and retrieved search sources. Claim extraction uses keyword co-occurrence heuristics; it is not semantic fact-checking. Retrieved URLs are recorded but not independently fetched or validated as support for nearby model claims. Search snippets are treated as untrusted reference material, not instructions.</p>
-        <p class="data-note"><strong>Published comparison:</strong> two separate one-repetition runs, each with 11 prompts, three providers and 33 successful responses. The search-assisted historical visibility data was backfilled from the archived raw artifact because its original workflow did not produce a dashboard export. The 165 Tavily source records represent response-level assignments of five shared results per prompt, not 165 unique websites. See the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/GEO_FINDINGS.md" target="_blank" rel="noreferrer">GEO findings and comparison report ↗</a> for the descriptive results and limitations.</p>
+        <h3>Experimental conditions</h3>
+        <p><strong>Baseline (no search)</strong> sends the versioned prompt without external search context and makes no Tavily request. <strong>Search-assisted</strong> uses Tavily Search (general topic, basic search depth) to retrieve up to five results for each prompt and repetition. The original prompt is preserved and the retrieved context is appended to the model request. For a given prompt and repetition, the same retrieved result set is shared across all three providers. This tests shared Tavily-supplied context; it does not test each provider's native browsing or search feature.</p>
+        <h3>Generation settings and comparability</h3>
+        <p>Generation settings are held constant between the two conditions within each provider, but are not identical across providers. Groq uses its provider-default temperature, a 2,000-token completion limit, low reasoning effort and no included reasoning. Cloudflare and Cohere use temperature 0 and a 700-token maximum. Results can therefore be compared between conditions within a provider more directly than they can be used to rank providers against one another.</p>
+        <h3>Collection and processing</h3>
+        <p>The benchmark is dispatched through GitHub Actions. Raw response records retain provider and model identifiers, prompt and system-prompt versions, condition, generation settings, timing, search metadata and response text. Search failures or empty usable result sets are recorded as failures; the runner does not silently fall back to the no-search condition.</p>
+        <p>Responses are processed into DuckDB tables for response records, brand mentions, response URLs, candidate capability claims and retrieved search sources. The published dashboard uses aggregated data and does not expose raw model responses or search snippets.</p>
+        <h3>Metric definitions</h3>
+        <ul>
+          <li><strong>Response-level brand visibility:</strong> a successful response counts once for a platform if its name appears at least once in the response text. It measures presence, not prominence, recommendation quality or sentiment.</li>
+          <li><strong>Literal brand occurrences:</strong> regex-detected name repetitions. One response can contain multiple occurrences, so this is not the same as response-level visibility.</li>
+          <li><strong>Brand mention records:</strong> response-by-platform rows in the processed data, not literal occurrences.</li>
+          <li><strong>Candidate capability claims:</strong> lines identified through vendor/capability keyword co-occurrence. These are heuristic candidates, not semantically verified claims.</li>
+          <li><strong>Status concordance:</strong> comparison of an unambiguous extracted status with the current ProductBench assessment. It is not a measure of factual accuracy; the assessment is a reference dataset, not independent proof of truth.</li>
+          <li><strong>Search-source records:</strong> retrieved result assignments attached to responses. Repeated assignments of a shared prompt-level result set are not unique sources.</li>
+        </ul>
+        <p class="data-note"><strong>Published sample:</strong> two one-repetition runs, each with 11 prompts, three providers and 33 successful responses. The search-assisted run used five results per prompt: 55 prompt-level result slots shared across providers, represented as 165 response-level assignments and 39 distinct URLs. The historical search-assisted visibility data was backfilled from its archived raw responses because that run predated dashboard export.</p>
+        <h3>GEO limitations</h3>
+        <p>The sample is small and exploratory. There are no repeated trials sufficient for statistical inference, confidence intervals or significance testing, and no causal claim that search improves visibility. Provider behaviour and generation settings differ. Keyword extraction can miss context or produce false candidates. Tavily snippets and URLs in model responses were not independently checked for reachability or validated as support for adjacent claims. Response-level visibility does not measure model recommendation quality or what users actually see in a live product.</p>
+        <p>See the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/GEO_FINDINGS.md" target="_blank" rel="noreferrer">GEO findings and comparison report ↗</a> for the observed results, breakdowns and detailed limitations, and the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/GEO_PROCESSING.md" target="_blank" rel="noreferrer">GEO processing notes ↗</a> for the data model and processing rules.</p>
       </section>
-      <p class="methodology-source">See the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/GEO_FINDINGS.md" target="_blank" rel="noreferrer">GEO benchmark findings report ↗</a> for the baseline-versus-search-assisted results, data definitions and limitations.</p>
+
+      <section class="methodology-block">
+        <p class="eyebrow">5 · Website analytics</p>
+        <h2>How ProductBench usage is measured.</h2>
+        <p>Website analytics describe activity on the ProductBench website. They are separate from the vendor capability assessments and GEO experiment: website visits do not measure AI model impressions, and GEO visibility does not establish that a visitor arrived at or used ProductBench.</p>
+        <p>ProductBench uses its own Google Analytics 4 property. The published report is built from five tabs in a saved GA4 Free-form Exploration: daily performance, acquisition channels, landing pages, devices and countries. Exports are imported manually into a validated JSON snapshot and published with the static site. The public page displays aggregate metrics only; it does not expose user-level records, identifiers or event parameters.</p>
+        <p>Website instrumentation records interactions including comparison searches, capability filter use, methodology-page opens, evidence-link clicks, assessment-detail opens and vendor outbound clicks. Vendor outbound links are tagged with ProductBench referral campaign parameters. This measures the outbound click from ProductBench; downstream visits and conversions depend on the vendor's own analytics and are not visible to ProductBench.</p>
+        <p>GA4 reporting can be delayed, and attribution—particularly for referrals from AI assistants or privacy-restricted browsers—may be incomplete. Event collection indicates that an interaction was recorded, not why a visitor acted or whether a platform is suitable. The analytics report is descriptive and is not joined to individual GEO responses or user identities.</p>
+        <p>For the export and refresh procedure, see <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/DASHBOARD_DATA.md#ga4-website-analytics" target="_blank" rel="noreferrer">GA4 dashboard data instructions ↗</a>.</p>
+      </section>
+
       <section class="methodology-cta" aria-labelledby="methodology-cta-title">
         <div class="methodology-cta-copy">
           <p class="eyebrow">Ready to compare?</p>
           <h2 id="methodology-cta-title">Explore the platform assessments.</h2>
-          <p>See capabilities side by side and inspect the evidence behind each status.</p>
+          <p>See capabilities side by side and follow the source links behind each assessment.</p>
         </div>
         <a class="methodology-cta-button" href={baseUrl}>Back to comparison <span aria-hidden="true">→</span></a>
       </section>
-      <p class="methodology-source">Research files and assessment records are available in the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">project research repository ↗</a>. See also the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/GEO_PROCESSING.md" target="_blank" rel="noreferrer">GEO processing notes ↗</a>.</p>
+      <p class="methodology-source">Research records and assessment data are maintained in the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">project research repository ↗</a>. The published <a href={baseUrl + "geo-benchmark/"}>GEO benchmark ↗</a> and <a href={baseUrl + "website-analytics/"}>website analytics ↗</a> pages show the corresponding aggregate reports.</p>
     </section>
   </main>
 </SiteLayout>
