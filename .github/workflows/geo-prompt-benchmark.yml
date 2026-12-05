@@ -33,6 +33,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run GEO runner unit tests
+        run: python -m unittest collector.tests.test_run_geo_benchmark
+
       - name: Validate prompt library
         run: python collector/src/run_geo_benchmark.py --validate-only
 
