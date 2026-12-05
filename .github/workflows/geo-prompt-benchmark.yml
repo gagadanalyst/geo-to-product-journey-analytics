@@ -45,7 +45,7 @@ jobs:
         run: python -m pip install -r requirements-analytics.txt
 
       - name: Run GEO collector and processing unit tests
-        run: python -m unittest collector.tests.test_run_geo_benchmark collector.tests.test_search_assisted data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard data_pipeline.tests.test_export_geo_dashboard
+        run: python -m unittest collector.tests.test_run_geo_benchmark collector.tests.test_search_assisted data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard
 
       - name: Validate prompt library
         run: python collector/src/run_geo_benchmark.py --validate-only
