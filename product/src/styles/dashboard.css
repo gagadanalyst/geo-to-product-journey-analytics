@@ -68,3 +68,6 @@
 @media (max-width:1000px) { .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .coverage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:720px) { .dashboard-heading { flex-direction:column; } .dashboard-meta { justify-items:start; text-align:left; } .dashboard-two-column { grid-template-columns:1fr; } .metric-definitions { grid-template-columns:1fr; } .dashboard-panel { padding:15px; } .daily-bars { gap:2px; } .daily-bar-item small { font-size:8px; } }
 @media (max-width:480px) { .metric-grid { gap:8px; } .metric-card { padding:13px; } .metric-card strong { font-size:25px; } .coverage-grid { gap:8px; } }
+
+/* Supporting benchmark explanations sit slightly below the section headings. */
+.benchmark-explainer { font-size:13px; line-height:1.55; }
