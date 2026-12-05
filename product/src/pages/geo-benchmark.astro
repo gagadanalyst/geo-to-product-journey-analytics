@@ -31,6 +31,12 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         </div>
         <p class="data-note">A benchmark run is one experimental snapshot. Compare baseline and search-assisted results only when both conditions have been collected with comparable prompts, providers and repetition settings.</p>
       </section>
+      <section class="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Search condition</p><h2>Search-assisted evaluation</h2></div></div>
+        <p>The published snapshot is a <strong>search-assisted</strong> run. The original versioned prompts were kept unchanged; Tavily Search retrieved up to five general web results for each prompt and repetition, and the same result set was supplied as additional context to Groq, Cloudflare Workers AI and Cohere.</p>
+        <p>Search context was added to the model prompt. This tests model responses with shared, externally retrieved context—not each provider's native web-search or browsing feature. Search failures or empty usable result sets were recorded as failed responses rather than silently falling back to the no-search condition.</p>
+        <p class="data-note">The {formatNumber(metrics.search_sources)} search-source records are retrieved result records, not necessarily unique sources. URLs and snippets were not independently verified as evidence for model claims. This snapshot contains the search-assisted condition only, so it does not establish a baseline-versus-search lift.</p>
+      </section>
       {dashboard.runs?.length > 0 && <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">Experiment history</p><h2>Recent benchmark runs</h2><p>Each row is a separate collection cycle; use the condition label to distinguish the control from search-assisted runs.</p></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Run</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Prompts</th></tr></thead><tbody>

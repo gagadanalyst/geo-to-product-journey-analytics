@@ -37,6 +37,25 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
           <article><h3>Research has limits</h3><p>Product capabilities, packaging and documentation can change. Findings reflect the evidence reviewed on the displayed assessment dates and should be rechecked with vendors before making a purchasing decision.</p></article>
         </div>
       </section>
+      <section class="methodology-block">
+        <p class="eyebrow">Experiment design</p>
+        <h2>How the GEO benchmark was run</h2>
+        <p>The GEO benchmark evaluates how language models respond to a versioned library of 11 prompts about product analytics platforms. Each prompt is sent to three provider APIs using a shared system prompt. The published snapshot represents one repetition per prompt and provider: 33 successful responses in total.</p>
+        <h3>Providers and models</h3>
+        <ul>
+          <li><strong>Groq:</strong> GPT-OSS 120B (<code>openai/gpt-oss-120b</code>).</li>
+          <li><strong>Cloudflare Workers AI:</strong> Llama 3.3 70B (<code>@cf/meta/llama-3.3-70b-instruct-fp8-fast</code>).</li>
+          <li><strong>Cohere:</strong> Command R7B (<code>command-r7b-12-2024</code>).</li>
+        </ul>
+        <h3>Two benchmark conditions</h3>
+        <p><strong>Baseline (no search)</strong> sends the original prompt without external search context and does not call Tavily. <strong>Search-assisted</strong> uses the Tavily Search API (general topic, basic search depth) to retrieve up to five web results for each prompt and repetition. The original prompt text is preserved; retrieved result context is appended before the model request.</p>
+        <p>For a given prompt and repetition, the same Tavily result set is shared across all three providers. This keeps the search inputs consistent across models rather than allowing each provider to receive a different result set. The search-assisted condition therefore tests responses with shared Tavily-supplied context; it does not test each provider's native browsing or search feature.</p>
+        <h3>Collection and failure handling</h3>
+        <p>The benchmark is run through a manually dispatched GitHub Actions workflow. The repetition setting can be configured from one to three. Provider responses, model identifiers, prompt and system-prompt versions, experiment condition, generation settings, timing, and search metadata are retained in the raw response records. In search-assisted mode, a search failure or an empty usable result set is recorded as a failed response; the runner does not silently fall back to the baseline condition.</p>
+        <h3>Processing and interpretation</h3>
+        <p>Responses are processed into DuckDB tables for response records, literal brand mentions, URLs, candidate capability claims and retrieved search sources. Claim extraction uses keyword co-occurrence heuristics; it is not semantic fact-checking. Retrieved URLs are recorded but not independently fetched or validated as support for nearby model claims. Search snippets are treated as untrusted reference material, not instructions.</p>
+        <p class="data-note"><strong>Current published snapshot:</strong> search-assisted condition only, with 11 prompts, three providers, one repetition, 33 successful responses and 165 retrieved search-source records. These are result records, not necessarily 165 unique websites. A baseline-versus-search comparison requires separately collected runs with matching prompts, providers and repetition settings.</p>
+      </section>
       <section class="methodology-cta" aria-labelledby="methodology-cta-title">
         <div class="methodology-cta-copy">
           <p class="eyebrow">Ready to compare?</p>
@@ -45,7 +64,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
         </div>
         <a class="methodology-cta-button" href={baseUrl}>Back to comparison <span aria-hidden="true">→</span></a>
       </section>
-      <p class="methodology-source">Research files and assessment records are available in the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">project research repository ↗</a>.</p>
+      <p class="methodology-source">Research files and assessment records are available in the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">project research repository ↗</a>. See also the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/GEO_PROCESSING.md" target="_blank" rel="noreferrer">GEO processing notes ↗</a>.</p>
     </section>
   </main>
 </SiteLayout>
