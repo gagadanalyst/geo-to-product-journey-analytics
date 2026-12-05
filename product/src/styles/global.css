@@ -158,10 +158,30 @@ tbody tr[data-capability-row]:hover > * { background: #e3f0f3; }
 .methodology-page h1 { max-width: 850px; color: #263747; font-size: clamp(30px, 3vw, 38px); letter-spacing: -.045em; }
 .methodology-page .hero-copy { max-width: 780px; }
 .methodology-page .methodology-content { padding-bottom: 24px; }
-.methodology-page .methodology-grid article, .methodology-page .methodology-cta { border-color: #e8e2da; border-radius: 8px; background: #fbfaf6; box-shadow: none; }
 .methodology-page .methodology-grid h3, .methodology-page .principle-list h3 { color: #344652; }
+.methodology-page .methodology-status-table-wrap { overflow-x: auto; margin: 18px 0 30px; border: 1px solid #e8e2da; border-radius: 9px; background: #fffefa; }
+.methodology-page .methodology-status-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.methodology-page .methodology-status-table th, .methodology-page .methodology-status-table td { padding: 13px 17px; border-bottom: 1px solid #eee9e2; text-align: left; vertical-align: top; }
+.methodology-page .methodology-status-table thead th { background: #f5f3ed; color: #596970; font-size: 11px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+.methodology-page .methodology-status-table tbody th { width: 120px; color: #344652; font-weight: 750; white-space: nowrap; }
+.methodology-page .methodology-status-table tbody td { color: #66727a; }
+.methodology-page .methodology-status-table tbody tr:last-child > * { border-bottom: 0; }
+.methodology-page .methodology-status-table tbody tr:hover > * { background: #faf8f3; }
+.methodology-page .methodology-cta { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin: 30px 0 22px; padding: clamp(20px, 3vw, 30px); border: 1px solid #e8e2da; border-radius: 10px; background: #f7f4ed; }
+.methodology-page .methodology-cta-copy { max-width: 650px; }
+.methodology-page .methodology-cta h2 { margin: 0 0 7px; color: #344652; font-size: clamp(19px, 2vw, 23px); line-height: 1.25; letter-spacing: -.025em; }
+.methodology-page .methodology-cta p:not(.eyebrow) { margin: 0; color: #68747b; font-size: 14px; line-height: 1.6; }
+.methodology-page .methodology-cta .eyebrow { margin-bottom: 7px; }
+.methodology-page .methodology-cta-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 0 18px; border: 1px solid #b85d48; border-radius: 7px; background: #c96c55; color: #fff; font-size: 14px; font-weight: 750; text-decoration: none; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.methodology-page .methodology-cta-button:hover { border-color: #984b3b; background: #b85d48; transform: translateY(-1px); }
+.methodology-page .methodology-cta-button:focus-visible { outline: 3px solid #263747; outline-offset: 3px; }
 .methodology-page .methodology-source a { color: #ae624f; }
-.methodology-page .primary-cta { background: #c96c55; color: #fff; border-color: #b85d48; }
+@media (max-width: 640px) {
+  .methodology-page .methodology-status-table th, .methodology-page .methodology-status-table td { padding: 11px 12px; }
+  .methodology-page .methodology-status-table tbody th { width: 82px; }
+  .methodology-page .methodology-cta { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .methodology-page .methodology-cta-button { width: 100%; box-sizing: border-box; }
+}
 @media (max-width: 1100px) {
   .app-shell { width: 94vw; }
   .capability-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
