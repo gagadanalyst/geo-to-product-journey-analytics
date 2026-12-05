@@ -7,18 +7,17 @@ const totalAssessments = vendors.length * totalCapabilities;
 <SiteLayout title="ProductBench — Compare product analytics platforms" description="Compare PostHog, Amplitude, Mixpanel and Pendo across 15 product capabilities. Explore independent assessments and the evidence behind every status.">
   <main id="main">
     <section class="workspace-intro" aria-labelledby="page-title">
-      <h1 id="page-title">Compare product analytics platforms.</h1>
-      <p class="hero-copy">Explore capabilities, understand trade-offs and inspect the evidence behind every assessment.</p>
+      <div class="intro-copy">
+        <h1 id="page-title">Compare product analytics platforms.</h1>
+        <p class="hero-copy">Explore capabilities, understand trade-offs and inspect the evidence behind every assessment.</p>
+      </div>
       <div class="research-scope" aria-label="Research scope">
+        <div class="platform-names">
+          {vendors.map((vendor) => <a href={vendorMeta[vendor.vendor_id].url} target="_blank" rel="noreferrer">{vendorMeta[vendor.vendor_id].name}<span aria-hidden="true">↗</span></a>)}
+        </div>
         <div class="scope-metrics">
           <span><strong>{totalCapabilities}</strong> capabilities</span>
           <span><strong>{totalAssessments}</strong> assessments</span>
-        </div>
-        <div class="scope-platforms">
-          <span class="platform-count">4 platforms</span>
-          <div class="platform-names">
-            {vendors.map((vendor) => <a href={vendorMeta[vendor.vendor_id].url} target="_blank" rel="noreferrer">{vendorMeta[vendor.vendor_id].name}<span aria-hidden="true">↗</span></a>)}
-          </div>
         </div>
       </div>
     </section>
