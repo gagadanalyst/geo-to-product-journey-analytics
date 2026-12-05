@@ -12,23 +12,24 @@ ProductBench is the user-facing comparison product within the broader GEO-to-Pro
 - [Project Execution Plan](docs/PROJECT_EXECUTION_PLAN.md)
 - [Project Specification](docs/PROJECT_SPEC.md)
 - [Project Progress and Restart Notes](docs/PROJECT_PROGRESS.md)
+- [GEO response processing and evaluation](docs/GEO_PROCESSING.md)
 
 ## Repository data
 
-GEO prompt-runner outputs and derived analytical data are stored locally under collected_geo_data/:
+GEO benchmark outputs and derived analytical data are stored locally under `collected_geo_data/`:
 
-- collected_geo_data/raw/ — append-only raw JSONL responses.
-- collected_geo_data/processed/ — structured outputs and DuckDB data.
+- `collected_geo_data/raw/` — preserved raw JSONL responses.
+- `collected_geo_data/processed/` — structured DuckDB analytical data.
 
-Collected data is excluded from Git and should be backed up separately. Static platform and capability data used by ProductBench belongs under product/data/.
+Collected data is excluded from Git and should be backed up separately. GitHub Actions benchmark artifacts are retained for 90 days. Static platform and capability data used by ProductBench belongs under `product/data/` and `docs/research/`.
 
 ## Project components
 
 - `product/` — ProductBench, the user-facing Astro product.
-- `collector/` — Gemini prompt library and GEO response collection.
-- `data_pipeline/` — Python validation and processing into DuckDB.
+- `collector/` — versioned prompt library and fixed-provider GEO benchmark runner (Groq, Cloudflare Workers AI and Cohere).
+- `data_pipeline/` — deterministic response extraction, assessment comparison and DuckDB persistence.
 - `analytics_engineering/` — dbt + DuckDB transformations, tests and analytical models.
 - `collected_geo_data/` — local raw JSONL and processed analytical data.
-- `docs/` — project planning, specification and progress records.
+- `docs/` — project planning, methodology and progress records.
 
-Data flow: Gemini API → collector → raw JSONL → data_pipeline → DuckDB → analytics_engineering (dbt) → findings. GA4 measures ProductBench visitor behaviour separately; do not conflate GEO observations with website events.
+Data flow: provider APIs → collector → raw JSONL → Python processing → DuckDB → analytics engineering → findings. GA4 measures ProductBench visitor behaviour separately; do not conflate GEO observations with website events.
