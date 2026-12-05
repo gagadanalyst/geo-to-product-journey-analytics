@@ -13,38 +13,45 @@
   font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
   color: var(--ink);
 }
-body { min-width: 320px; background: #e9d9d2; color: var(--ink); }
-.toronto-scene {
-  min-height: 100vh; padding: clamp(18px, 4vw, 54px);
-  display: grid; place-items: center;
-  background-color: #e9d9d2;
-  background-image: linear-gradient(180deg, rgba(247,229,221,.20), rgba(232,218,209,.12)), url("./toronto-waterfront.svg");
-  background-position: center; background-size: cover; background-attachment: fixed;
+body { min-width: 320px; margin: 0; background: #e9d9d2; color: var(--ink); }
+.skip-link {
+  position: fixed; z-index: 20; top: 12px; left: 12px;
+  transform: translateY(-160%); padding: 10px 14px; border-radius: 6px;
+  background: #263747; color: #fff; font-size: 14px; font-weight: 650;
 }
-.app-window {
-  width: min(1560px, 100%); min-height: min(900px, calc(100vh - 72px));
-  display: grid; grid-template-columns: 224px minmax(0, 1fr);
-  overflow: hidden; border: 1px solid rgba(255,255,255,.78); border-radius: 19px;
-  background: #fffefa; box-shadow: 0 24px 80px rgba(47,48,51,.19), 0 3px 12px rgba(47,48,51,.08);
+.skip-link:focus { transform: translateY(0); outline: 3px solid #f0b45a; outline-offset: 3px; }
+.toronto-scene {
+  box-sizing: border-box; width: 100%; min-height: 100svh;
+  padding: 24px clamp(18px, 2.4vw, 38px);
+  display: grid; grid-template-columns: 156px minmax(0, 1fr);
+  align-items: stretch; gap: clamp(18px, 2.2vw, 34px);
+  background: #d6b3a5 url("./toronto-waterfront.svg") center / cover no-repeat fixed;
 }
 .app-sidebar {
-  display: flex; flex-direction: column; padding: 28px 18px 22px;
-  background: #f4f0e9; border-right: 1px solid #e8e1d8;
+  display: flex; flex-direction: column; align-self: stretch;
+  padding: 24px 8px 18px; color: #263747;
 }
-.wordmark { display: inline-block; width: fit-content; margin: 0 0 8px 5px; color: #263747; font-size: 27px; line-height: 1.1; font-weight: 800; letter-spacing: -.055em; text-decoration: none; }
-.wordmark span { color: #d66f58; }
-.sidebar-kicker { margin: 0 5px 34px; color: #8b8179; font-size: 9px; line-height: 1.5; font-weight: 700; letter-spacing: .11em; }
+.wordmark { display: inline-block; width: fit-content; margin: 0 0 8px 5px; color: #263747; font-size: 27px; line-height: 1.1; font-weight: 800; letter-spacing: -.055em; text-decoration: none; text-shadow: 0 1px 12px rgba(255,250,242,.5); }
+.wordmark span { color: #b9513d; }
+.sidebar-kicker { margin: 0 5px 34px; color: #42545b; font-size: 9px; line-height: 1.5; font-weight: 750; letter-spacing: .09em; }
 .sidebar-nav { display: grid; gap: 7px; }
-.nav-link { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 12px; border-radius: 8px; color: #56636c; text-decoration: none; font-size: 14px; font-weight: 600; }
-.nav-link:hover, .nav-link[aria-current="page"] { color: #263747; background: #e8e1d8; }
-.nav-link[aria-current="page"] { box-shadow: inset 3px 0 #d66f58; }
-.nav-icon { width: 18px; color: #a06e5d; text-align: center; font-size: 17px; }
-.sidebar-bottom { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 14px 5px 0; border-top: 1px solid #e2dbd2; color: #8a8981; font-size: 11px; line-height: 1.45; }
-.sidebar-bottom strong { color: #4b5a62; font-weight: 650; }
-.toronto-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #f0ddd4; color: #c56b55; font-size: 18px; }
-.app-main { min-width: 0; display: flex; flex-direction: column; }
-.workspace { width: 100%; max-width: 1420px; margin: 0 auto; padding: clamp(26px, 3.5vw, 52px); flex: 1; }
-.site-footer { display: flex; justify-content: space-between; gap: 16px; padding: 16px clamp(26px, 3.5vw, 52px); border-top: 1px solid #eee9e2; background: #fffefa; color: #858780; font-size: 11px; }
+.nav-link { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 12px; border: 1px solid rgba(255,255,255,.34); border-radius: 8px; background: rgba(255,250,242,.68); color: #42545b; text-decoration: none; font-size: 13px; font-weight: 650; backdrop-filter: blur(8px); }
+.nav-link:focus-visible { outline: 3px solid #263747; outline-offset: 2px; }
+.nav-link:hover, .nav-link[aria-current="page"] { color: #263747; background: rgba(255,252,246,.94); }
+.nav-link[aria-current="page"] { box-shadow: inset 3px 0 #c96c55; }
+.nav-icon { width: 18px; color: #a45d4c; text-align: center; font-size: 17px; }
+.sidebar-bottom { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 14px 5px 0; border-top: 1px solid rgba(255,255,255,.5); color: #42545b; font-size: 11px; line-height: 1.45; text-shadow: 0 1px 8px rgba(255,250,242,.55); }
+.sidebar-bottom strong { color: #263747; font-weight: 750; }
+.toronto-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: rgba(255,250,242,.8); color: #b85f49; font-size: 18px; }
+.app-window {
+  width: 100%; min-width: 0; height: calc(100svh - 48px); min-height: 0;
+  align-self: center; overflow: hidden; border: 1px solid rgba(255,255,255,.9);
+  border-radius: 18px; background: #fffefa;
+  box-shadow: 0 24px 80px rgba(47,48,51,.24), 0 3px 12px rgba(47,48,51,.10);
+}
+.app-main { width: 100%; height: 100%; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.workspace { box-sizing: border-box; width: 100%; max-width: 1500px; min-height: 0; margin: 0 auto; padding: clamp(24px, 3vw, 48px); flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.site-footer { flex: 0 0 auto; display: flex; justify-content: space-between; gap: 16px; padding: 14px clamp(24px, 3vw, 48px); border-top: 1px solid #eee9e2; background: #fffefa; color: #858780; font-size: 11px; }
 .site-footer a { color: #68757b; text-decoration: none; }
 .site-footer a:hover { color: #bd604b; }
 .workspace-intro { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 28px; }
@@ -145,21 +152,20 @@ tbody tr[data-capability-row]:hover > * { background: #f8f1e9; }
 .methodology-page .methodology-source a { color: #ae624f; }
 .methodology-page .primary-cta { background: #c96c55; color: #fff; border-color: #b85d48; }
 @media (max-width: 1100px) {
-  .app-window { grid-template-columns: 196px minmax(0, 1fr); }
   .capability-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .workspace { padding: 30px; }
   .workspace-intro { align-items: flex-start; flex-direction: column; }
   .intro-meta { justify-content: flex-start; }
 }
 @media (max-width: 760px) {
-  .toronto-scene { display: block; min-height: 100vh; padding: 0; background-attachment: scroll; }
-  .app-window { min-height: 100vh; display: flex; flex-direction: column; border: 0; border-radius: 0; }
-  .app-sidebar { padding: 15px 18px 10px; border-right: 0; border-bottom: 1px solid #e8e1d8; }
-  .wordmark { margin: 0 0 8px; font-size: 25px; }
+  .toronto-scene { display: flex; flex-direction: column; min-height: 100svh; padding: 10px; gap: 9px; background-attachment: scroll; }
+  .app-sidebar { display: block; padding: 4px 2px 0; }
+  .wordmark { margin: 0 0 8px 3px; font-size: 25px; }
   .sidebar-kicker, .sidebar-bottom { display: none; }
   .sidebar-nav { display: flex; gap: 7px; }
-  .nav-link { min-height: 36px; padding: 0 11px; font-size: 12px; }
+  .nav-link { min-height: 36px; padding: 0 11px; font-size: 12px; background: rgba(255,250,242,.82); }
   .nav-link[aria-current="page"] { box-shadow: inset 0 -2px #d66f58; }
+  .app-window { height: calc(100svh - 100px); min-height: min(460px, calc(100svh - 100px)); border-radius: 12px; }
   .workspace { padding: 25px 18px 32px; }
   .workspace-intro { margin-bottom: 22px; }
   .workspace-intro h1 { font-size: 29px; }
