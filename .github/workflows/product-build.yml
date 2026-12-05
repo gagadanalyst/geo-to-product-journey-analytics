@@ -6,6 +6,7 @@ on:
       - "product/**"
       - "docs/research/assessments/**"
       - ".github/workflows/product-build.yml"
+      - ".github/workflows/deploy-pages.yml"
   push:
     branches: [main]
     paths:
