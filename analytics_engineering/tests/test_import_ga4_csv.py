@@ -21,6 +21,19 @@ class ImportTests(unittest.TestCase):
   self.assertEqual(x["metrics"]["sessions"],4); self.assertEqual(x["daily"][0]["date"],"2026-12-01")
   self.assertEqual(x["channels"][1]["channel"],"AI Assistant"); self.assertEqual(x["landing_pages"][0]["landing_page"],"/start/")
   self.assertEqual(x["countries"][0]["country"],"India")
+ def test_accepts_ga4_blank_line_whitespace_and_reordered_headers_with_zero_totals(self):
+  with tempfile.TemporaryDirectory() as t:
+   d=Path(t)
+   for name,dimension in DIMENSIONS.items():
+    header=[dimension,"Total users","Sessions","Engaged sessions","Views","Engagement rate "]
+    (d/name).write_text("\n".join([
+     "# ----------------------------------------","# ProductBench","# GEO project exploration",
+     "# 20261107-20261204","# ----------------------------------------","",
+     ",".join(header),"",",0,0,0,0,0,Grand total",""
+    ]))
+   x=build_snapshot(d)
+  self.assertEqual(x["metrics"],{"total_users":0,"sessions":0,"page_views":0,"engaged_sessions":0,"engagement_rate":0})
+  self.assertEqual(x["daily"],[]); self.assertEqual(x["channels"],[])
  def test_rejects_other_property(self):
   with tempfile.TemporaryDirectory() as t:
    d=Path(t); self.write(d,prop="Analytics Engineer Portfolio")
