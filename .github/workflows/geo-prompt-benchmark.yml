@@ -42,6 +42,11 @@ jobs:
       - name: Validate prompt library
         run: python collector/src/run_geo_benchmark.py --validate-only
 
+      - name: Prepare raw output directory
+        run: |
+          mkdir -p collected_geo_data/raw
+          rm -f collected_geo_data/raw/*.jsonl
+
       - name: Run baseline benchmark
         id: benchmark
         env:
