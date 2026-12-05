@@ -6,7 +6,7 @@ const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) =>
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 <SiteLayout title="Methodology | ProductBench" description="How ProductBench researches and assesses product analytics platform capabilities, evidence and limitations.">
-  <main id="main">
+  <main id="main" class="methodology-page">
     <section class="page-hero page-width">
       <p class="eyebrow">Research principles</p>
       <h1>Evidence before rankings.</h1>
@@ -32,7 +32,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
           <article><h3>Research has limits</h3><p>Product capabilities, packaging and documentation can change. Findings reflect the evidence reviewed on the displayed assessment dates and should be rechecked with vendors before making a purchasing decision.</p></article>
         </div>
       </section>
-      <section class="methodology-block methodology-cta"><div><p class="eyebrow">Ready to compare?</p><h2>Apply the framework to your requirements.</h2><p>Explore the assessments side by side and inspect the evidence behind each status.</p></div><a class="primary-cta" href={baseUrl + "compare/"}>Compare platforms <span aria-hidden="true">→</span></a></section>
+      <section class="methodology-block methodology-cta"><div><p class="eyebrow">Ready to compare?</p><h2>Explore the platform assessments.</h2><p>Return to the comparison workspace to see all capabilities side by side and inspect the evidence behind each status.</p></div><a class="primary-cta" href={baseUrl}>Back to comparison <span aria-hidden="true">→</span></a></section>
       <p class="methodology-source">Research files and assessment records are available in the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">project research repository ↗</a>.</p>
     </section>
   </main>

@@ -9,30 +9,46 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#EEEFE9" />
+    <meta name="theme-color" content="#f2e5df" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ProductBench" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;650;700;750;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="wordmark" href={baseUrl}>ProductBench</a>
-      <nav aria-label="Main navigation">
-        <a href={baseUrl}>Home</a>
-        <a href={baseUrl + "compare/"}>Compare</a>
-        <a href={baseUrl + "methodology/"}>Methodology</a>
-      </nav>
-    </header>
-    <slot />
-    <footer class="site-footer">
-      <span>Independent research · No sponsored rankings</span>
-      <a href={baseUrl + "methodology/"}>Methodology</a>
-    </footer>
+    <div class="toronto-scene">
+      <div class="app-window">
+        <aside class="app-sidebar" aria-label="ProductBench navigation">
+          <a class="wordmark" href={baseUrl} aria-label="ProductBench home">Product<span>Bench</span></a>
+          <p class="sidebar-kicker">INDEPENDENT PRODUCT RESEARCH</p>
+          <nav class="sidebar-nav">
+            <a class="nav-link" href={baseUrl} aria-current={Astro.url.pathname === baseUrl ? "page" : undefined}>
+              <span class="nav-icon" aria-hidden="true">▦</span><span>Comparison</span>
+            </a>
+            <a class="nav-link" href={baseUrl + "methodology/"}>
+              <span class="nav-icon" aria-hidden="true">◎</span><span>Methodology</span>
+            </a>
+          </nav>
+          <div class="sidebar-bottom">
+            <span class="toronto-mark" aria-hidden="true">✳</span>
+            <span>Built with curiosity<br /><strong>Toronto, Canada</strong></span>
+          </div>
+        </aside>
+        <div class="app-main">
+          <div class="workspace">
+            <slot />
+          </div>
+          <footer class="site-footer">
+            <span>Independent research · No sponsored rankings</span>
+            <a href={baseUrl + "methodology/"}>How we assess platforms ↗</a>
+          </footer>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
