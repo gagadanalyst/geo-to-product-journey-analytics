@@ -15,9 +15,12 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import uuid
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from collector.src.search_assisted import fetch_search_context, render_search_context
 
-ROOT = Path(__file__).resolve().parents[2]
 PROMPT_FILE = ROOT / "collector/prompts/prompts.v1.json"
 OUTPUT_DIR = ROOT / "collected_geo_data/raw"
 TIMEOUT_SECONDS = 90
