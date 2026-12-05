@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/dashboard.css";
-import dashboard from "../../public/data/geo-dashboard.json";
+import dashboard from "../data/geo-dashboard.json";
 const ready = dashboard.status === "ready";
 const metrics = dashboard.metrics || {};
 const formatNumber = (value) => new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(value ?? 0);
@@ -14,7 +14,7 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
       <div><p class="eyebrow">Experiment analytics</p><h1>GEO benchmark</h1><p class="hero-copy">Explore how AI models describe product analytics platforms, and compare results across benchmark conditions.</p></div>
       <div class="dashboard-meta"><span class:list={["data-status", ready ? "is-ready" : "is-pending"]}>{ready ? "Published snapshot" : "Awaiting benchmark data"}</span>{ready && <small>Run #{dashboard.run_id} · {modeLabel(dashboard.experiment_mode)}</small>}</div>
     </header>
-    {ready ? <>
+    {ready ? <div class="dashboard-content">
       <section class="metric-grid" aria-label="Benchmark summary">
         <article class="metric-card"><span>Responses</span><strong>{formatNumber(metrics.responses)}</strong><small>{formatNumber(metrics.successful_responses)} successful</small></article>
         <article class="metric-card"><span>Brand mentions</span><strong>{formatNumber(metrics.brand_mentions)}</strong><small>Across four assessed platforms</small></article>
@@ -44,7 +44,7 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         </div>
       </section>}
       <p class="method-note">Interpretation limits: brand mentions measure presence, not recommendation quality. Candidate claims are keyword co-occurrence heuristics, not semantic fact-checks. Retrieved URLs are not independently validated evidence.</p>
-    </> : <section class="empty-dashboard">
+    </div> : <section class="empty-dashboard">
       <span class="empty-icon" aria-hidden="true">↗</span><h2>No published benchmark snapshot yet</h2>
       <p>Run the GEO benchmark workflow. After successful processing, GitHub Actions publishes an aggregated JSON snapshot for this page.</p>
       <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/actions/workflows/geo-prompt-benchmark.yml" target="_blank" rel="noreferrer">Open benchmark workflow ↗</a>
