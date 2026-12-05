@@ -27,7 +27,7 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         <article class="metric-card"><span>Literal brand occurrences</span><strong>{formatNumber(metrics.literal_brand_mentions)}</strong><small>Regex-detected occurrences in response text</small></article>
       </section>
       <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Experiment design</p><h2>Benchmark coverage</h2></div></div>
+        <div class="panel-heading panel-heading-compact"><h2>Benchmark coverage</h2></div>
         <div class="coverage-grid">
           <div><span>Prompts</span><strong>{dashboard.prompt_count ?? "—"}</strong></div>
           <div><span>Providers</span><strong>{dashboard.provider_count ?? "—"}</strong></div>
@@ -37,7 +37,7 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         <p class="data-note">A benchmark run is one experimental snapshot. Compare baseline and search-assisted results only when both conditions have been collected with comparable prompts, providers and repetition settings.</p>
       </section>
       <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Experimental conditions</p><h2>Baseline and search-assisted runs</h2></div></div>
+        <div class="panel-heading panel-heading-compact"><h2>Baseline and search-assisted runs</h2></div>
         <p>The dashboard includes both one-repetition runs: baseline without external search and search-assisted with shared Tavily results. Each condition contains 11 prompts × 3 providers (33 successful responses). Historical search-assisted visibility was backfilled from its archived raw responses because that original workflow predated dashboard export.</p>
         <p class="data-note">Tavily retrieved five results per prompt; the same prompt-level result set was shared across providers. The 165 response-level assignments represent repeated uses of shared prompt-level results, not 165 unique sources. Retrieved URLs and snippets were not independently validated as evidence for model claims.</p>
       </section>
@@ -45,38 +45,27 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         <div class="panel-heading"><div><p class="eyebrow">Calculated results</p><h2>Benchmark metrics by condition</h2><p>Side-by-side values from the published search-assisted and baseline runs.</p></div></div>
         <div class="table-scroll">
           <table class="dashboard-table">
-            <thead><tr><th>Metric</th><th>Search-assisted</th><th>Baseline (no search)</th></tr></thead>
+            <thead><tr><th>Metric</th><th>Definition</th><th>Search-assisted</th><th>Baseline (no search)</th></tr></thead>
             <tbody>
               <tr>
                 <th>Response-level brand visibility</th>
+                <td class="metric-definition">Share of successful responses mentioning a platform at least once; measures presence, not prominence, recommendation quality or sentiment.</td>
                 <td><div class="metric-value-list">{getVisibility("search_assisted").map((item) => <span>{item.vendor_name}: {formatRate(item.visibility_rate)} ({item.responses_mentioning_vendor}/{item.successful_response_count})</span>)}</div></td>
                 <td><div class="metric-value-list">{getVisibility("baseline_no_search").map((item) => <span>{item.vendor_name}: {formatRate(item.visibility_rate)} ({item.responses_mentioning_vendor}/{item.successful_response_count})</span>)}</div></td>
               </tr>
-              <tr><th>Literal brand occurrences</th><td>{formatNumber(getRunMetric("search_assisted", "literal_brand_mentions"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "literal_brand_mentions"))}</td></tr>
-              <tr><th>Brand mention records</th><td>{formatNumber(getRunMetric("search_assisted", "brand_mention_records"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "brand_mention_records"))}</td></tr>
-              <tr><th>Candidate capability claims</th><td>{formatNumber(getRunMetric("search_assisted", "candidate_claims"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "candidate_claims"))}</td></tr>
+              <tr><th>Literal brand occurrences</th><td class="metric-definition">Regex-detected brand-name matches in response text; one response can contain multiple occurrences.</td><td>{formatNumber(getRunMetric("search_assisted", "literal_brand_mentions"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "literal_brand_mentions"))}</td></tr>
+              <tr><th>Brand mention records</th><td class="metric-definition">Response-by-platform rows; one response can produce records for multiple platforms. Not literal name repetitions.</td><td>{formatNumber(getRunMetric("search_assisted", "brand_mention_records"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "brand_mention_records"))}</td></tr>
+              <tr><th>Candidate capability claims</th><td class="metric-definition">Lines identified through vendor/capability keyword co-occurrence; heuristic candidates, not semantically verified claims.</td><td>{formatNumber(getRunMetric("search_assisted", "candidate_claims"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "candidate_claims"))}</td></tr>
               <tr>
                 <th>Status concordance</th>
+                <td class="metric-definition">Matches ÷ comparable extracted claims against the current ProductBench assessment; not a factual-accuracy score.</td>
                 <td>{getRunMetric("search_assisted", "status_concordance") ? formatNumber(getRunMetric("search_assisted", "status_concordance").status_matches) + "/" + formatNumber(getRunMetric("search_assisted", "status_concordance").comparable_claims) + " (" + formatRate(getRunMetric("search_assisted", "status_concordance").status_concordance_rate) + ")" : "—"}</td>
                 <td>{getRunMetric("baseline_no_search", "status_concordance") ? formatNumber(getRunMetric("baseline_no_search", "status_concordance").status_matches) + "/" + formatNumber(getRunMetric("baseline_no_search", "status_concordance").comparable_claims) + " (" + formatRate(getRunMetric("baseline_no_search", "status_concordance").status_concordance_rate) + ")" : "—"}</td>
               </tr>
-              <tr><th>Search-source records</th><td>{formatNumber(getRunMetric("search_assisted", "search_sources"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "search_sources"))}</td></tr>
-            </tbody>
-          </table>
+              <tr><th>Search-source records</th><td class="metric-definition">Retrieved result assignments attached to responses; shared prompt-level results mean repeated assignments are not unique sources.</td><td>{formatNumber(getRunMetric("search_assisted", "search_sources"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "search_sources"))}</td></tr>
+            </tbody>          </table>
         </div>
-        <p class="data-note">Status concordance is matches ÷ comparable extracted claims; the cells show matches/comparable claims and the rate. Candidate claims that could not be compared are excluded from that denominator. Search-source records are response-level assignments of shared prompt-level results, not unique sources. Response-level visibility is also broken down by vendor below.</p>
-      </section>
-      <section class="dashboard-panel" aria-labelledby="metric-definitions-title">
-        <div class="panel-heading"><div><p class="eyebrow">Reading the results</p><h2 id="metric-definitions-title">Metric definitions and interpretation</h2></div></div>
-        <dl class="metric-definitions">
-          <div><dt>Response-level brand visibility</dt><dd>A successful response counts once for a platform if its name appears at least once in the response text. This measures presence, not prominence, recommendation quality or sentiment.</dd></div>
-          <div><dt>Literal brand occurrences</dt><dd>Regex-detected brand-name matches in response text. A response can contain multiple occurrences, so this count is not the same as the number of responses mentioning a platform.</dd></div>
-          <div><dt>Brand mention records</dt><dd>Response-by-platform rows in the processed data. One response can produce records for multiple platforms; these records are not literal name repetitions.</dd></div>
-          <div><dt>Candidate capability claims</dt><dd>Lines identified through vendor and capability keyword co-occurrence. They are heuristic candidates, not semantically verified claims or factuality checks.</dd></div>
-          <div><dt>Status concordance</dt><dd>Comparison of an unambiguous extracted status with the current ProductBench assessment. It is not a measure of factual accuracy: the assessment is a reference dataset, not independent proof of truth. This is a heuristic comparison against the current ProductBench assessment, not a factual-accuracy score.</dd></div>
-          <div><dt>Search-source records</dt><dd>Retrieved result assignments attached to responses. Because a prompt-level result set is shared across providers, repeated assignments are not unique sources or independent citations.</dd></div>
-        </dl>
-        <p class="data-note">The GEO benchmark is exploratory. Keyword-based extraction can miss context or produce false candidates, and retrieved URLs are not independently validated as support for model claims. See the <a href={baseUrl + "methodology/"}>methodology page</a> for the full experiment design and limitations.</p>
+        <p class="data-note">Candidate claims that could not be compared are excluded from the status-concordance denominator. The 165 search-source records are response-level assignments of shared prompt-level results, not unique sources.</p>
       </section>
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">AI visibility</p><h2>Vendor visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
