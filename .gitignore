@@ -22,6 +22,9 @@ collected_geo_data/*
 !collected_geo_data/**/
 !collected_geo_data/**/.gitkeep
 
+# Local vendor research captures (keep source material out of Git)
+collected_vendor_research/
+
 # Local editor / OS files
 .vscode/
 .idea/
