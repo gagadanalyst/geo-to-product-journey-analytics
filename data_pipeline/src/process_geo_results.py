@@ -98,14 +98,14 @@ def extract_record(record: dict[str, Any], truth: dict[tuple[str, str], dict[str
     claims: list[dict[str, Any]] = []
 
     # A vendor domain in a citation does not itself count as an in-answer mention.
-    text_without_urls = URL_RE.sub("", text)
+    text_without_urls = URL_RE.sub(lambda match: " " * len(match.group(0)), text)
     for vendor_id, patterns in VENDOR_PATTERNS.items():
         positions = [m.start() for pattern in patterns for m in pattern.finditer(text_without_urls)]
         if positions:
             mentions.append({"response_key": key, "vendor_id": vendor_id, "mention_count": len(positions), "first_position": min(positions)})
 
     for line_no, line in iter_lines(text):
-        line_without_urls = URL_RE.sub("", line)
+        line_without_urls = URL_RE.sub(lambda match: " " * len(match.group(0)), line)
         for match in URL_RE.finditer(line):
             url = match.group(0).rstrip(TRAILING_URL_PUNCTUATION)
             if url:
@@ -293,13 +293,14 @@ def persist(records: list[dict[str, Any]], truth: dict[tuple[str, str], dict[str
             WITH repeated AS (
                 SELECT r.provider, r.model, r.experiment_mode, r.prompt_id, c.vendor_id, c.capability_id,
                        COUNT(DISTINCT r.repetition) AS repetition_count,
+                       COUNT(DISTINCT r.repetition) FILTER (WHERE c.stated_status IS NOT NULL) AS status_repetition_count,
                        COUNT(DISTINCT c.stated_status) FILTER (WHERE c.stated_status IS NOT NULL) AS distinct_stated_statuses,
                        COUNT(*) FILTER (WHERE c.stated_status IS NOT NULL) AS stated_status_observations
                 FROM capability_claims c JOIN run_responses r USING(response_key)
                 WHERE r.status='success'
                 GROUP BY ALL
             )
-            SELECT *, CASE WHEN repetition_count < 2 OR stated_status_observations < 2 THEN NULL
+            SELECT *, CASE WHEN status_repetition_count < 2 THEN NULL
                            WHEN distinct_stated_statuses = 1 THEN TRUE ELSE FALSE END AS status_consistent
             FROM repeated
         """)
