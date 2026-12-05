@@ -370,6 +370,7 @@ def main() -> int:
     failures = 0
     completed = 0
 
+    search_cache = {}
     with output.open("w", encoding="utf-8") as stream:
         for repetition in range(1, args.repetitions + 1):
             for prompt in prompts:
@@ -407,9 +408,12 @@ def main() -> int:
                         model_prompt = prompt["prompt_text"]
                         system_prompt = library["shared_system_prompt"]
                         if args.experiment_mode == "search_assisted":
-                            search_metadata = fetch_search_context(
-                                prompt["prompt_text"], os.environ["TAVILY_API_KEY"]
-                            )
+                            search_key = (repetition, prompt["prompt_id"])
+                            if search_key not in search_cache:
+                                search_cache[search_key] = fetch_search_context(
+                                    prompt["prompt_text"], os.environ["TAVILY_API_KEY"]
+                                )
+                            search_metadata = search_cache[search_key]
                             record["search_query"] = search_metadata["query"]
                             record["search_results"] = search_metadata["results"]
                             model_prompt = render_search_context(
