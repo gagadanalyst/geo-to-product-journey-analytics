@@ -190,6 +190,13 @@ def persist(records: list[dict[str, Any]], truth: dict[tuple[str, str], dict[str
             )
         """)
         con.execute("""
+            CREATE TABLE IF NOT EXISTS search_sources (
+                response_key VARCHAR, source_rank INTEGER, title VARCHAR, url VARCHAR,
+                content VARCHAR, score DOUBLE, published_date VARCHAR,
+                PRIMARY KEY(response_key, source_rank, url)
+            )
+        """)
+        con.execute("""
             CREATE TABLE IF NOT EXISTS brand_mentions (
                 response_key VARCHAR, vendor_id VARCHAR, mention_count INTEGER, first_position INTEGER,
                 PRIMARY KEY(response_key, vendor_id)
@@ -214,6 +221,7 @@ def persist(records: list[dict[str, Any]], truth: dict[tuple[str, str], dict[str
             key = response_key(record)
             extracted = extract_record(record, truth)
             # Reprocessing the same response key replaces all derived rows too.
+            con.execute("DELETE FROM search_sources WHERE response_key=?", [key])
             con.execute("DELETE FROM brand_mentions WHERE response_key=?", [key])
             con.execute("DELETE FROM response_urls WHERE response_key=?", [key])
             con.execute("DELETE FROM capability_claims WHERE response_key=?", [key])
@@ -228,6 +236,12 @@ def persist(records: list[dict[str, Any]], truth: dict[tuple[str, str], dict[str
                 record.get("response_text"), record.get("error"), json.dumps(record.get("error_details")) if record.get("error_details") is not None else None,
                 json.dumps(record, ensure_ascii=False),
             ])
+            for rank, source in enumerate(record.get("search_results") or [], 1):
+                con.execute(
+                    "INSERT OR REPLACE INTO search_sources VALUES (?,?,?,?,?,?,?)",
+                    [key, rank, source.get("title"), source.get("url"), source.get("content"),
+                     source.get("score"), source.get("published_date")],
+                )
             for item in extracted["mentions"]:
                 con.execute("INSERT OR REPLACE INTO brand_mentions VALUES (?,?,?,?)", [item["response_key"], item["vendor_id"], item["mention_count"], item["first_position"]])
             for item in extracted["urls"]:
@@ -310,6 +324,7 @@ def persist(records: list[dict[str, Any]], truth: dict[tuple[str, str], dict[str
             "brand_mentions": con.execute("SELECT COUNT(*) FROM brand_mentions").fetchone()[0],
             "urls": con.execute("SELECT COUNT(*) FROM response_urls").fetchone()[0],
             "candidate_claims": con.execute("SELECT COUNT(*) FROM capability_claims").fetchone()[0],
+            "search_sources": con.execute("SELECT COUNT(*) FROM search_sources").fetchone()[0],
         }
     finally:
         con.close()
