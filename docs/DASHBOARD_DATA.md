@@ -10,7 +10,7 @@ The manual GEO benchmark workflow processes responses into DuckDB, then runs:
 python data_pipeline/src/export_geo_dashboard.py --database collected_geo_data/processed/<run>.duckdb
 ```
 
-The exporter publishes aggregate response counts, provider response/latency summaries and brand visibility rates. It does not publish raw model responses, search snippets, claim text or user data. A successful manual benchmark run commits the new `product/public/data/geo-dashboard.json` snapshot to `main`, which triggers the existing Pages deployment.
+The exporter publishes aggregate response counts, provider response/latency summaries and brand visibility rates. It does not publish raw model responses, search snippets, claim text or user data. A successful manual benchmark run commits the new `product/src/data/geo-dashboard.json` snapshot to `main`, which triggers the existing Pages deployment.
 
 The dashboard labels mention and candidate-claim metrics carefully: mentions are not recommendation quality, and claim extraction is keyword co-occurrence rather than semantic verification.
 
