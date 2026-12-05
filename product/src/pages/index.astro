@@ -4,9 +4,7 @@ import { categories, vendors, vendorMeta, getAssessment, getVendorCounts } from 
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
 const totalAssessments = vendors.length * totalCapabilities;
 const researchDate = vendors.map((vendor) => vendor.assessment_date).filter(Boolean).sort().at(-1);
-const researchDateLabel = researchDate
-  ? new Date(`${researchDate}T00:00:00`).toLocaleDateString("en-CA", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
-  : "Date not established";
+const researchDateLabel = researchDate || "Date not established";
 ---
 <SiteLayout title="ProductBench — Compare product analytics platforms" description="Compare PostHog, Amplitude, Mixpanel and Pendo across 15 product capabilities. Explore independent assessments and the evidence behind every status.">
   <main id="main">
