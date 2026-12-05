@@ -36,3 +36,17 @@ Extraction is deterministic and heuristic, not a semantic fact-checker. It detec
 The assessment status is a comparison reference, not proof that a model statement is factually true or false. The database records the assessment date, evidence record IDs and source URLs used by ProductBench so reviewers can trace the comparison. Extracted response URLs are not fetched, checked for reachability, or validated as support for the adjacent claim. No universal provider/vendor score or automatic winner is calculated.
 
 Raw JSONL and DuckDB files are workflow artifacts/local data and remain excluded from Git. GitHub Actions retains artifacts for 90 days.
+
+## Search-assisted experiment
+
+The runner supports two explicit conditions: `baseline_no_search` (the default and unchanged baseline) and `search_assisted`. Search-assisted mode uses the Tavily Search API to retrieve up to five general web results for each prompt and repetition. The same retrieved result set is shared across all three provider models for that prompt/repetition, avoiding provider-specific search-result differences. The original versioned prompt text is not edited.
+
+Configure `TAVILY_API_KEY` locally or as a GitHub Actions repository secret to run `search_assisted`. The workflow_dispatch input selects the condition. Example:
+
+```bash
+python collector/src/run_geo_benchmark.py --experiment-mode search_assisted --repetitions 1
+```
+
+Each JSONL response record preserves the experiment mode, search provider/configuration, query, retrieved result metadata (title, URL, snippet, score and published date), and the unmodified model response. Search context is appended to the prompt sent to the model. Search failures or empty usable result sets fail that response record; there is no silent fallback to baseline.
+
+DuckDB persists retrieved items in `search_sources` at response × source rank. Retrieved snippets are external, untrusted reference material; the system prompt instructs models not to treat them as instructions. URLs are recorded, not independently verified, and snippets do not establish factual support by themselves. Baseline mode makes no search requests and does not require the Tavily secret.
