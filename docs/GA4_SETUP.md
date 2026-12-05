@@ -50,4 +50,4 @@ The GitHub Pages build receives `PUBLIC_GA_MEASUREMENT_ID` as a repository Actio
 
 Website analytics data is refreshed manually from a saved GA4 Free-form Exploration. The current snapshot covers **7 November–4 December 2026** and contains zero users, sessions, page views and engaged sessions. Instrumentation is implemented, but this snapshot does not yet support meaningful engagement or funnel conclusions.
 
-BigQuery export is deferred. See [dashboard data](DASHBOARD_DATA.md) for the CSV export/import process.
+See [dashboard data](DASHBOARD_DATA.md) for the CSV export/import process.
