@@ -46,6 +46,21 @@ def export(database: Path, output: Path, run_id: str | None = None) -> dict:
             GROUP BY experiment_mode, vendor_id
             ORDER BY experiment_mode, vendor_id
         """).fetchall()
+        status_concordance = con.execute("""
+            SELECT r.experiment_mode,
+                   COUNT(*) AS candidate_claims,
+                   COUNT(*) FILTER (WHERE c.status_comparison IN ('match', 'mismatch')) AS comparable_claims,
+                   COUNT(*) FILTER (WHERE c.status_comparison = 'match') AS status_matches,
+                   COUNT(*) FILTER (WHERE c.status_comparison = 'mismatch') AS status_mismatches,
+                   COUNT(*) FILTER (WHERE c.status_comparison = 'not_comparable') AS not_comparable,
+                   COUNT(*) FILTER (WHERE c.status_comparison = 'match') * 1.0 /
+                     NULLIF(COUNT(*) FILTER (WHERE c.status_comparison IN ('match', 'mismatch')), 0)
+                     AS status_concordance_rate
+            FROM capability_claims c
+            JOIN run_responses r USING (response_key)
+            GROUP BY r.experiment_mode
+            ORDER BY r.experiment_mode
+        """).fetchall()
         provider_rows = [
             {"provider": row[0], "model": row[1], "experiment_mode": row[2],
              "response_count": row[3], "successful_responses": row[4],
@@ -59,6 +74,17 @@ def export(database: Path, output: Path, run_id: str | None = None) -> dict:
              "visibility_rate": round(row[4], 5) if row[4] is not None else None}
             for row in visibility
         ]
+        concordance_by_mode = {
+            row[0]: {
+                "candidate_claims": row[1],
+                "comparable_claims": row[2],
+                "status_matches": row[3],
+                "status_mismatches": row[4],
+                "not_comparable": row[5],
+                "status_concordance_rate": round(row[6], 5) if row[6] is not None else None,
+            }
+            for row in status_concordance
+        }
         current_run = {
             "run_id": run_id or os.getenv("GITHUB_RUN_ID"),
             "experiment_mode": mode, "experiment_modes": [item[0] for item in modes],
@@ -66,7 +92,8 @@ def export(database: Path, output: Path, run_id: str | None = None) -> dict:
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "metrics": {"responses": counts[0], "successful_responses": counts[1],
                         "brand_mentions": counts[2], "urls": counts[3],
-                        "candidate_claims": counts[4], "search_sources": counts[5]},
+                        "candidate_claims": counts[4], "search_sources": counts[5],
+                        "status_concordance": concordance_by_mode.get(mode) if mode != "multiple" else concordance_by_mode},
             "providers": provider_rows, "vendor_visibility": visibility_rows,
         }
         previous_runs = []
