@@ -67,7 +67,7 @@ Astro · JavaScript · GitHub Pages · GA4 · Python · JSONL · DuckDB · Tavil
 
 ## Measurement caveat
 
-The ProductBench GA4 snapshot currently reports zero users and sessions for **7 November–4 December 2026**. The instrumentation and import workflow are implemented, but this period does not yet support meaningful engagement conclusions. BigQuery integration is deferred.
+The ProductBench GA4 snapshot currently reports zero users and sessions for **7 November–4 December 2026**. The instrumentation and import workflow are implemented, but this period does not yet support meaningful engagement conclusions.
 
 ---
 
