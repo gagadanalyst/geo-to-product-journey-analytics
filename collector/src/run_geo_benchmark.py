@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPT_FILE = ROOT / "collector/prompts/prompts.v1.json"
 OUTPUT_DIR = ROOT / "collected_geo_data/raw"
 TIMEOUT_SECONDS = 90
+MAX_RETRIES = 2
+RETRY_BACKOFF_SECONDS = 1
+MAX_RETRY_DELAY_SECONDS = 30
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 MAX_ERROR_BODY_CHARS = 8192
 USER_AGENT = (
@@ -155,7 +159,33 @@ def parse_error_body(raw: str) -> tuple[str | None, str | None, str | None, str 
     )
 
 
-def post_json(provider: str, url: str, headers: dict[str, str], body: dict) -> dict:
+def retry_delay_seconds(response_headers, retry_count: int) -> float:
+    """Return a bounded Retry-After delay or exponential fallback delay."""
+    retry_after = response_headers.get("Retry-After") if response_headers else None
+    if retry_after:
+        try:
+            delay = float(retry_after)
+        except (TypeError, ValueError):
+            try:
+                retry_at = parsedate_to_datetime(retry_after)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                delay = (retry_at - datetime.now(timezone.utc)).total_seconds()
+            except (TypeError, ValueError, OverflowError):
+                delay = RETRY_BACKOFF_SECONDS * (2 ** max(0, retry_count - 1))
+    else:
+        delay = RETRY_BACKOFF_SECONDS * (2 ** max(0, retry_count - 1))
+    return min(MAX_RETRY_DELAY_SECONDS, max(0.0, delay))
+
+
+def post_json(
+    provider: str,
+    url: str,
+    headers: dict[str, str],
+    body: dict,
+    retry_metadata: dict | None = None,
+) -> dict:
+    """POST JSON with bounded retries for rate limits and transient transport/server errors."""
     data = json.dumps(body).encode("utf-8")
     request = Request(
         url,
@@ -167,51 +197,69 @@ def post_json(provider: str, url: str, headers: dict[str, str], body: dict) -> d
         },
         method="POST",
     )
-    try:
-        with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            raw = response.read(MAX_RESPONSE_BYTES + 1)
-            if len(raw) > MAX_RESPONSE_BYTES:
-                raise RuntimeError("API response exceeded 2 MiB limit")
-            return json.loads(raw.decode("utf-8"))
-    except HTTPError as exc:
-        raw_body = exc.read(MAX_ERROR_BODY_CHARS).decode("utf-8", errors="replace")
-        code, error_type, message, response_body = parse_error_body(raw_body)
-        response_headers = {
-            name: exc.headers.get(name)
-            for name in ERROR_RESPONSE_HEADERS
-            if exc.headers.get(name) is not None
-        }
-        details = {
-            "provider": provider,
-            "exception_type": "HTTPError",
-            "http_status": exc.code,
-            "error_code": code,
-            "error_type": error_type,
-            "message": message or raw_body or str(exc.reason),
-            "response_body": response_body,
-            "response_headers": response_headers,
-        }
-        raise ProviderAPIError(
-            f"HTTP {exc.code}: {message or raw_body or exc.reason}",
-            details,
-        ) from exc
-    except (URLError, TimeoutError, OSError) as exc:
-        details = {
-            "provider": provider,
-            "exception_type": type(exc).__name__,
-            "http_status": None,
-            "error_code": None,
-            "error_type": type(exc).__name__,
-            "message": str(exc),
-            "response_body": None,
-            "response_headers": {},
-        }
-        raise ProviderAPIError(f"Network error: {exc}", details) from exc
+    retry_metadata = retry_metadata if retry_metadata is not None else {}
+    retries = 0
+
+    while True:
+        try:
+            with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+                raw = response.read(MAX_RESPONSE_BYTES + 1)
+                if len(raw) > MAX_RESPONSE_BYTES:
+                    raise RuntimeError("API response exceeded 2 MiB limit")
+                retry_metadata["retry_count"] = retries
+                return json.loads(raw.decode("utf-8"))
+        except HTTPError as exc:
+            raw_body = exc.read(MAX_ERROR_BODY_CHARS).decode("utf-8", errors="replace")
+            code, error_type, message, response_body = parse_error_body(raw_body)
+            response_headers = {
+                name: exc.headers.get(name)
+                for name in ERROR_RESPONSE_HEADERS
+                if exc.headers.get(name) is not None
+            }
+            details = {
+                "provider": provider,
+                "exception_type": "HTTPError",
+                "http_status": exc.code,
+                "error_code": code,
+                "error_type": error_type,
+                "message": message or raw_body or str(exc.reason),
+                "response_body": response_body,
+                "response_headers": response_headers,
+                "retry_count": retries,
+            }
+            if (exc.code == 429 or 500 <= exc.code <= 599) and retries < MAX_RETRIES:
+                retries += 1
+                time.sleep(retry_delay_seconds(exc.headers, retries))
+                continue
+            retry_metadata["retry_count"] = retries
+            raise ProviderAPIError(
+                f"HTTP {exc.code}: {message or raw_body or exc.reason}",
+                details,
+            ) from exc
+        except (URLError, TimeoutError, OSError) as exc:
+            details = {
+                "provider": provider,
+                "exception_type": type(exc).__name__,
+                "http_status": None,
+                "error_code": None,
+                "error_type": type(exc).__name__,
+                "message": str(exc),
+                "response_body": None,
+                "response_headers": {},
+                "retry_count": retries,
+            }
+            if retries < MAX_RETRIES:
+                retries += 1
+                time.sleep(retry_delay_seconds({}, retries))
+                continue
+            retry_metadata["retry_count"] = retries
+            raise ProviderAPIError(f"Network error: {exc}", details) from exc
 
 
 def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, dict]:
     cfg = PROVIDERS[provider]
     api_key = os.environ[cfg["key_env"]]
+    request_metadata = {}
 
     if provider == "groq":
         # GPT-OSS on Groq uses its model default temperature; record that explicitly.
@@ -230,9 +278,11 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
             cfg["url"],
             {"Authorization": f"Bearer {api_key}"},
             body,
+            retry_metadata=request_metadata,
         )
         text = extract_groq_text(response)
         settings = {
+            "request_retry_count": request_metadata.get("retry_count", 0),
             "max_completion_tokens": GROQ_MAX_COMPLETION_TOKENS,
             "reasoning_effort": GROQ_REASONING_EFFORT,
             "include_reasoning": False,
@@ -251,7 +301,7 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
         }
         response = post_json(provider, url, {"Authorization": f"Bearer {api_key}"}, body)
         text = response["result"]["response"]
-        settings = {"max_tokens": 700, "temperature": 0}
+        settings = {"max_tokens": 700, "temperature": 0, "request_retry_count": request_metadata.get("retry_count", 0)}
     else:
         body = {
             "model": cfg["model"],
@@ -267,6 +317,7 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
             cfg["url"],
             {"Authorization": f"Bearer {api_key}"},
             body,
+            retry_metadata=request_metadata,
         )
         blocks = response["message"]["content"]
         text = "\n".join(block.get("text", "") for block in blocks if block.get("type") == "text")
