@@ -22,7 +22,7 @@ on:
           - "3"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: geo-prompt-benchmark
@@ -45,7 +45,7 @@ jobs:
         run: python -m pip install -r requirements-analytics.txt
 
       - name: Run GEO collector and processing unit tests
-        run: python -m unittest collector.tests.test_run_geo_benchmark collector.tests.test_search_assisted data_pipeline.tests.test_process_geo_results
+        run: python -m unittest collector.tests.test_run_geo_benchmark collector.tests.test_search_assisted data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard
 
       - name: Validate prompt library
         run: python collector/src/run_geo_benchmark.py --validate-only
@@ -81,6 +81,16 @@ jobs:
           summary="${database%.duckdb}-summary.json"
           python data_pipeline/src/process_geo_results.py --input "$input_file" --database "$database" | tee "$summary"
 
+      - name: Export GEO dashboard snapshot
+        if: success() && steps.benchmark.outcome == 'success'
+        run: |
+          database="$(find collected_geo_data/processed -maxdepth 1 -type f -name '*.duckdb' -print | sort | tail -n 1)"
+          if [ -z "$database" ]; then
+            echo "Processed DuckDB database not found."
+            exit 1
+          fi
+          python data_pipeline/src/export_geo_dashboard.py --database "$database" --run-id "$GITHUB_RUN_ID"
+
       - name: Upload raw benchmark responses
         if: always()
         uses: actions/upload-artifact@v4
@@ -100,3 +110,16 @@ jobs:
             collected_geo_data/processed/*-summary.json
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Publish GEO dashboard snapshot
+        if: success() && steps.benchmark.outcome == 'success' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add product/src/data/geo-dashboard.json
+          if git diff --cached --quiet; then
+            echo "GEO dashboard data is unchanged."
+          else
+            git commit -m "data: publish GEO benchmark dashboard snapshot"
+            git push origin main
+          fi

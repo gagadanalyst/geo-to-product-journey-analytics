@@ -33,6 +33,12 @@ const debugMode = import.meta.env.DEV;
           <a class="nav-link" href={baseUrl} aria-current={Astro.url.pathname === baseUrl ? "page" : undefined}>
             <span class="nav-icon" aria-hidden="true">▦</span><span>Comparison</span>
           </a>
+          <a class="nav-link" href={baseUrl + "geo-benchmark/"} aria-current={Astro.url.pathname.startsWith(baseUrl + "geo-benchmark") ? "page" : undefined}>
+            <span class="nav-icon" aria-hidden="true">↗</span><span>GEO benchmark</span>
+          </a>
+          <a class="nav-link" href={baseUrl + "website-analytics/"} aria-current={Astro.url.pathname.startsWith(baseUrl + "website-analytics") ? "page" : undefined}>
+            <span class="nav-icon" aria-hidden="true">◷</span><span>Website analytics</span>
+          </a>
           <a class="nav-link" href={baseUrl + "methodology/"} data-analytics-event="methodology_opened" aria-current={Astro.url.pathname.startsWith(baseUrl + "methodology") ? "page" : undefined}>
             <span class="nav-icon" aria-hidden="true">◎</span><span>Methodology</span>
           </a>
@@ -65,7 +71,7 @@ const debugMode = import.meta.env.DEV;
             window.gtag("js", new Date());
             window.gtag("config", measurementId, { debug_mode: debugMode });
             function trackProductBenchEvent(name, parameters) {
-              if (typeof window.gtag === "function") window.gtag("event", name, parameters);
+              if (typeof window.gtag === "function") window.gtag("event", name, { ...parameters, transport_type: "beacon" });
             }
             document.addEventListener("change", function (event) {
               const target = event.target;
@@ -80,6 +86,18 @@ const debugMode = import.meta.env.DEV;
                 });
               }
             });
+            const vendorDomains = {
+              posthog: ["posthog.com"],
+              amplitude: ["amplitude.com"],
+              mixpanel: ["mixpanel.com"],
+              pendo: ["pendo.io"]
+            };
+            function vendorForHost(hostname) {
+              const host = hostname.toLowerCase();
+              return Object.entries(vendorDomains).find(([, domains]) =>
+                domains.some((domain) => host === domain || host.endsWith("." + domain))
+              )?.[0] || null;
+            }
             document.addEventListener("click", function (event) {
               const target = event.target;
               const trackedLink = target.closest("a[data-analytics-event]");
@@ -92,6 +110,27 @@ const debugMode = import.meta.env.DEV;
                   parameters.resource_type = "vendor_documentation";
                 }
                 trackProductBenchEvent(eventName, parameters);
+              }
+              const vendorLink = target.closest("a[href]");
+              if (vendorLink) {
+                try {
+                  const destination = new URL(vendorLink.href, window.location.href);
+                  const vendorId = vendorForHost(destination.hostname);
+                  if (vendorId) {
+                    destination.searchParams.set("utm_source", "productbench");
+                    destination.searchParams.set("utm_medium", "referral");
+                    destination.searchParams.set("utm_campaign", "vendor_discovery");
+                    destination.searchParams.set("utm_content", vendorId);
+                    vendorLink.href = destination.toString();
+                    trackProductBenchEvent("vendor_outbound_click", {
+                      vendor_id: vendorId,
+                      link_url: destination.toString(),
+                      source_page: window.location.pathname
+                    });
+                  }
+                } catch {
+                  // Ignore malformed URLs without interrupting navigation.
+                }
               }
               const filterAction = target.closest("[data-analytics-filter-action]");
               if (filterAction) {

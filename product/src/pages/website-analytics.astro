@@ -1,0 +1,54 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import "../styles/dashboard.css";
+import dashboard from "../data/ga4-dashboard.json";
+const ready = dashboard.status === "ready";
+const metrics = dashboard.metrics || {};
+const number = (value) => new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(value ?? 0);
+const percent = (value) => value == null ? "—" : `${(value * 100).toFixed(1)}%`;
+const maxSessions = Math.max(1, ...(dashboard.daily || []).map((item) => item.sessions || 0));
+---
+<SiteLayout title="Website Analytics | ProductBench" description="Aggregated Google Analytics 4 traffic and engagement trends for ProductBench.">
+  <main id="main" class="dashboard-page">
+    <header class="dashboard-heading">
+      <div><p class="eyebrow">First-party measurement</p><h1>Website analytics</h1><p class="hero-copy">Understand how visitors discover and use ProductBench. This page reports aggregated GA4 data for the ProductBench website only.</p></div>
+      <div class="dashboard-meta"><span class:list={["data-status", ready ? "is-ready" : "is-pending"]}>{ready ? "Published GA4 report" : "Awaiting ProductBench CSV import"}</span>{ready && <small>Last refreshed {dashboard.updated_at ? new Date(dashboard.updated_at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }) : "—"}</small>}</div>
+    </header>
+    {ready ? <div class="dashboard-content">
+      <p class="period-note">Reporting period: {dashboard.date_range?.start_date} to {dashboard.date_range?.end_date}</p>
+      <section class="metric-grid" aria-label="Website analytics summary">
+        <article class="metric-card"><span>Users</span><strong>{number(metrics.total_users)}</strong><small>Distinct users in the period</small></article>
+        <article class="metric-card"><span>Sessions</span><strong>{number(metrics.sessions)}</strong><small>Website visits</small></article>
+        <article class="metric-card"><span>Page views</span><strong>{number(metrics.page_views)}</strong><small>Pages and screens viewed</small></article>
+        <article class="metric-card"><span>Engagement rate</span><strong>{percent(metrics.engagement_rate)}</strong><small>Engaged sessions / sessions</small></article>
+      </section>
+      <section class="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Traffic trend</p><h2>Sessions by day</h2></div></div>
+        {dashboard.daily?.length > 0 ? <div class="daily-bars" role="img" aria-label="Daily sessions bar chart">
+          {dashboard.daily.map((item) => <div class="daily-bar-item" title={`${item.date}: ${item.sessions} sessions`}><span class="daily-bar" style={`height:${Math.max(2, (item.sessions / maxSessions) * 100)}%`}></span><small>{item.date.slice(8, 10)}</small></div>)}
+        </div> : <p class="data-note">No daily session data was returned for this period.</p>}
+        <p class="chart-caption">Daily sessions; day labels show the day of the month.</p>
+      </section>
+      <div class="dashboard-two-column">
+        <section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Acquisition</p><h2>Traffic channels</h2></div></div>
+          {dashboard.channels?.length > 0 ? <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Channel</th><th>Sessions</th><th>Engagement</th></tr></thead><tbody>{dashboard.channels.map((item) => <tr><th>{item.channel}</th><td>{number(item.sessions)}</td><td>{percent(item.engagement_rate)}</td></tr>)}</tbody></table></div> : <p class="data-note">No channel data available.</p>}
+        </section>
+        <section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Content</p><h2>Top landing pages</h2></div></div>
+          {dashboard.landing_pages?.length > 0 ? <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Landing page</th><th>Sessions</th></tr></thead><tbody>{dashboard.landing_pages.map((item) => <tr><th class="path-cell">{item.landing_page || "(not set)"}</th><td>{number(item.sessions)}</td></tr>)}</tbody></table></div> : <p class="data-note">No landing-page data available.</p>}
+        </section>
+      </div>
+      <section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Audience</p><h2>Devices and geography</h2></div></div>
+        <div class="dashboard-two-column">
+          <div><h3 class="table-subheading">Devices</h3><table class="dashboard-table"><thead><tr><th>Category</th><th>Users</th></tr></thead><tbody>{(dashboard.devices || []).map((item) => <tr><th>{item.device}</th><td>{number(item.users)}</td></tr>)}</tbody></table></div>
+          <div><h3 class="table-subheading">Countries</h3><table class="dashboard-table"><thead><tr><th>Country</th><th>Users</th></tr></thead><tbody>{(dashboard.countries || []).map((item) => <tr><th>{item.country}</th><td>{number(item.users)}</td></tr>)}</tbody></table></div>
+        </div>
+      </section>
+      <p class="method-note">GA4 reporting can be delayed. Metrics are aggregated; no user-level records, identifiers or event parameters are published here.</p>
+    </div> : <section class="empty-dashboard">
+      <span class="empty-icon" aria-hidden="true">◎</span><h2>No ProductBench GA4 export published yet</h2>
+      <p>Export the five saved GA4 Exploration tabs for the ProductBench property, then run the documented local CSV importer. No Google Cloud service account or API credential is needed.</p>
+      <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/DASHBOARD_DATA.md#ga4-website-analytics" target="_blank" rel="noreferrer">View manual refresh instructions ↗</a>
+    </section>}
+    <p class="dashboard-footnote">Measurement property: ProductBench GA4. <a href="https://support.google.com/analytics/answer/9304153" target="_blank" rel="noreferrer">About Google Analytics reporting ↗</a></p>
+  </main>
+</SiteLayout>

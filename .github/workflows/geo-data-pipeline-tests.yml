@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "data_pipeline/**"
+      - "analytics_engineering/import_ga4_csv.py"
+      - "analytics_engineering/tests/**"
       - "collector/**"
       - "docs/research/assessments/**"
       - "requirements-analytics.txt"
@@ -19,14 +21,11 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install DuckDB dependency
         run: python -m pip install -r requirements-analytics.txt
-
-      - name: Run GEO collector and processing tests
-        run: python -m unittest collector.tests.test_run_geo_benchmark data_pipeline.tests.test_process_geo_results
+      - name: Run GEO and GA4 CSV importer tests
+        run: python -m unittest collector.tests.test_run_geo_benchmark data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard analytics_engineering.tests.test_import_ga4_csv
