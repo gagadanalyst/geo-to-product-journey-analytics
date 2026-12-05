@@ -89,6 +89,22 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
         <p class="data-note">Descriptive results from one repetition only; small prompt counts and provider variation mean these differences are exploratory, not causal or statistically conclusive.</p>
       </section>}
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Capability-level comparison</p><h2>GEO signals beside ProductBench assessments</h2><p>Selected examples place the published capability assessment beside status labels detected in model-response candidate lines.</p></div></div>
+        <p>ProductBench assessments are the researched feature classifications shown in the comparison. GEO signals are separate: the processor flags response lines when vendor and capability keywords occur together, then detects an explicit status word on that line. The examples below show candidate-line counts and detected labels for four capabilities; they are not manually verified model claims.</p>
+        <div class="table-scroll">
+          <table class="dashboard-table">
+            <thead><tr><th>Platform · capability</th><th>ProductBench assessment</th><th>Baseline GEO signals</th><th>Search-assisted GEO signals</th></tr></thead>
+            <tbody>
+              <tr><th>PostHog · In-app guidance and onboarding</th><td><span class="status status-unknown">Unknown</span></td><td>7 candidate lines · Full: 2</td><td>13 candidate lines · Full: 1, Partial: 1, None: 3</td></tr>
+              <tr><th>Mixpanel · Feature flags</th><td><span class="status status-unknown">Unknown</span></td><td>13 candidate lines · Full: 1, Partial: 1, None: 2</td><td>19 candidate lines · None: 1</td></tr>
+              <tr><th>Pendo · Heatmaps</th><td><span class="status status-partial">Partial</span></td><td>9 candidate lines · Full: 4</td><td>8 candidate lines · Partial: 1, None: 2</td></tr>
+              <tr><th>Pendo · A/B testing</th><td><span class="status status-partial">Partial</span></td><td>18 candidate lines · Full: 1, Partial: 3</td><td>19 candidate lines · None: 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="data-note">Counts are candidate lines, not unique responses or independently verified claims. A line can be associated with more than one vendor or capability, and a detected status word may not describe the capability in the way the heuristic assumes. Missing labels are not evidence of omission; None and Unknown remain distinct. The full aggregate status-concordance metric is reported above and is not a factual-accuracy score.</p>
+      </section>}
+      {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
         <div class="panel-heading panel-heading-compact"><h2>What the sample shows</h2></div>
         <p>In these one-repetition samples, {vendorLabel("posthog")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "posthog")?.visibility_rate)} of baseline responses and {formatRate(getVendorVisibility("search_assisted", "posthog")?.visibility_rate)} of search-assisted responses. {vendorLabel("pendo")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "pendo")?.visibility_rate)} and {formatRate(getVendorVisibility("search_assisted", "pendo")?.visibility_rate)}, respectively. {vendorLabel("amplitude")} and {vendorLabel("mixpanel")} appeared in all successful responses in both conditions.</p>
         <p class="data-note">These are descriptive differences in a small sample, not evidence that search causes greater visibility or that a platform was recommended. Visibility records whether a name appeared at least once; it does not measure prominence, sentiment, recommendation quality or user choice.</p>
