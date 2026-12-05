@@ -18,7 +18,15 @@
     "candidate_claims": 960,
     "search_sources": 0,
     "brand_mention_records": 119,
-    "literal_brand_mentions": 809
+    "literal_brand_mentions": 809,
+    "status_concordance": {
+      "candidate_claims": 960,
+      "comparable_claims": 412,
+      "status_matches": 240,
+      "status_mismatches": 172,
+      "not_comparable": 548,
+      "status_concordance_rate": 0.5825
+    }
   },
   "providers": [
     {
@@ -98,7 +106,15 @@
         "candidate_claims": 815,
         "search_sources": 165,
         "brand_mention_records": 128,
-        "literal_brand_mentions": 655
+        "literal_brand_mentions": 655,
+        "status_concordance": {
+          "candidate_claims": 815,
+          "comparable_claims": 268,
+          "status_matches": 166,
+          "status_mismatches": 102,
+          "not_comparable": 547,
+          "status_concordance_rate": 0.6194
+        }
       },
       "providers": [
         {
@@ -178,7 +194,15 @@
         "candidate_claims": 960,
         "search_sources": 0,
         "brand_mention_records": 119,
-        "literal_brand_mentions": 809
+        "literal_brand_mentions": 809,
+        "status_concordance": {
+          "candidate_claims": 960,
+          "comparable_claims": 412,
+          "status_matches": 240,
+          "status_mismatches": 172,
+          "not_comparable": 548,
+          "status_concordance_rate": 0.5825
+        }
       },
       "providers": [
         {
