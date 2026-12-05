@@ -19,6 +19,18 @@ PROMPT_FILE = ROOT / "collector/prompts/prompts.v1.json"
 OUTPUT_DIR = ROOT / "artifacts/geo-runs"
 TIMEOUT_SECONDS = 90
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+MAX_ERROR_BODY_CHARS = 8192
+USER_AGENT = (
+    "ProductBench-GEO-Benchmark/1.0 "
+    "(+https://github.com/gagadanalyst/geo-to-product-journey-analytics)"
+)
+ERROR_RESPONSE_HEADERS = (
+    "content-type",
+    "cf-ray",
+    "x-request-id",
+    "request-id",
+    "retry-after",
+)
 
 PROVIDERS = {
     "groq": {
@@ -38,9 +50,63 @@ PROVIDERS = {
 }
 
 
-def post_json(url: str, headers: dict[str, str], body: dict) -> dict:
+class ProviderAPIError(RuntimeError):
+    """An API/network failure with structured, credential-safe diagnostic details."""
+
+    def __init__(self, message: str, details: dict):
+        super().__init__(message)
+        self.details = details
+
+
+def parse_error_body(raw: str) -> tuple[dict | None, str | None, str | None, str | None]:
+    """Extract common error fields while retaining the bounded original response body."""
+    try:
+        payload = json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        return None, None, None, raw or None
+
+    if not isinstance(payload, dict):
+        return None, None, None, raw or None
+
+    error = payload.get("error", payload)
+    if isinstance(error, list):
+        first = error[0] if error and isinstance(error[0], dict) else {}
+    elif isinstance(error, dict):
+        first = error
+    else:
+        first = {}
+
+    code = first.get("code")
+    error_type = first.get("type") or first.get("name")
+    message = first.get("message") or payload.get("message")
+    if not message and isinstance(payload.get("errors"), list):
+        messages = [
+            item.get("message")
+            for item in payload["errors"]
+            if isinstance(item, dict) and item.get("message")
+        ]
+        message = "; ".join(messages) or None
+
+    return (
+        str(code) if code is not None else None,
+        str(error_type) if error_type is not None else None,
+        str(message) if message is not None else None,
+        raw or None,
+    )
+
+
+def post_json(provider: str, url: str, headers: dict[str, str], body: dict) -> dict:
     data = json.dumps(body).encode("utf-8")
-    request = Request(url, data=data, headers={**headers, "Content-Type": "application/json"}, method="POST")
+    request = Request(
+        url,
+        data=data,
+        headers={
+            **headers,
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
     try:
         with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             raw = response.read(MAX_RESPONSE_BYTES + 1)
@@ -48,10 +114,39 @@ def post_json(url: str, headers: dict[str, str], body: dict) -> dict:
                 raise RuntimeError("API response exceeded 2 MiB limit")
             return json.loads(raw.decode("utf-8"))
     except HTTPError as exc:
-        detail = exc.read(8192).decode("utf-8", errors="replace")
-        raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
+        raw_body = exc.read(MAX_ERROR_BODY_CHARS).decode("utf-8", errors="replace")
+        code, error_type, message, response_body = parse_error_body(raw_body)
+        response_headers = {
+            name: exc.headers.get(name)
+            for name in ERROR_RESPONSE_HEADERS
+            if exc.headers.get(name) is not None
+        }
+        details = {
+            "provider": provider,
+            "exception_type": "HTTPError",
+            "http_status": exc.code,
+            "error_code": code,
+            "error_type": error_type,
+            "message": message or raw_body or str(exc.reason),
+            "response_body": response_body,
+            "response_headers": response_headers,
+        }
+        raise ProviderAPIError(
+            f"HTTP {exc.code}: {message or raw_body or exc.reason}",
+            details,
+        ) from exc
     except (URLError, TimeoutError, OSError) as exc:
-        raise RuntimeError(f"Network error: {exc}") from exc
+        details = {
+            "provider": provider,
+            "exception_type": type(exc).__name__,
+            "http_status": None,
+            "error_code": None,
+            "error_type": type(exc).__name__,
+            "message": str(exc),
+            "response_body": None,
+            "response_headers": {},
+        }
+        raise ProviderAPIError(f"Network error: {exc}", details) from exc
 
 
 def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, dict]:
@@ -69,6 +164,7 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
             "max_completion_tokens": 700,
         }
         response = post_json(
+            provider,
             cfg["url"],
             {"Authorization": f"Bearer {api_key}"},
             body,
@@ -86,7 +182,7 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
             "max_tokens": 700,
             "temperature": 0,
         }
-        response = post_json(url, {"Authorization": f"Bearer {api_key}"}, body)
+        response = post_json(provider, url, {"Authorization": f"Bearer {api_key}"}, body)
         text = response["result"]["response"]
         settings = {"max_tokens": 700, "temperature": 0}
     else:
@@ -100,6 +196,7 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
             "temperature": 0,
         }
         response = post_json(
+            provider,
             cfg["url"],
             {"Authorization": f"Bearer {api_key}"},
             body,
@@ -173,6 +270,7 @@ def main() -> int:
                         "status": "error",
                         "response_text": None,
                         "error": None,
+                        "error_details": None,
                     }
                     try:
                         text, settings = call_provider(
@@ -187,6 +285,19 @@ def main() -> int:
                         print(f"OK {prompt['prompt_id']} {provider} repetition={repetition}")
                     except Exception as exc:  # retain failures in the run record
                         record["error"] = str(exc)[:2000]
+                        if isinstance(exc, ProviderAPIError):
+                            record["error_details"] = exc.details
+                        else:
+                            record["error_details"] = {
+                                "provider": provider,
+                                "exception_type": type(exc).__name__,
+                                "http_status": None,
+                                "error_code": None,
+                                "error_type": type(exc).__name__,
+                                "message": str(exc)[:2000],
+                                "response_body": None,
+                                "response_headers": {},
+                            }
                         failures += 1
                         print(f"ERROR {prompt['prompt_id']} {provider}: {exc}", file=sys.stderr)
                     finished = datetime.now(timezone.utc)
