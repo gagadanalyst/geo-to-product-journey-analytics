@@ -145,7 +145,7 @@ body { min-width: 320px; margin: 0; background: #e9d9d2; color: var(--ink); }
 .legend-dot.partial { background: #b78936; }
 .legend-dot.none { background: #b75d60; }
 .legend-dot.unknown { background: #89939a; }
-.comparison-footnote { margin: 17px 0 0; color: #818780; font-size: 11px; line-height: 1.5; }
+.comparison-footnote { margin: 0 0 16px; color: #818780; font-size: 11px; line-height: 1.5; }
 .comparison-footnote a { color: #ae624f; }
 tbody tr[data-capability-row]:nth-child(even) > * { background: #eff5f5; }
 tbody tr[data-capability-row]:hover > * { background: #e3f0f3; }
