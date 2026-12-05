@@ -49,6 +49,8 @@ class ExportGeoDashboardTests(unittest.TestCase):
 
             self.assertEqual(payload, saved)
             self.assertEqual(payload["run_id"], "run-123")
+            self.assertEqual(len(payload["runs"]), 1)
+            self.assertEqual(payload["runs"][0]["run_id"], "run-123")
             self.assertEqual(payload["prompt_count"], 2)
             self.assertEqual(payload["provider_count"], 2)
             self.assertEqual(payload["metrics"]["responses"], 3)
