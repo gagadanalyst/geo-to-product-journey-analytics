@@ -16,7 +16,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPT_FILE = ROOT / "collector/prompts/prompts.v1.json"
-OUTPUT_DIR = ROOT / "artifacts/geo-runs"
+OUTPUT_DIR = ROOT / "collected_geo_data/raw"
 TIMEOUT_SECONDS = 90
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 MAX_ERROR_BODY_CHARS = 8192
