@@ -127,7 +127,11 @@ const researchDateLabel = researchDate || "Date not established";
                       const sources = assessment?.source_urls || [];
                       const evidenceIds = assessment?.evidence_record_ids || [];
                       const evidenceRecords = evidenceRecordLinks[vendor.vendor_id]?.[id] || [];
-                      const sourceDetails = sources.map((url) => ({
+                      const sourceUrls = [...new Set([
+                        ...sources,
+                        ...evidenceRecords.map((record) => record.sourceUrl).filter(Boolean),
+                      ])];
+                      const sourceDetails = sourceUrls.map((url) => ({
                         url,
                         title: evidenceRecords.find((record) => record.sourceUrl === url)?.sourceTitle || new URL(url).hostname,
                       }));
