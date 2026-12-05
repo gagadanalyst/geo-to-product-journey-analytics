@@ -119,8 +119,7 @@ body { min-width: 320px; margin: 0; background: #e9d9d2; color: var(--ink); }
 .capability-help { margin-top: 4px; }
 .capability-help summary { width: fit-content; color: #9a796b; cursor: pointer; font-size: 11px; text-align: left; }
 .capability-help p { margin: 7px 0 0; color: #66727a; font-size: 11px; line-height: 1.5; font-weight: 400; }
-.assessment-detail > summary { width: fit-content; cursor: pointer; }
-.assessment-detail > summary { display: inline-flex; align-items: center; gap: 7px; }
+.assessment-detail > summary { display: inline-flex; align-items: center; gap: 7px; width: fit-content; cursor: pointer; }
 .assessment-detail > summary::after { content: ""; width: 6px; height: 6px; margin: -3px 1px 0 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .15s ease; }
 .assessment-detail[open] > summary::after { transform: rotate(225deg); }
 .status { display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; border-radius: 5px; font-size: 14px; font-weight: 750; list-style: none; }
