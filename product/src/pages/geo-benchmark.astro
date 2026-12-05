@@ -84,7 +84,7 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
         <p class="data-note">Candidate claims that could not be compared are excluded from the status-concordance denominator. The 165 search-source records are response-level assignments of shared prompt-level results, not unique sources.</p>
       </section>
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
-        <div class="panel-heading"><div><h2>Vendor visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
+        <div class="panel-heading"><div><h2>Vendor AI visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Platform</th><th>Search-assisted</th><th>Baseline (no search)</th><th>Difference</th></tr></thead><tbody>
           {visibilityVendors.map((vendor) => {
             const assisted = dashboard.runs.find((item) => item.experiment_mode === "search_assisted")?.vendor_visibility?.find((item) => item.vendor_id === vendor);
