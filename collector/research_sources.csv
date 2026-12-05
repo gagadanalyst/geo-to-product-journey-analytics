@@ -1,0 +1,5 @@
+vendor,url,capability_id,search_terms,source_type
+PostHog,https://posthog.com/docs/product-analytics,,,vendor_documentation
+Amplitude,https://www.amplitude.com/docs/analytics/product-analytics,,,vendor_documentation
+Mixpanel,https://mixpanel.com/pricing/,,,vendor_pricing
+Pendo,https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo,,,vendor_documentation

@@ -33,3 +33,8 @@ Collected data is excluded from Git and should be backed up separately. GitHub A
 - `docs/` — project planning, methodology and progress records.
 
 Data flow: provider APIs → collector → raw JSONL → Python processing → DuckDB → analytics engineering → findings. GA4 measures ProductBench visitor behaviour separately; do not conflate GEO observations with website events.
+
+
+## Vendor research evidence collection
+
+The existing vendor page probe can prepare a review queue from official product and documentation URLs. See [Vendor research evidence collector](docs/VENDOR_RESEARCH_COLLECTOR.md). It preserves source captures and emits candidate passages; it never changes the approved truth dataset automatically.

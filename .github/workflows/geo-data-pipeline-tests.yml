@@ -7,6 +7,7 @@ on:
       - "analytics_engineering/import_ga4_csv.py"
       - "analytics_engineering/tests/**"
       - "collector/**"
+      - ".github/workflows/geo-data-pipeline-tests.yml"
       - "docs/research/assessments/**"
       - "requirements-analytics.txt"
       - ".github/workflows/geo-data-pipeline-tests.yml"
@@ -28,4 +29,4 @@ jobs:
       - name: Install DuckDB dependency
         run: python -m pip install -r requirements-analytics.txt
       - name: Run GEO and GA4 CSV importer tests
-        run: python -m unittest collector.tests.test_run_geo_benchmark data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard analytics_engineering.tests.test_import_ga4_csv
+        run: python -m unittest collector.tests.test_run_geo_benchmark collector.tests.test_vendor_page_probe collector.tests.test_vendor_research_collector data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard analytics_engineering.tests.test_import_ga4_csv
