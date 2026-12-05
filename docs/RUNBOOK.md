@@ -10,6 +10,7 @@ Use Python 3.12 or a compatible version, Node.js and npm.
 python -m pip install -r requirements-analytics.txt
 cd product
 npm install
+cd ..
 ```
 
 ## 2. Configure and run the website
