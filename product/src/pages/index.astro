@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { categories, vendors, vendorMeta, getAssessment, getVendorCounts } from "../data/vendors.js";
-import evidenceRecordLinks from "../data/evidence-record-links.json";
+import capabilityDocLinks from "../data/capability-doc-links.json";
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
 const totalAssessments = vendors.length * totalCapabilities;
 const researchDate = vendors.map((vendor) => vendor.assessment_date).filter(Boolean).sort().at(-1);
@@ -26,7 +26,7 @@ const researchDateLabel = researchDate || "Date not established";
     </section>
 
     <div class="guide-reopen-row">
-      <button type="button" class="text-button" id="guide-reopen" hidden>How to use this comparison</button>
+      <button type="button" class="guide-toggle-button" id="guide-toggle" aria-controls="usage-guide" aria-expanded="true">Hide guide</button>
     </div>
     <section class="usage-guide" id="usage-guide" aria-labelledby="guide-title">
       <div class="guide-heading">
@@ -34,7 +34,6 @@ const researchDateLabel = researchDate || "Date not established";
           <p class="guide-eyebrow">A quick guide</p>
           <h2 id="guide-title">Get more from the comparison</h2>
         </div>
-        <button type="button" class="text-button" id="guide-dismiss">Dismiss guide</button>
       </div>
       <div class="guide-steps">
         <article>
@@ -43,11 +42,11 @@ const researchDateLabel = researchDate || "Date not established";
         </article>
         <article>
           <span class="guide-step-number">02</span>
-          <div><h3>Inspect</h3><p>Select an assessed status label to expand its explanation and product limitations. Select <strong>What it means</strong> to understand a capability.</p></div>
+          <div><h3>Inspect</h3><p>Open the capability-specific docs link beneath a status to review the vendor’s documentation. Select <strong>What it means</strong> to understand a capability.</p></div>
         </article>
         <article>
           <span class="guide-step-number">03</span>
-          <div><h3>Verify</h3><p>Follow the source links inside an assessment to review the original vendor material behind the evaluation.</p></div>
+          <div><h3>Verify</h3><p>Review the linked vendor documentation directly, including any plan restrictions or product boundaries, before drawing conclusions.</p></div>
         </article>
       </div>
       <p class="guide-note"><strong>Keep in mind:</strong> Unknown means the available evidence has not established support. It does not mean the capability is unavailable.</p>
@@ -124,50 +123,13 @@ const researchDateLabel = researchDate || "Date not established";
                     </th>
                     {vendors.map((vendor) => {
                       const assessment = getAssessment(vendor.vendor_id, id);
-                      const sources = assessment?.source_urls || [];
-                      const evidenceIds = assessment?.evidence_record_ids || [];
-                      const evidenceRecords = evidenceRecordLinks[vendor.vendor_id]?.[id] || [];
-                      const sourceUrls = [...new Set([
-                        ...sources,
-                        ...evidenceRecords.map((record) => record.sourceUrl).filter(Boolean),
-                      ])];
-                      const sourceDetails = sourceUrls.map((url) => ({
-                        url,
-                        title: evidenceRecords.find((record) => record.sourceUrl === url)?.sourceTitle || new URL(url).hostname,
-                      }));
-                      const uniqueSources = sourceDetails.filter((source, index) =>
-                        sourceDetails.findIndex((item) => item.url === source.url) === index
-                      );
-                      const directions = assessment?.directional_assessments;
-                      return <td>
-                        {assessment ? <details class="assessment-detail">
-                          <summary class={"status status-" + assessment.status.toLowerCase()}>{assessment.status}</summary>
-                          <div class="assessment-content">
-                            <p>{assessment.explanation}</p>
-                            {assessment.vendor_plan_and_availability && <p><strong>Plan / availability:</strong> {assessment.vendor_plan_and_availability}</p>}
-                            {assessment.product_delivery_boundary && <p><strong>Product boundary:</strong> {assessment.product_delivery_boundary}</p>}
-                            {directions && <div class="direction-list">
-                              <strong>Integration direction</strong>
-                              {Object.entries(directions).map(([direction, result]) => <p><span>{direction === "inbound" ? "Inbound" : "Outbound"}:</span> {result.applicability === "not_applicable" ? "Not applicable" : result.status}</p>)}
-                            </div>}
-                            {evidenceIds.length > 0 && <div class="evidence-ids">
-                              <strong>Research records</strong>
-                              <div class="evidence-record-links">
-                                {evidenceIds.map((recordId) => {
-                                  const record = evidenceRecords.find((item) => item.id === recordId);
-                                  return record
-                                    ? <a href={record.url} target="_blank" rel="noreferrer">{recordId} ↗</a>
-                                    : <span>{recordId}</span>;
-                                })}
-                              </div>
-                            </div>}
-                            {uniqueSources.length > 0 && <div class="source-list">
-                              <strong>{evidenceIds.length ? "Vendor source pages" : "Research leads — not direct evidence"}</strong>
-                              {uniqueSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>)}
-                            </div>}
-                            <p class="verified-date">Assessment date: {assessment.assessment_date || vendor.assessment_date}</p>
-                          </div>
-                        </details> : <span class="status status-unknown">Unknown</span>}
+                      const docLink = capabilityDocLinks[vendor.vendor_id]?.[id];
+                      const status = assessment?.status || "Unknown";
+                      return <td class="assessment-cell">
+                        <span class={"status status-" + status.toLowerCase()}>{status}</span>
+                        {docLink && <a class="capability-doc-link" href={docLink.url} target="_blank" rel="noreferrer">
+                          {status === "Unknown" ? "Related docs ↗" : `${name} docs ↗`}
+                        </a>}
                       </td>;
                     })}
                   </tr>
@@ -188,18 +150,13 @@ const researchDateLabel = researchDate || "Date not established";
     const selectedCount = document.querySelector("#selected-count");
     const emptyState = document.querySelector("#empty-state");
     const usageGuide = document.querySelector("#usage-guide");
-    const guideReopen = document.querySelector("#guide-reopen");
-    const guideDismiss = document.querySelector("#guide-dismiss");
+    const guideToggle = document.querySelector("#guide-toggle");
     const guideStorageKey = "productbench-guide-dismissed-v1";
 
     function setGuideVisible(visible) {
       usageGuide.hidden = !visible;
-      guideReopen.hidden = visible;
-      if (visible) {
-        guideReopen.setAttribute("aria-expanded", "true");
-      } else {
-        guideReopen.setAttribute("aria-expanded", "false");
-      }
+      guideToggle.textContent = visible ? "Hide guide" : "How to use this comparison";
+      guideToggle.setAttribute("aria-expanded", String(visible));
     }
 
     try {
@@ -208,11 +165,11 @@ const researchDateLabel = researchDate || "Date not established";
       // Keep the guide available when browser storage is unavailable.
     }
 
-    guideDismiss.addEventListener("click", () => {
-      setGuideVisible(false);
-      try { localStorage.setItem(guideStorageKey, "true"); } catch { /* Current-session dismissal still works. */ }
+    guideToggle.addEventListener("click", () => {
+      const visible = usageGuide.hidden;
+      setGuideVisible(visible);
+      try { localStorage.setItem(guideStorageKey, String(!visible)); } catch { /* Current-session toggle still works. */ }
     });
-    guideReopen.addEventListener("click", () => setGuideVisible(true));
 
     function updateComparison() {
       const selected = new Set(checkboxes.filter((input) => input.checked).map((input) => input.value));
