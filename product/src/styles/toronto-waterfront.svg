@@ -4,15 +4,21 @@
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7a5a0"/><stop offset=".52" stop-color="#efc5ae"/><stop offset="1" stop-color="#f3d9bd"/></linearGradient>
  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9bb9b5"/><stop offset="1" stop-color="#6f9696"/></linearGradient>
  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9dfad"/><stop offset="1" stop-color="#e9a889"/></linearGradient>
+ <filter id="leaf-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="8" stdDeviation="7" flood-color="#5b3b3b" flood-opacity=".24"/></filter>
  <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="8" cy="17" r="1" fill="#fff" opacity=".17"/><circle cx="75" cy="66" r="1.2" fill="#fff" opacity=".13"/><circle cx="42" cy="101" r=".8" fill="#5b7777" opacity=".1"/></pattern>
 </defs>
 <rect width="1800" height="1200" fill="url(#sky)"/>
 <circle cx="1320" cy="360" r="185" fill="url(#sun)" opacity=".78"/>
 <path d="M0 600 Q280 540 520 590 T1020 580 T1500 570 T1800 590 V1200 H0Z" fill="#d6b6a5" opacity=".32"/>
-<!-- visible maple leaf emblem in the open sky -->
-<g transform="translate(285 250)">
- <path d="M0 76 17 55 8 51 30 43 28 20 45 34 58 4 70 34 88 20 86 43 108 51 99 55 116 76 77 72 82 99 58 85 34 99 39 72Z" fill="#a9413e" stroke="#f7e5d6" stroke-width="5" stroke-linejoin="round"/>
- <path d="M58 83v39" stroke="#a9413e" stroke-width="8" stroke-linecap="round"/>
+<!-- artistic maple leaf in the open left-side background -->
+<g transform="translate(82 535) rotate(-11 92 92)" filter="url(#leaf-shadow)">
+ <path d="M91 12 108 48 133 28 130 59 166 55 143 82 169 99 132 107 143 142 108 127 94 169 78 130 42 146 53 110 17 99 46 80 23 56 59 59 58 29 80 49Z"
+   fill="#a53f3d" stroke="#f7e4d2" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M92 158 94 205" fill="none" stroke="#7e3938" stroke-width="9" stroke-linecap="round"/>
+ <path d="M92 153 92 43 M91 104 52 79 M94 119 133 88 M92 137 58 127 M95 137 128 124 M91 88 76 65 M94 83 116 61"
+   fill="none" stroke="#f2b4a0" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+ <path d="M92 43 80 49 58 29 59 59 23 56 46 80 17 99 53 110 42 146 78 130 94 169 108 127 143 142 132 107 169 99 143 82 166 55 130 59 133 28 108 48Z"
+   fill="none" stroke="#742f35" stroke-width="2" opacity=".35"/>
 </g>
 <!-- distant skyline -->
 <g fill="#687d80" opacity=".82">
