@@ -1,49 +1,82 @@
 {
   "schema_version": 1,
   "status": "ready",
-  "run_id": "47517720824",
-  "experiment_mode": "search_assisted",
+  "run_id": "47540278186",
+  "experiment_mode": "baseline_no_search",
   "experiment_modes": [
-    "search_assisted"
+    "baseline_no_search"
   ],
   "prompt_count": 11,
   "provider_count": 3,
-  "updated_at": null,
+  "updated_at": "2026-12-05T16:13:30.476198+00:00",
   "metrics": {
     "responses": 33,
     "successful_responses": 33,
-    "brand_mentions": 128,
-    "urls": 6,
-    "candidate_claims": 815,
-    "search_sources": 165
+    "brand_mentions": 119,
+    "urls": 19,
+    "candidate_claims": 960,
+    "search_sources": 0
   },
   "providers": [
     {
-      "provider": "Groq",
-      "model": "GPT-OSS 120B",
-      "experiment_mode": "search_assisted",
+      "provider": "cloudflare",
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "experiment_mode": "baseline_no_search",
       "response_count": 11,
       "successful_responses": 11,
-      "avg_latency_seconds": null
+      "avg_latency_seconds": 9.612
     },
     {
-      "provider": "Cloudflare",
-      "model": "Llama 3.3 70B",
-      "experiment_mode": "search_assisted",
+      "provider": "cohere",
+      "model": "command-r7b-12-2024",
+      "experiment_mode": "baseline_no_search",
       "response_count": 11,
       "successful_responses": 11,
-      "avg_latency_seconds": null
+      "avg_latency_seconds": 9.321
     },
     {
-      "provider": "Cohere",
-      "model": "Command R7B",
-      "experiment_mode": "search_assisted",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "experiment_mode": "baseline_no_search",
       "response_count": 11,
       "successful_responses": 11,
-      "avg_latency_seconds": null
+      "avg_latency_seconds": 3.982
     }
   ],
-  "vendor_visibility": [],
+  "vendor_visibility": [
+    {
+      "experiment_mode": "baseline_no_search",
+      "vendor_id": "amplitude",
+      "vendor_name": "Amplitude",
+      "responses_mentioning_vendor": 33,
+      "successful_response_count": 33,
+      "visibility_rate": 1.0
+    },
+    {
+      "experiment_mode": "baseline_no_search",
+      "vendor_id": "mixpanel",
+      "vendor_name": "Mixpanel",
+      "responses_mentioning_vendor": 33,
+      "successful_response_count": 33,
+      "visibility_rate": 1.0
+    },
+    {
+      "experiment_mode": "baseline_no_search",
+      "vendor_id": "pendo",
+      "vendor_name": "Pendo",
+      "responses_mentioning_vendor": 27,
+      "successful_response_count": 33,
+      "visibility_rate": 0.81818
+    },
+    {
+      "experiment_mode": "baseline_no_search",
+      "vendor_id": "posthog",
+      "vendor_name": "PostHog",
+      "responses_mentioning_vendor": 26,
+      "successful_response_count": 33,
+      "visibility_rate": 0.78788
+    }
+  ],
   "runs": [
     {
       "run_id": "47517720824",
@@ -89,6 +122,84 @@
         }
       ],
       "vendor_visibility": []
+    },
+    {
+      "run_id": "47540278186",
+      "experiment_mode": "baseline_no_search",
+      "experiment_modes": [
+        "baseline_no_search"
+      ],
+      "prompt_count": 11,
+      "provider_count": 3,
+      "updated_at": "2026-12-05T16:13:30.476198+00:00",
+      "metrics": {
+        "responses": 33,
+        "successful_responses": 33,
+        "brand_mentions": 119,
+        "urls": 19,
+        "candidate_claims": 960,
+        "search_sources": 0
+      },
+      "providers": [
+        {
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+          "experiment_mode": "baseline_no_search",
+          "response_count": 11,
+          "successful_responses": 11,
+          "avg_latency_seconds": 9.612
+        },
+        {
+          "provider": "cohere",
+          "model": "command-r7b-12-2024",
+          "experiment_mode": "baseline_no_search",
+          "response_count": 11,
+          "successful_responses": 11,
+          "avg_latency_seconds": 9.321
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "experiment_mode": "baseline_no_search",
+          "response_count": 11,
+          "successful_responses": 11,
+          "avg_latency_seconds": 3.982
+        }
+      ],
+      "vendor_visibility": [
+        {
+          "experiment_mode": "baseline_no_search",
+          "vendor_id": "amplitude",
+          "vendor_name": "Amplitude",
+          "responses_mentioning_vendor": 33,
+          "successful_response_count": 33,
+          "visibility_rate": 1.0
+        },
+        {
+          "experiment_mode": "baseline_no_search",
+          "vendor_id": "mixpanel",
+          "vendor_name": "Mixpanel",
+          "responses_mentioning_vendor": 33,
+          "successful_response_count": 33,
+          "visibility_rate": 1.0
+        },
+        {
+          "experiment_mode": "baseline_no_search",
+          "vendor_id": "pendo",
+          "vendor_name": "Pendo",
+          "responses_mentioning_vendor": 27,
+          "successful_response_count": 33,
+          "visibility_rate": 0.81818
+        },
+        {
+          "experiment_mode": "baseline_no_search",
+          "vendor_id": "posthog",
+          "vendor_name": "PostHog",
+          "responses_mentioning_vendor": 26,
+          "successful_response_count": 33,
+          "visibility_rate": 0.78788
+        }
+      ]
     }
   ]
 }
