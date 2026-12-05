@@ -29,6 +29,7 @@
 .dashboard-footnote { margin-top:22px; }
 .dashboard-footnote a,.empty-dashboard a { color:#9b5948; font-weight:700; text-underline-offset:3px; }
 .dashboard-table { width:100%; border-collapse:collapse; font-size:12px; }
+.metric-value-list { display:grid; gap:4px; min-width:180px; }
 .dashboard-table th,.dashboard-table td { padding:10px 12px; border-bottom:1px solid #ecece5; text-align:left; vertical-align:top; }
 .dashboard-table thead th { color:#778187; background:#f5f5ef; font-size:10px; font-weight:750; letter-spacing:.04em; text-transform:uppercase; }
 .dashboard-table tbody th { color:#3e505b; font-weight:700; }
