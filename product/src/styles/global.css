@@ -246,3 +246,7 @@ tbody tr[data-capability-row]:hover > * { background: #e3f0f3; }
   .usage-guide { padding: 15px; }
   .guide-steps { grid-template-columns: 1fr; gap: 12px; }
 }
+
+/* Shared section-heading treatment for GEO and methodology content */
+.methodology-page .methodology-lead h2,
+.methodology-page .methodology-block > h2 { color:#a86454; font-size:15px; line-height:1.35; font-weight:750; letter-spacing:-.01em; }
