@@ -1,0 +1,187 @@
+{
+  "posthog": {
+    "event_analytics": {
+      "url": "https://posthog.com/docs/data/events"
+    },
+    "funnels": {
+      "url": "https://posthog.com/docs/product-analytics/funnels"
+    },
+    "retention_analysis": {
+      "url": "https://posthog.com/docs/product-analytics/retention"
+    },
+    "user_segmentation": {
+      "url": "https://posthog.com/docs/data/cohorts"
+    },
+    "user_journeys": {
+      "url": "https://posthog.com/docs/product-analytics/paths"
+    },
+    "session_replay": {
+      "url": "https://posthog.com/docs/session-replay"
+    },
+    "heatmaps": {
+      "url": "https://posthog.com/heatmaps"
+    },
+    "ab_testing": {
+      "url": "https://posthog.com/experiments"
+    },
+    "feature_flags": {
+      "url": "https://posthog.com/feature-flags"
+    },
+    "surveys_feedback": {
+      "url": "https://posthog.com/surveys"
+    },
+    "apis": {
+      "url": "https://posthog.com/docs/api"
+    },
+    "data_export": {
+      "url": "https://posthog.com/docs/data-pipelines/destinations"
+    },
+    "data_warehouse_integration": {
+      "url": "https://posthog.com/warehouse"
+    },
+    "third_party_data_integration": {
+      "url": "https://posthog.com/docs/data-pipelines/destinations"
+    }
+  },
+  "amplitude": {
+    "event_analytics": {
+      "url": "https://amplitude.com/docs/analytics/charts/event-segmentation"
+    },
+    "funnels": {
+      "url": "https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-build"
+    },
+    "retention_analysis": {
+      "url": "https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-build"
+    },
+    "user_segmentation": {
+      "url": "https://amplitude.com/docs/analytics/segments/about-segments"
+    },
+    "user_journeys": {
+      "url": "https://amplitude.com/docs/analytics/charts/journeys/journeys-understand-visualizations"
+    },
+    "session_replay": {
+      "url": "https://amplitude.com/docs/session-replay/overview"
+    },
+    "heatmaps": {
+      "url": "https://amplitude.com/docs/heatmaps/heatmaps-vs-session-replay"
+    },
+    "ab_testing": {
+      "url": "https://amplitude.com/docs/feature-experiment/experiment-quick-start"
+    },
+    "feature_flags": {
+      "url": "https://amplitude.com/docs/feature-experiment/data-model"
+    },
+    "in_app_guidance_onboarding": {
+      "url": "https://amplitude.com/docs/guides-and-surveys/guide-overview"
+    },
+    "surveys_feedback": {
+      "url": "https://amplitude.com/docs/guides-and-surveys/analyze-a-survey"
+    },
+    "apis": {
+      "url": "https://amplitude.com/docs/apis/analytics/dashboard-rest"
+    },
+    "data_export": {
+      "url": "https://amplitude.com/docs/apis/analytics/export"
+    },
+    "data_warehouse_integration": {
+      "url": "https://amplitude.com/docs/data/source-catalog/snowflake"
+    },
+    "third_party_data_integration": {
+      "url": "https://amplitude.com/docs/data/source-catalog/segment"
+    }
+  },
+  "mixpanel": {
+    "event_analytics": {
+      "url": "https://docs.mixpanel.com/docs/reports/insights"
+    },
+    "funnels": {
+      "url": "https://docs.mixpanel.com/docs/reports/funnels/funnels-overview"
+    },
+    "retention_analysis": {
+      "url": "https://docs.mixpanel.com/docs/reports/retention"
+    },
+    "user_segmentation": {
+      "url": "https://docs.mixpanel.com/docs/users/cohorts"
+    },
+    "user_journeys": {
+      "url": "https://docs.mixpanel.com/docs/reports/flows"
+    },
+    "session_replay": {
+      "url": "https://docs.mixpanel.com/docs/session-replay"
+    },
+    "heatmaps": {
+      "url": "https://docs.mixpanel.com/docs/session-replay/heatmaps"
+    },
+    "ab_testing": {
+      "url": "https://docs.mixpanel.com/docs/experiments"
+    },
+    "feature_flags": {
+      "url": "https://docs.mixpanel.com/docs/featureflags"
+    },
+    "in_app_guidance_onboarding": {
+      "url": "https://mixpanel.com/partners/integrations/partner/userguiding"
+    },
+    "surveys_feedback": {
+      "url": "https://mixpanel.com/partners/integrations/partner/sprig"
+    },
+    "apis": {
+      "url": "https://docs.mixpanel.com/docs/API-reference"
+    },
+    "data_export": {
+      "url": "https://docs.mixpanel.com/docs/export-methods/export-all-data"
+    },
+    "data_warehouse_integration": {
+      "url": "https://docs.mixpanel.com/docs/tracking-methods/warehouse-connectors/snowflake"
+    },
+    "third_party_data_integration": {
+      "url": "https://docs.mixpanel.com/docs/tracking-methods/integrations"
+    }
+  },
+  "pendo": {
+    "event_analytics": {
+      "url": "https://support.pendo.io/hc/en-us/articles/360032294151-Track-Events"
+    },
+    "funnels": {
+      "url": "https://support.pendo.io/hc/en-us/articles/360031863292-Funnels"
+    },
+    "retention_analysis": {
+      "url": "https://support.pendo.io/hc/en-us/articles/360032202931-Retention"
+    },
+    "user_segmentation": {
+      "url": "https://support.pendo.io/hc/en-us/articles/360031862532-Segments"
+    },
+    "user_journeys": {
+      "url": "https://support.pendo.io/hc/en-us/articles/360049997812-Paths"
+    },
+    "session_replay": {
+      "url": "https://support.pendo.io/hc/en-us/articles/20415707164059-Overview-of-Session-Replay"
+    },
+    "heatmaps": {
+      "url": "https://support.pendo.io/hc/en-us/articles/360031950372-Feature-heatmap"
+    },
+    "ab_testing": {
+      "url": "https://support.pendo.io/hc/en-us/articles/37754430083611-A-B-testing-with-guides"
+    },
+    "feature_flags": {
+      "url": "https://support.pendo.io/hc/en-us/articles/360043325411-Optimizely-Full-Stack-Use-Pendo-Segments-in-Feature-Flags-and-Experimentation"
+    },
+    "in_app_guidance_onboarding": {
+      "url": "https://support.pendo.io/hc/en-us/articles/40690798780827-Understand-the-Guides-product-and-plan-differences"
+    },
+    "surveys_feedback": {
+      "url": "https://support.pendo.io/hc/en-us/articles/43643936689691-Set-up-an-NPS-survey"
+    },
+    "apis": {
+      "url": "https://support.pendo.io/hc/en-us/articles/38099922926875-Pendo-developer-documentation"
+    },
+    "data_export": {
+      "url": "https://support.pendo.io/hc/en-us/articles/18214274061595-Overview-of-Pendo-Data-Sync"
+    },
+    "data_warehouse_integration": {
+      "url": "https://support.pendo.io/hc/en-us/articles/18214274061595-Overview-of-Pendo-Data-Sync"
+    },
+    "third_party_data_integration": {
+      "url": "https://support.pendo.io/hc/en-us/articles/46795976791323-Overview-of-Pendo-integrations"
+    }
+  }
+}
