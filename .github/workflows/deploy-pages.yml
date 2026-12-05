@@ -10,7 +10,6 @@ on:
   workflow_run:
     workflows:
       - GEO prompt benchmark
-      - Refresh ProductBench GA4 dashboard data
     types: [completed]
     branches: [main]
 
