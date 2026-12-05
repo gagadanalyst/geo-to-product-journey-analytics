@@ -17,11 +17,16 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
 
     <section class="methodology-content page-width">
       <div class="methodology-lead"><p class="eyebrow">Scope</p><h2>One framework across four platforms.</h2><p>PostHog, Amplitude, Mixpanel and Pendo are assessed against {totalCapabilities} product capabilities across five groups: core analytics, user behaviour, experimentation, engagement, and data and integration.</p></div>
-      <div class="methodology-grid">
-        <article><h3>Full</h3><p>Available evidence establishes that the platform supports the capability within the assessed scope.</p></article>
-        <article><h3>Partial</h3><p>The capability is supported with meaningful limitations, dependencies or boundaries described in the assessment.</p></article>
-        <article><h3>None</h3><p>Research establishes that the capability is not supported within the assessed scope.</p></article>
-        <article><h3>Unknown</h3><p>The available evidence does not establish whether the capability is supported. Unknown is not the same as None.</p></article>
+      <div class="methodology-status-table-wrap">
+        <table class="methodology-status-table">
+          <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full</th><td>Available evidence establishes that the platform supports the capability within the assessed scope.</td></tr>
+            <tr><th scope="row">Partial</th><td>The capability is supported with meaningful limitations, dependencies or boundaries described in the assessment.</td></tr>
+            <tr><th scope="row">None</th><td>Research establishes that the capability is not supported within the assessed scope.</td></tr>
+            <tr><th scope="row">Unknown</th><td>The available evidence does not establish whether the capability is supported. <strong>Unknown is not the same as None.</strong></td></tr>
+          </tbody>
+        </table>
       </div>
       <section class="methodology-block"><p class="eyebrow">Assessment principles</p><h2>How to interpret the results</h2>
         <div class="principle-list">
@@ -32,7 +37,14 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
           <article><h3>Research has limits</h3><p>Product capabilities, packaging and documentation can change. Findings reflect the evidence reviewed on the displayed assessment dates and should be rechecked with vendors before making a purchasing decision.</p></article>
         </div>
       </section>
-      <section class="methodology-block methodology-cta"><div><p class="eyebrow">Ready to compare?</p><h2>Explore the platform assessments.</h2><p>Return to the comparison workspace to see all capabilities side by side and inspect the evidence behind each status.</p></div><a class="primary-cta" href={baseUrl}>Back to comparison <span aria-hidden="true">→</span></a></section>
+      <section class="methodology-cta" aria-labelledby="methodology-cta-title">
+        <div class="methodology-cta-copy">
+          <p class="eyebrow">Ready to compare?</p>
+          <h2 id="methodology-cta-title">Explore the platform assessments.</h2>
+          <p>See capabilities side by side and inspect the evidence behind each status.</p>
+        </div>
+        <a class="methodology-cta-button" href={baseUrl}>Back to comparison <span aria-hidden="true">→</span></a>
+      </section>
       <p class="methodology-source">Research files and assessment records are available in the <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">project research repository ↗</a>.</p>
     </section>
   </main>
