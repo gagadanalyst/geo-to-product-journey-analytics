@@ -48,7 +48,7 @@ def build_snapshot(property_id: str, credentials_json: str) -> dict:
     ], limit=1)
     daily = report(client, property_id, ["date"], ["sessions", "totalUsers"], limit=31)
     channels = report(client, property_id, ["sessionDefaultChannelGroup"], ["sessions", "totalUsers", "engagementRate"], limit=20)
-    landing = report(client, property_id, ["landingPagePlusQueryString"], ["sessions", "totalUsers"], limit=10)
+    landing = report(client, property_id, ["landingPage"], ["sessions", "totalUsers"], limit=10)
     devices = report(client, property_id, ["deviceCategory"], ["totalUsers"], limit=10)
     countries = report(client, property_id, ["country"], ["totalUsers"], limit=10)
     summary = overview[0] if overview else {}
@@ -66,7 +66,7 @@ def build_snapshot(property_id: str, credentials_json: str) -> dict:
         },
         "daily": [{"date": row["date"], "sessions": row.get("sessions", 0), "users": row.get("totalUsers", 0)} for row in daily],
         "channels": [{"channel": row["sessionDefaultChannelGroup"], "sessions": row.get("sessions", 0), "users": row.get("totalUsers", 0), "engagement_rate": row.get("engagementRate")} for row in channels],
-        "landing_pages": [{"landing_page": row["landingPagePlusQueryString"], "sessions": row.get("sessions", 0), "users": row.get("totalUsers", 0)} for row in landing],
+        "landing_pages": [{"landing_page": row["landingPage"], "sessions": row.get("sessions", 0), "users": row.get("totalUsers", 0)} for row in landing],
         "devices": [{"device": row["deviceCategory"], "users": row.get("totalUsers", 0)} for row in devices],
         "countries": [{"country": row["country"], "users": row.get("totalUsers", 0)} for row in countries],
     }
