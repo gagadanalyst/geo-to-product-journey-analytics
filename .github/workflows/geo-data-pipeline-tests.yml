@@ -30,4 +30,4 @@ jobs:
         run: python -m pip install -r requirements-analytics.txt
 
       - name: Run GEO collector and processing tests
-        run: python -m unittest collector.tests.test_run_geo_benchmark data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard
+        run: python -m unittest collector.tests.test_run_geo_benchmark data_pipeline.tests.test_process_geo_results data_pipeline.tests.test_export_geo_dashboard data_pipeline.tests.test_export_geo_dashboard
