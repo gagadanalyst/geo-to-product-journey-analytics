@@ -6,6 +6,7 @@ const ready = dashboard.status === "ready";
 const metrics = dashboard.metrics || {};
 const formatNumber = (value) => new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(value ?? 0);
 const formatRate = (value) => value == null ? "—" : `${(value * 100).toFixed(1)}%`;
+const visibilityVendors = ["posthog", "amplitude", "mixpanel", "pendo"];
 const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mode === "baseline_no_search" ? "Baseline (no search)" : mode;
 ---
 <SiteLayout title="GEO Benchmark | ProductBench" description="Explore AI-generated product visibility across providers, prompts and benchmark conditions.">
@@ -17,9 +18,9 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
     {ready ? <div class="dashboard-content">
       <section class="metric-grid" aria-label="Benchmark summary">
         <article class="metric-card"><span>Responses</span><strong>{formatNumber(metrics.responses)}</strong><small>{formatNumber(metrics.successful_responses)} successful</small></article>
-        <article class="metric-card"><span>Brand mentions</span><strong>{formatNumber(metrics.brand_mentions)}</strong><small>Across four assessed platforms</small></article>
+        <article class="metric-card"><span>Brand mention records</span><strong>{formatNumber(metrics.brand_mention_records ?? metrics.brand_mentions)}</strong><small>Response × vendor records; not literal repetitions</small></article>
         <article class="metric-card"><span>Candidate claims</span><strong>{formatNumber(metrics.candidate_claims)}</strong><small>Keyword co-occurrence extraction</small></article>
-        <article class="metric-card"><span>Search sources</span><strong>{formatNumber(metrics.search_sources)}</strong><small>Retrieved source records</small></article>
+        <article class="metric-card"><span>Literal brand occurrences</span><strong>{formatNumber(metrics.literal_brand_mentions)}</strong><small>Regex-detected occurrences in response text</small></article>
       </section>
       <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">Experiment design</p><h2>Benchmark coverage</h2></div></div>
@@ -32,11 +33,22 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         <p class="data-note">A benchmark run is one experimental snapshot. Compare baseline and search-assisted results only when both conditions have been collected with comparable prompts, providers and repetition settings.</p>
       </section>
       <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Search condition</p><h2>Search-assisted evaluation</h2></div></div>
-        <p>The published snapshot is a <strong>search-assisted</strong> run. The original versioned prompts were kept unchanged; Tavily Search retrieved up to five general web results for each prompt and repetition, and the same result set was supplied as additional context to Groq, Cloudflare Workers AI and Cohere.</p>
-        <p>Search context was added to the model prompt. This tests model responses with shared, externally retrieved context—not each provider's native web-search or browsing feature. Search failures or empty usable result sets were recorded as failed responses rather than silently falling back to the no-search condition.</p>
-        <p class="data-note">The {formatNumber(metrics.search_sources)} search-source records are retrieved result records, not necessarily unique sources. URLs and snippets were not independently verified as evidence for model claims. This snapshot contains the search-assisted condition only, so it does not establish a baseline-versus-search lift.</p>
+        <div class="panel-heading"><div><p class="eyebrow">Experimental conditions</p><h2>Baseline and search-assisted runs</h2></div></div>
+        <p>The dashboard includes both one-repetition runs: baseline without external search and search-assisted with shared Tavily results. Each condition contains 11 prompts × 3 providers (33 successful responses). Historical search-assisted visibility was backfilled from its archived raw responses because that original workflow predated dashboard export.</p>
+        <p class="data-note">Tavily retrieved five results per prompt; the same prompt-level result set was shared across providers. Search-source records count response-level assignments (33 × 5 = 165), not unique URLs. Retrieved URLs and snippets were not independently validated as evidence for model claims.</p>
       </section>
+      {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">AI visibility</p><h2>Vendor visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
+        <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Platform</th><th>Search-assisted</th><th>Baseline (no search)</th><th>Difference</th></tr></thead><tbody>
+          {visibilityVendors.map((vendor) => {
+            const assisted = dashboard.runs.find((item) => item.experiment_mode === "search_assisted")?.vendor_visibility?.find((item) => item.vendor_id === vendor);
+            const baseline = dashboard.runs.find((item) => item.experiment_mode === "baseline_no_search")?.vendor_visibility?.find((item) => item.vendor_id === vendor);
+            const delta = assisted && baseline ? (assisted.visibility_rate - baseline.visibility_rate) * 100 : null;
+            return <tr><th>{assisted?.vendor_name || baseline?.vendor_name || vendor}</th><td>{assisted ? `${formatRate(assisted.visibility_rate)} · ${assisted.responses_mentioning_vendor}/${assisted.successful_response_count}` : "—"}</td><td>{baseline ? `${formatRate(baseline.visibility_rate)} · ${baseline.responses_mentioning_vendor}/${baseline.successful_response_count}` : "—"}</td><td>{delta == null ? "—" : `${delta > 0 ? "+" : ""}${delta.toFixed(1)} pp`}</td></tr>;
+          })}
+        </tbody></table></div>
+        <p class="data-note">Descriptive results from one repetition only; small prompt counts and provider variation mean these differences are exploratory, not causal or statistically conclusive.</p>
+      </section>}
       {dashboard.runs?.length > 0 && <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">Experiment history</p><h2>Recent benchmark runs</h2><p>Each row is a separate collection cycle; use the condition label to distinguish the control from search-assisted runs.</p></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Run</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Prompts</th></tr></thead><tbody>
@@ -49,13 +61,7 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
           {dashboard.providers.map((item) => <tr><th>{item.provider}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.response_count)}</td><td>{formatNumber(item.successful_responses)}</td><td>{item.avg_latency_seconds == null ? "—" : `${item.avg_latency_seconds.toFixed(2)} s`}</td></tr>)}
         </tbody></table></div>
       </section>}
-      {dashboard.vendor_visibility?.length > 0 && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">AI visibility</p><h2>Brand visibility by condition</h2><p>Share of successful responses mentioning each platform at least once.</p></div></div>
-        <div class="bar-list">
-          {dashboard.vendor_visibility.map((item) => <div class="bar-row"><div class="bar-label"><strong>{item.vendor_name}</strong><span>{formatRate(item.visibility_rate)} · {formatNumber(item.responses_mentioning_vendor)} / {formatNumber(item.successful_response_count)}</span></div><div class="bar-track"><span style={`width:${Math.max(0, Math.min(100, (item.visibility_rate || 0) * 100))}%`}></span></div><small>{modeLabel(item.experiment_mode)}</small></div>)}
-        </div>
-      </section>}
-      <p class="method-note">Interpretation limits: brand mentions measure presence, not recommendation quality. Candidate claims are keyword co-occurrence heuristics, not semantic fact-checks. Retrieved URLs are not independently validated evidence.</p>
+      <p class="method-note">Interpretation limits: response-level visibility measures presence, not recommendation quality. Literal occurrences count repeated regex matches; brand mention records count response × vendor rows. Candidate claims are keyword co-occurrence heuristics, not semantic fact-checks. Retrieved URLs are not independently validated evidence.</p>
     </div> : <section class="empty-dashboard">
       <span class="empty-icon" aria-hidden="true">↗</span><h2>No published benchmark snapshot yet</h2>
       <p>Run the GEO benchmark workflow. After successful processing, GitHub Actions publishes an aggregated JSON snapshot for this page.</p>
