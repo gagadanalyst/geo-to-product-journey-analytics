@@ -4,7 +4,8 @@
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7a5a0"/><stop offset=".52" stop-color="#efc5ae"/><stop offset="1" stop-color="#f3d9bd"/></linearGradient>
  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9bb9b5"/><stop offset="1" stop-color="#6f9696"/></linearGradient>
  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9dfad"/><stop offset="1" stop-color="#e9a889"/></linearGradient>
- <filter id="leaf-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="8" stdDeviation="7" flood-color="#5b3b3b" flood-opacity=".24"/></filter>
+ <linearGradient id="maple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c65c4b"/><stop offset=".48" stop-color="#a83f42"/><stop offset="1" stop-color="#762d3b"/></linearGradient>
+ <filter id="leaf-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="9" stdDeviation="9" flood-color="#5b3b3b" flood-opacity=".3"/></filter>
  <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="8" cy="17" r="1" fill="#fff" opacity=".17"/><circle cx="75" cy="66" r="1.2" fill="#fff" opacity=".13"/><circle cx="42" cy="101" r=".8" fill="#5b7777" opacity=".1"/></pattern>
 </defs>
 <rect width="1800" height="1200" fill="url(#sky)"/>
@@ -19,15 +20,26 @@
 <g fill="#405e69" opacity=".92">
  <path d="M0 720h95V620h55v100h28V590h75v130h36V640h78v80h48V610h74v110h46V655h82v65h44V620h76v100h40V650h78v70h44V615h70v105h42V640h76v80h45V600h76v120h42V650h65v70h44V625h75v95h45V645h72v75h50V620h68v100h40V655h70v65h52V625h76v95h46V650h85v70h50V620h85v100h50v480H0Z"/>
 </g>
-<!-- artistic maple leaf in the open left-side background -->
-<g transform="translate(70 390) rotate(-11 92 92)" filter="url(#leaf-shadow)">
- <path d="M91 12 108 48 133 28 130 59 166 55 143 82 169 99 132 107 143 142 108 127 94 169 78 130 42 146 53 110 17 99 46 80 23 56 59 59 58 29 80 49Z"
-   fill="#a53f3d" stroke="#f7e4d2" stroke-width="5" stroke-linejoin="round"/>
- <path d="M92 158 94 205" fill="none" stroke="#7e3938" stroke-width="9" stroke-linecap="round"/>
- <path d="M92 153 92 43 M91 104 52 79 M94 119 133 88 M92 137 58 127 M95 137 128 124 M91 88 76 65 M94 83 116 61"
-   fill="none" stroke="#f2b4a0" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
- <path d="M92 43 80 49 58 29 59 59 23 56 46 80 17 99 53 110 42 146 78 130 94 169 108 127 143 142 132 107 169 99 143 82 166 55 130 59 133 28 108 48Z"
-   fill="none" stroke="#742f35" stroke-width="2" opacity=".35"/>
+<!-- layered, hand-drawn maple leaf in the open left-side background -->
+<g transform="translate(56 374) rotate(-13 112 112)" filter="url(#leaf-shadow)">
+ <path d="M111 8 128 47 157 25 151 62 190 57 164 88 194 108 153 118 168 156 130 139 113 184 94 142 54 160 66 121 27 109 59 85 34 57 73 62 72 28 101 51Z"
+   fill="#7f3038" opacity=".28" transform="translate(7 9)"/>
+ <path d="M111 8 128 47 157 25 151 62 190 57 164 88 194 108 153 118 168 156 130 139 113 184 94 142 54 160 66 121 27 109 59 85 34 57 73 62 72 28 101 51Z"
+   fill="url(#maple)" stroke="#f7e4d2" stroke-width="5.5" stroke-linejoin="round"/>
+ <path d="M111 8 128 47 157 25 151 62 190 57 164 88 194 108 153 118 168 156 130 139 113 184 94 142 54 160 66 121 27 109 59 85 34 57 73 62 72 28 101 51Z"
+   fill="none" stroke="#f8c9a9" stroke-width="1.8" opacity=".8"/>
+ <path d="M112 171 115 226" fill="none" stroke="#71333a" stroke-width="12" stroke-linecap="round"/>
+ <path d="M112 171 113 48 M112 111 61 83 M114 127 164 91 M113 145 69 132 M114 145 157 130 M112 91 88 65 M114 84 139 57"
+   fill="none" stroke="#f6c5a6" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+ <path d="M113 48 128 47 157 25 M113 111 94 142 54 160 M114 127 153 118 194 108"
+   fill="none" stroke="#6e2933" stroke-width="2.2" stroke-linecap="round" opacity=".42"/>
+ <path d="M113 48 101 51 72 28 73 62 34 57 59 85 27 109 66 121 54 160 94 142 113 184"
+   fill="none" stroke="#f9d8bc" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+</g>
+<g fill="#f5d6b2" opacity=".8">
+ <path d="M260 454l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/>
+ <circle cx="287" cy="414" r="3"/>
+ <circle cx="42" cy="570" r="2.5"/>
 </g>
 <!-- CN tower -->
 <g fill="#314f5c" transform="translate(560 0)">
