@@ -31,6 +31,12 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         </div>
         <p class="data-note">A benchmark run is one experimental snapshot. Compare baseline and search-assisted results only when both conditions have been collected with comparable prompts, providers and repetition settings.</p>
       </section>
+      {dashboard.runs?.length > 0 && <section class="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Experiment history</p><h2>Recent benchmark runs</h2><p>Each row is a separate collection cycle; use the condition label to distinguish the control from search-assisted runs.</p></div></div>
+        <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Run</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Prompts</th></tr></thead><tbody>
+          {dashboard.runs.slice().reverse().map((item) => <tr><th>#{item.run_id}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.metrics?.responses)}</td><td>{formatNumber(item.metrics?.successful_responses)}</td><td>{formatNumber(item.prompt_count)}</td></tr>)}
+        </tbody></table></div>
+      </section>}
       {dashboard.providers?.length > 0 && <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">Execution quality</p><h2>Provider performance</h2></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Provider</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Avg. latency</th></tr></thead><tbody>
