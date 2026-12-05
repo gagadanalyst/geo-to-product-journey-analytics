@@ -36,7 +36,7 @@ See [GEO findings](GEO_FINDINGS.md) for results, run provenance and limitations.
 
 ## Website analytics state
 
-The published GA4 snapshot is sourced from a ProductBench Free-form Exploration CSV export covering **7 November–4 December 2026**. It reports zero users, sessions, page views and engaged sessions. Instrumentation and the manual import workflow exist, but the available period does not support meaningful engagement conclusions. BigQuery is deferred.
+The published GA4 snapshot is sourced from a ProductBench Free-form Exploration CSV export covering **7 November–4 December 2026**. It reports zero users, sessions, page views and engaged sessions. Instrumentation and the manual import workflow exist, but the available period does not support meaningful engagement conclusions.
 
 ## Architecture and scope decisions
 
@@ -45,7 +45,6 @@ The published GA4 snapshot is sourced from a ProductBench Free-form Exploration 
 - GEO dashboard and GA4 dashboard are static JSON snapshots.
 - GA4 and GEO remain separate evidence streams.
 - No dbt project is part of the current execution path.
-- No BigQuery integration in the current MVP.
 - No claim that AI mentions caused visits, engagement or conversions.
 - No claim that heuristic candidate lines are semantically verified claims.
 
