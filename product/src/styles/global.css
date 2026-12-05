@@ -138,8 +138,12 @@ body { min-width: 320px; margin: 0; background: #e9d9d2; color: var(--ink); }
 .source-list a { color: #ad604d; overflow-wrap: anywhere; }
 .verified-date { padding-top: 7px; border-top: 1px solid #eee8e1; font-size: 10px; }
 .empty-state { padding: 28px; border: 1px solid #e8e2da; border-radius: 8px; color: #68747b; text-align: center; }
-.legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px 17px; margin: 0 0 12px; color: #607783; font-size: 14px; font-weight: 650; }
+.results-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 7px; }
+.legend { display: flex; flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-start; gap: 9px 17px; margin: 0; color: #607783; font-size: 14px; font-weight: 650; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
+.research-date { flex: 0 0 auto; margin: 0; color: #7a8589; font-size: 12px; line-height: 1.5; text-align: right; white-space: nowrap; }
+.comparison-footnote { margin: 0 0 12px; color: #818780; font-size: 11px; line-height: 1.5; }
+.comparison-footnote a { color: #ae624f; }
 .legend-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; }
 .legend-dot.full { background: #478263; }
 .legend-dot.partial { background: #b78936; }
@@ -194,6 +198,8 @@ tbody tr[data-capability-row]:hover > * { background: #e3f0f3; }
   #capability-search { flex: 1 1 180px; width: auto; }
   .selection-actions { margin-left: 0; }
   .results-topline { align-items: flex-start; flex-direction: column; }
+  .results-meta { flex-direction: column; gap: 5px; }
+  .research-date { text-align: left; }
   .category-description { display: block; margin: 3px 0 0; }
   .site-footer { flex-direction: column; padding: 14px 18px; }
 }
