@@ -102,7 +102,7 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
             </tbody>
           </table>
         </div>
-        <p class="data-note">Counts are candidate lines, not unique responses or independently verified claims. A line can be associated with more than one vendor or capability, and a detected status word may not describe the capability in the way the heuristic assumes. Missing labels are not evidence of omission; None and Unknown remain distinct. The full aggregate status-concordance metric is reported above and is not a factual-accuracy score.</p>
+        <p class="data-note">Counts are candidate lines, not unique responses or independently verified claims. They were extracted from baseline run #47540278186 and search-assisted run #47517720824. A line can be associated with more than one vendor or capability, and a detected status word may not describe the capability in the way the heuristic assumes. Missing labels are not evidence of omission; None and Unknown remain distinct. The full aggregate status-concordance metric is reported above and is not a factual-accuracy score.</p>
       </section>}
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
         <div class="panel-heading panel-heading-compact"><h2>What the sample shows</h2></div>
