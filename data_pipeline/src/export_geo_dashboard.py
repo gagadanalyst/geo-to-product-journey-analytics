@@ -59,8 +59,7 @@ def export(database: Path, output: Path, run_id: str | None = None) -> dict:
              "visibility_rate": round(row[4], 5) if row[4] is not None else None}
             for row in visibility
         ]
-        payload = {
-            "schema_version": 1, "status": "ready",
+        current_run = {
             "run_id": run_id or os.getenv("GITHUB_RUN_ID"),
             "experiment_mode": mode, "experiment_modes": [item[0] for item in modes],
             "prompt_count": counts[6], "provider_count": counts[7],
@@ -70,6 +69,16 @@ def export(database: Path, output: Path, run_id: str | None = None) -> dict:
                         "candidate_claims": counts[4], "search_sources": counts[5]},
             "providers": provider_rows, "vendor_visibility": visibility_rows,
         }
+        previous_runs = []
+        if output.exists():
+            try:
+                previous = json.loads(output.read_text(encoding="utf-8"))
+                previous_runs = previous.get("runs", [])
+            except (OSError, json.JSONDecodeError, AttributeError):
+                previous_runs = []
+        history = [item for item in previous_runs if item.get("run_id") != current_run["run_id"]]
+        history.append(current_run)
+        payload = {"schema_version": 1, "status": "ready", **current_run, "runs": history[-30:] }
     finally:
         con.close()
     output.parent.mkdir(parents=True, exist_ok=True)
