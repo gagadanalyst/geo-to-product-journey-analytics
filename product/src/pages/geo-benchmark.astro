@@ -57,7 +57,7 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
         <p class="data-note">Tavily retrieved five results per prompt; the same prompt-level result set was shared across providers. The 165 response-level assignments represent repeated uses of shared prompt-level results, not 165 unique sources. Retrieved URLs and snippets were not independently validated as evidence for model claims.</p>
       </section>
       <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Calculated results</p><h2>Benchmark metrics by condition</h2><p>Side-by-side values from the published search-assisted and baseline runs. Each condition contains 33 successful responses.</p></div></div>
+        <div class="panel-heading"><div><h2>Benchmark metrics by condition</h2><p>Side-by-side values from the published search-assisted and baseline runs. Each condition contains 33 successful responses.</p></div></div>
         <p class="table-scroll-hint">Scroll horizontally to compare all metrics and conditions.</p>
         <div class="table-scroll">
           <table class="dashboard-table metric-comparison-table">
@@ -84,7 +84,7 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
         <p class="data-note">Candidate claims that could not be compared are excluded from the status-concordance denominator. The 165 search-source records are response-level assignments of shared prompt-level results, not unique sources.</p>
       </section>
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">AI visibility</p><h2>Vendor visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
+        <div class="panel-heading"><div><h2>Vendor visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Platform</th><th>Search-assisted</th><th>Baseline (no search)</th><th>Difference</th></tr></thead><tbody>
           {visibilityVendors.map((vendor) => {
             const assisted = dashboard.runs.find((item) => item.experiment_mode === "search_assisted")?.vendor_visibility?.find((item) => item.vendor_id === vendor);
@@ -133,13 +133,13 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
         <p class="data-note">These are descriptive differences in a small sample, not evidence that search causes greater visibility or that a platform was recommended. Visibility records whether a name appeared at least once; it does not measure prominence, sentiment, recommendation quality or user choice.</p>
       </section>}
       {dashboard.runs?.length > 0 && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Experiment history</p><h2>Recent benchmark runs</h2><p>Each row is a separate collection cycle; use the condition label to distinguish the control from search-assisted runs.</p></div></div>
+        <div class="panel-heading"><div><h2>Recent benchmark runs</h2><p>Each row is a separate collection cycle; use the condition label to distinguish the control from search-assisted runs.</p></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Run</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Prompts</th></tr></thead><tbody>
           {dashboard.runs.slice().reverse().map((item) => <tr><th>#{item.run_id}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.metrics?.responses)}</td><td>{formatNumber(item.metrics?.successful_responses)}</td><td>{formatNumber(item.prompt_count)}</td></tr>)}
         </tbody></table></div>
       </section>}
       {dashboard.providers?.length > 0 && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Execution quality</p><h2>Provider performance</h2></div></div>
+        <div class="panel-heading"><div><h2>Provider performance</h2></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Provider</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Avg. latency</th></tr></thead><tbody>
           {dashboard.providers.map((item) => <tr><th>{item.provider}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.response_count)}</td><td>{formatNumber(item.successful_responses)}</td><td>{item.avg_latency_seconds == null ? "—" : `${item.avg_latency_seconds.toFixed(2)} s`}</td></tr>)}
         </tbody></table></div>
