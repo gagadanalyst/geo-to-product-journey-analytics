@@ -33,6 +33,12 @@ const debugMode = import.meta.env.DEV;
           <a class="nav-link" href={baseUrl} aria-current={Astro.url.pathname === baseUrl ? "page" : undefined}>
             <span class="nav-icon" aria-hidden="true">▦</span><span>Comparison</span>
           </a>
+          <a class="nav-link" href={baseUrl + "geo-benchmark/"} aria-current={Astro.url.pathname.startsWith(baseUrl + "geo-benchmark") ? "page" : undefined}>
+            <span class="nav-icon" aria-hidden="true">↗</span><span>GEO benchmark</span>
+          </a>
+          <a class="nav-link" href={baseUrl + "website-analytics/"} aria-current={Astro.url.pathname.startsWith(baseUrl + "website-analytics") ? "page" : undefined}>
+            <span class="nav-icon" aria-hidden="true">◷</span><span>Website analytics</span>
+          </a>
           <a class="nav-link" href={baseUrl + "methodology/"} data-analytics-event="methodology_opened" aria-current={Astro.url.pathname.startsWith(baseUrl + "methodology") ? "page" : undefined}>
             <span class="nav-icon" aria-hidden="true">◎</span><span>Methodology</span>
           </a>
