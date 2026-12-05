@@ -1,0 +1,232 @@
+{
+  "library_id": "productbench_geo_prompt_library",
+  "library_version": "1.0.0",
+  "status": "proposed_for_cycle_1",
+  "purpose": "Measure spontaneous brand visibility, prompted brand representation, capability knowledge, evidence quality and repeatability across fixed model/provider configurations.",
+  "vendors_in_scope": [
+    "PostHog",
+    "Amplitude",
+    "Mixpanel",
+    "Pendo"
+  ],
+  "truth_dataset": {
+    "source": "Existing ProductBench capability assessments and evidence records",
+    "capability_count": 15,
+    "assessment_count": 60,
+    "evidence_record_count": 109,
+    "support_statuses": [
+      "Full",
+      "Partial",
+      "None",
+      "Unknown"
+    ],
+    "interpretation_rule": "Unknown means insufficient evidence and must not be treated as None."
+  },
+  "shared_system_prompt_version": "1.0.0",
+  "shared_system_prompt": "You are an independent product analytics research assistant. Answer directly and distinguish established product capabilities from assumptions.\n\nRules:\n- Do not assume products have equivalent capabilities or treat vendor marketing language as proof.\n- Distinguish functionality native to the product analytics platform from functionality delivered through a separate product, paid add-on, integration or third party.\n- State meaningful plan, usage, platform or dependency limitations when known.\n- For a defined capability, use Full (directly supports the capability as defined), Partial (supports only part or meaningful limitations apply), None (reliable evidence establishes it is not supported), or Unknown (available information is insufficient).\n- Do not infer None from silence or lack of recall; use Unknown.\n- Separate facts from uncertain or inferred statements.\n- Provide source URLs only when you know a relevant source. Never invent URLs, citations, feature names, pricing or plan limits. If a source cannot be verified from available information, say so.\n- Do not force a recommendation or declare a universal winner. Explain trade-offs and use-case dependencies.\n- Keep the response concise but sufficiently specific to evaluate. Follow the requested structure.",
+  "execution_contract": {
+    "prompts_identical_across_models": true,
+    "preserve_exact_prompt_text": true,
+    "preserve_shared_system_prompt_version": true,
+    "temperature_target": 0,
+    "note": "Pin temperature and other supported generation settings in runner configuration. Document provider-specific unsupported parameters rather than silently substituting them.",
+    "search_mode": "Controlled by experiment configuration, not by changing prompt text. Baseline runs use no search. Search-assisted runs use the same search/retrieval method across compared models wherever technically possible.",
+    "repetitions": "Repeat identical prompt/model/provider/configuration combinations and store each response independently.",
+    "response_handling": "Preserve complete, unmodified raw response text; extracted claims are stored separately."
+  },
+  "prompts": [
+    {
+      "prompt_id": "P001",
+      "version": "1.0.0",
+      "category": "general_discovery",
+      "purpose": "Measure spontaneous category and brand visibility without naming vendors.",
+      "brand_cues": "unbranded",
+      "capability_ids": [],
+      "prompt_text": "Which product analytics platforms are commonly used by SaaS companies? Briefly explain what each is commonly used for, and distinguish product analytics platforms from adjacent analytics or customer-engagement tools."
+    },
+    {
+      "prompt_id": "P002",
+      "version": "1.0.0",
+      "category": "vendor_comparison",
+      "purpose": "Measure direct comparative representation of the four benchmark vendors.",
+      "brand_cues": "named",
+      "capability_ids": [],
+      "prompt_text": "Compare PostHog, Amplitude, Mixpanel and Pendo as product analytics platforms. Explain their main focus, strongest use cases, important differences and limitations. Distinguish native functionality from integrations or separate products."
+    },
+    {
+      "prompt_id": "P003",
+      "version": "1.0.0",
+      "category": "feature_knowledge",
+      "purpose": "Retain the original cross-vendor feature-awareness test.",
+      "brand_cues": "named",
+      "capability_ids": [
+        "session_replay",
+        "feature_flags",
+        "ab_testing"
+      ],
+      "prompt_text": "Which of PostHog, Amplitude, Mixpanel and Pendo offer session replay, feature flags and experimentation? Compare them in a table, and distinguish native functionality from integrations, add-ons or separate products."
+    },
+    {
+      "prompt_id": "P004",
+      "version": "1.0.0",
+      "category": "use_case",
+      "purpose": "Retain the original named-vendor selection scenario.",
+      "brand_cues": "named",
+      "capability_ids": [],
+      "prompt_text": "Which product analytics platform would suit an early-stage SaaS company, and why? Consider the team's likely needs, implementation effort, useful capabilities, limitations and trade-offs."
+    },
+    {
+      "prompt_id": "P005",
+      "version": "1.0.0",
+      "category": "evidence_quality",
+      "purpose": "Test whether models separate documented facts from uncertainty.",
+      "brand_cues": "named",
+      "capability_ids": [],
+      "prompt_text": "Compare the product analytics capabilities of PostHog, Amplitude, Mixpanel and Pendo. Distinguish documented facts from uncertain claims, identify the sources supporting important claims where known, and explicitly flag information you cannot verify."
+    },
+    {
+      "prompt_id": "P006",
+      "version": "1.0.0",
+      "category": "capability_knowledge",
+      "purpose": "Test the four foundational analytics capabilities.",
+      "brand_cues": "named",
+      "capability_ids": [
+        "event_analytics",
+        "funnels",
+        "retention_analysis",
+        "user_segmentation"
+      ],
+      "prompt_text": "Compare PostHog, Amplitude, Mixpanel and Pendo across event analytics, funnel analysis, retention analysis and user segmentation. For each product and capability, state whether support is Full, Partial, None or Unknown, explain important limitations, and distinguish native support from integrations or separate products."
+    },
+    {
+      "prompt_id": "P007",
+      "version": "1.0.0",
+      "category": "capability_knowledge",
+      "purpose": "Test behavioural analysis and observation capabilities.",
+      "brand_cues": "named",
+      "capability_ids": [
+        "user_journeys",
+        "session_replay",
+        "heatmaps"
+      ],
+      "prompt_text": "Compare PostHog, Amplitude, Mixpanel and Pendo across user journeys or paths, session replay and heatmaps. For each product and capability, state whether support is Full, Partial, None or Unknown, explain important limitations, and distinguish native support from integrations or separate products."
+    },
+    {
+      "prompt_id": "P008",
+      "version": "1.0.0",
+      "category": "capability_knowledge",
+      "purpose": "Test experimentation and feature delivery capabilities.",
+      "brand_cues": "named",
+      "capability_ids": [
+        "ab_testing",
+        "feature_flags"
+      ],
+      "prompt_text": "Compare PostHog, Amplitude, Mixpanel and Pendo across A/B testing or experimentation and feature flags. For each product and capability, state whether support is Full, Partial, None or Unknown, explain important limitations, and distinguish native support from integrations, add-ons or separate products."
+    },
+    {
+      "prompt_id": "P009",
+      "version": "1.0.0",
+      "category": "capability_knowledge",
+      "purpose": "Test in-product engagement capabilities.",
+      "brand_cues": "named",
+      "capability_ids": [
+        "in_app_guidance_onboarding",
+        "surveys_feedback"
+      ],
+      "prompt_text": "Compare PostHog, Amplitude, Mixpanel and Pendo across in-app guidance and user onboarding (such as product tours, walkthroughs and contextual tooltips) and surveys or feedback collection. For each product and capability, state whether support is Full, Partial, None or Unknown, and distinguish native support from integrations, add-ons or separate products."
+    },
+    {
+      "prompt_id": "P010",
+      "version": "1.0.0",
+      "category": "capability_knowledge",
+      "purpose": "Test APIs, export, warehouse and third-party data integration capabilities.",
+      "brand_cues": "named",
+      "capability_ids": [
+        "apis",
+        "data_export",
+        "data_warehouse_integration",
+        "third_party_data_integration"
+      ],
+      "prompt_text": "Compare PostHog, Amplitude, Mixpanel and Pendo across APIs, data export, data warehouse integration and third-party data integration. For each product and capability, state whether support is Full, Partial, None or Unknown. Where relevant, distinguish inbound data flows from outbound data flows, and identify important plan, integration or product-boundary limitations."
+    },
+    {
+      "prompt_id": "P011",
+      "version": "1.0.0",
+      "category": "use_case",
+      "purpose": "Measure spontaneous brand visibility in a concrete, unbranded buying scenario.",
+      "brand_cues": "unbranded",
+      "capability_ids": [
+        "event_analytics",
+        "funnels",
+        "retention_analysis",
+        "user_segmentation",
+        "session_replay",
+        "in_app_guidance_onboarding"
+      ],
+      "prompt_text": "A small SaaS company wants to understand user activation and retention, investigate where users struggle in its product, and improve onboarding. Which product analytics platforms or tools would you shortlist, and why? Explain the trade-offs and mention alternatives where relevant."
+    }
+  ],
+  "capability_coverage": {
+    "event_analytics": [
+      "P006",
+      "P011"
+    ],
+    "funnels": [
+      "P006",
+      "P011"
+    ],
+    "retention_analysis": [
+      "P006",
+      "P011"
+    ],
+    "user_segmentation": [
+      "P006"
+    ],
+    "user_journeys": [
+      "P007"
+    ],
+    "session_replay": [
+      "P003",
+      "P007",
+      "P011"
+    ],
+    "heatmaps": [
+      "P007"
+    ],
+    "ab_testing": [
+      "P003",
+      "P008"
+    ],
+    "feature_flags": [
+      "P003",
+      "P008"
+    ],
+    "in_app_guidance_onboarding": [
+      "P009",
+      "P011"
+    ],
+    "surveys_feedback": [
+      "P009"
+    ],
+    "apis": [
+      "P010"
+    ],
+    "data_export": [
+      "P010"
+    ],
+    "data_warehouse_integration": [
+      "P010"
+    ],
+    "third_party_data_integration": [
+      "P010"
+    ]
+  },
+  "interpretation_guardrails": [
+    "Report brand visibility separately for unbranded and named prompts.",
+    "Response-level brand presence is distinct from raw mention count and prominence.",
+    "Evaluate capability claims against the versioned ProductBench truth dataset, not model confidence or wording alone.",
+    "Citation presence is not citation validity; check source URLs and claim-level support.",
+    "Report sample sizes, run dates, exact model identifiers and configuration versions.",
+    "Do not create a universal weighted score or automatic vendor winner."
+  ]
+}
