@@ -14,7 +14,7 @@ class ImportTests(unittest.TestCase):
    elif name=="landing_pages.csv": lines += ["/start/?campaign=private,3,4,4,2,0.5"]
    elif name=="devices.csv": lines += ["desktop,3,4,4,2,0.5"]
    else: lines += ["India,2,2,2,2,1","United Kingdom,1,2,2,0,0"]
-   lines.append(TOTAL); (d/name).write_text("\\n".join(lines)+"\\n")
+   lines.append(TOTAL); (d/name).write_text("\n".join(lines)+"\n")
  def test_imports_and_normalizes_five_exports(self):
   with tempfile.TemporaryDirectory() as t:
    d=Path(t); self.write(d); x=build_snapshot(d,extracted_at="2026-12-05T12:00:00+00:00")
@@ -26,7 +26,7 @@ class ImportTests(unittest.TestCase):
    d=Path(t)
    for name,dimension in DIMENSIONS.items():
     header=[dimension,"Total users","Sessions","Engaged sessions","Views","Engagement rate "]
-    (d/name).write_text("\\n".join([
+    (d/name).write_text("\n".join([
      "# ----------------------------------------","# ProductBench","# GEO project exploration",
      "# 20261107-20261204","# ----------------------------------------","",
      ",".join(header),"",",0,0,0,0,0,Grand total",""
