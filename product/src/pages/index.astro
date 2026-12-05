@@ -3,31 +3,27 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { categories, vendors, vendorMeta, getAssessment, getVendorCounts } from "../data/vendors.js";
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
 const totalAssessments = vendors.length * totalCapabilities;
-const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) => item.assessment_date || vendor.assessment_date)).sort().at(-1);
 ---
 <SiteLayout title="ProductBench — Compare product analytics platforms" description="Compare PostHog, Amplitude, Mixpanel and Pendo across 15 product capabilities. Explore independent assessments and the evidence behind every status.">
   <main id="main">
     <section class="workspace-intro" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">Product analytics · Independent benchmark</p>
-        <h1 id="page-title">Compare product analytics platforms.</h1>
-        <p class="hero-copy">Explore capabilities, understand trade-offs and inspect the evidence behind every assessment.</p>
-      </div>
-      <div class="intro-meta" aria-label="Research scope">
-        <span><strong>{totalCapabilities}</strong> capabilities</span>
-        <span><strong>{totalAssessments}</strong> assessments</span>
-        <span>4 platforms</span>
+      <h1 id="page-title">Compare product analytics platforms.</h1>
+      <p class="hero-copy">Explore capabilities, understand trade-offs and inspect the evidence behind every assessment.</p>
+      <div class="research-scope" aria-label="Research scope">
+        <div class="scope-metrics">
+          <span><strong>{totalCapabilities}</strong> capabilities</span>
+          <span><strong>{totalAssessments}</strong> assessments</span>
+        </div>
+        <div class="scope-platforms">
+          <span class="platform-count">4 platforms</span>
+          <div class="platform-names">
+            {vendors.map((vendor) => <a href={vendorMeta[vendor.vendor_id].url} target="_blank" rel="noreferrer">{vendorMeta[vendor.vendor_id].name}<span aria-hidden="true">↗</span></a>)}
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="comparison-section" id="compare" aria-labelledby="compare-title">
-      <div class="comparison-toolbar">
-        <div>
-          <h2 id="compare-title">Platform comparison</h2>
-          <p>All capabilities are shown by default. Open an assessment to explore its detail and sources.</p>
-        </div>
-        <span class="review-chip">Reviewed {latestDate}</span>
-      </div>
 
       <details class="capability-picker">
         <summary>
@@ -62,7 +58,6 @@ const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) =>
 
       <div class="results">
         <div class="results-topline">
-          <div><h3>Capability support</h3><p>PostHog, Amplitude, Mixpanel and Pendo</p></div>
           <span class="scroll-hint">On smaller screens, scroll to compare →</span>
         </div>
         <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
