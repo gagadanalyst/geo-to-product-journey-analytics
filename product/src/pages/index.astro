@@ -42,7 +42,7 @@ const researchDateLabel = researchDate || "Date not established";
         </article>
         <article>
           <span class="guide-step-number">02</span>
-          <div><h3>Inspect</h3><p>Open the capability-specific docs link beneath a status to review the vendor’s documentation. Select <strong>What it means</strong> to understand a capability.</p></div>
+          <div><h3>Inspect</h3><p>Open the View docs link beneath a status to review the vendor’s documentation. Select <strong>What it means</strong> to understand a capability.</p></div>
         </article>
         <article>
           <span class="guide-step-number">03</span>
@@ -128,7 +128,7 @@ const researchDateLabel = researchDate || "Date not established";
                       return <td class="assessment-cell">
                         <span class={"status status-" + status.toLowerCase()}>{status}</span>
                         {docLink && <a class="capability-doc-link" href={docLink.url} target="_blank" rel="noreferrer">
-                          {status === "Unknown" ? "Related docs ↗" : `${name} docs ↗`}
+                          View docs ↗
                         </a>}
                       </td>;
                     })}
