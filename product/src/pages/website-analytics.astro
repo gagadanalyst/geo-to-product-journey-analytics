@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/dashboard.css";
-import dashboard from "../../public/data/ga4-dashboard.json";
+import dashboard from "../data/ga4-dashboard.json";
 const ready = dashboard.status === "ready";
 const metrics = dashboard.metrics || {};
 const number = (value) => new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(value ?? 0);
@@ -14,7 +14,7 @@ const maxSessions = Math.max(1, ...(dashboard.daily || []).map((item) => item.se
       <div><p class="eyebrow">First-party measurement</p><h1>Website analytics</h1><p class="hero-copy">Understand how visitors discover and use ProductBench. This page reports aggregated GA4 data for the ProductBench website only.</p></div>
       <div class="dashboard-meta"><span class:list={["data-status", ready ? "is-ready" : "is-pending"]}>{ready ? "Published GA4 report" : "GA4 setup required"}</span>{ready && <small>Last refreshed {dashboard.updated_at ? new Date(dashboard.updated_at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }) : "—"}</small>}</div>
     </header>
-    {ready ? <>
+    {ready ? <div class="dashboard-content">
       <p class="period-note">Reporting period: {dashboard.date_range?.start_date} to {dashboard.date_range?.end_date}</p>
       <section class="metric-grid" aria-label="Website analytics summary">
         <article class="metric-card"><span>Users</span><strong>{number(metrics.total_users)}</strong><small>Distinct users in the period</small></article>
@@ -44,7 +44,7 @@ const maxSessions = Math.max(1, ...(dashboard.daily || []).map((item) => item.se
         </div>
       </section>
       <p class="method-note">GA4 reporting can be delayed. Metrics are aggregated; no user-level records, identifiers or event parameters are published here.</p>
-    </> : <section class="empty-dashboard">
+    </div> : <section class="empty-dashboard">
       <span class="empty-icon" aria-hidden="true">◎</span><h2>GA4 reporting is not configured yet</h2>
       <p>This page is ready to display aggregated ProductBench analytics. Configure the GA4 property ID and read-only service-account credential in GitHub Actions, then run the GA4 refresh workflow.</p>
       <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/actions/workflows/ga4-data-refresh.yml" target="_blank" rel="noreferrer">Open GA4 refresh workflow ↗</a>
