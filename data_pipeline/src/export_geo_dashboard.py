@@ -80,7 +80,7 @@ def export(database: Path, output: Path, run_id: str | None = None) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True, type=Path)
-    parser.add_argument("--output", type=Path, default=ROOT / "product/public/data/geo-dashboard.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "product/src/data/geo-dashboard.json")
     parser.add_argument("--run-id")
     args = parser.parse_args()
     payload = export(args.database, args.output, args.run_id)
