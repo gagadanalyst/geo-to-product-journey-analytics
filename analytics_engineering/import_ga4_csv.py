@@ -23,28 +23,37 @@ def number(value, column):
 
 def read_report(path, dimension, expected_property):
  lines=path.read_text(encoding="utf-8-sig").splitlines()
- if len(lines)<7: raise ValueError(path.name+": missing GA4 metadata or header")
+ if len(lines)<6: raise ValueError(path.name+": missing GA4 metadata or header")
  metadata=[line[1:].strip() for line in lines[:5] if line.startswith("#") and line[1:].strip(" #-")]
  prop=metadata[0] if metadata else ""
  if prop.casefold()!=expected_property.casefold():
   raise ValueError(path.name+": expected GA4 property "+repr(expected_property)+", found "+repr(prop)+"; do not publish another property's traffic")
- match=re.fullmatch(r"(\d{8})-(\d{8})",metadata[2] if len(metadata)>2 else "")
+ match=re.fullmatch(r"(\\d{8})-(\\d{8})",metadata[2] if len(metadata)>2 else "")
  if not match: raise ValueError(path.name+": invalid GA4 reporting period")
  period={"start_date":datetime.strptime(match.group(1),"%Y%m%d").date().isoformat(),"end_date":datetime.strptime(match.group(2),"%Y%m%d").date().isoformat()}
- rows=list(csv.reader(lines[5:]))
+
+ # GA4 Exploration exports can insert blank lines before the CSV header and
+ # include harmless trailing whitespace in column names.
+ header_line=next((i for i,line in enumerate(lines[5:],start=5) if line.strip() and not line.lstrip().startswith("#")),None)
+ if header_line is None: raise ValueError(path.name+": CSV header is missing")
+ rows=list(csv.reader(lines[header_line:]))
+ header=[cell.strip() for cell in rows[0]] if rows else []
  expected=[dimension,*METRICS]
- if not rows or rows[0]!=expected: raise ValueError(path.name+": expected columns "+repr(expected)+", found "+repr(rows[0] if rows else []))
+ if len(header)!=len(expected) or len(set(header))!=len(header) or set(header)!=set(expected):
+  raise ValueError(path.name+": expected columns "+repr(expected)+", found "+repr(header))
+ indexes={name:i for i,name in enumerate(header)}
  observations=[]; totals=None; seen=set()
  for row in rows[1:]:
   if not row or not any(x.strip() for x in row): continue
   if row[-1].strip()=="Grand total":
-   if totals is not None or len(row)!=len(METRICS)+2 or row[0].strip(): raise ValueError(path.name+": malformed Grand total row")
-   totals={key:number(value,key) for key,value in zip(METRICS,row[1:-1])}; continue
-  if len(row)!=len(expected): raise ValueError(path.name+": malformed data row "+repr(row))
-  label=row[0].strip()
+   if totals is not None or len(row)!=len(header)+1 or row[indexes[dimension]].strip():
+    raise ValueError(path.name+": malformed Grand total row")
+   totals={key:number(row[indexes[key]],key) for key in METRICS}; continue
+  if len(row)!=len(header): raise ValueError(path.name+": malformed data row "+repr(row))
+  label=row[indexes[dimension]].strip()
   if not label or label in seen: raise ValueError(path.name+": empty or duplicate dimension value "+repr(label))
   seen.add(label)
-  values={key:number(value,key) for key,value in zip(METRICS,row[1:])}
+  values={key:number(row[indexes[key]],key) for key in METRICS}
   if dimension=="Date":
    try: label=datetime.strptime(label,"%Y%m%d").date().isoformat()
    except ValueError as exc: raise ValueError(path.name+": invalid GA4 date") from exc
@@ -75,6 +84,6 @@ def build_snapshot(input_dir, expected_property="ProductBench", extracted_at=Non
 
 def main():
  p=argparse.ArgumentParser(description=__doc__); p.add_argument("--input-dir",type=Path,default=ROOT/"data/ga4"); p.add_argument("--output",type=Path,default=ROOT/"product/src/data/ga4-dashboard.json"); p.add_argument("--expected-property",default="ProductBench"); a=p.parse_args()
- payload=build_snapshot(a.input_dir,a.expected_property); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(payload,indent=2)+"\n",encoding="utf-8")
+ payload=build_snapshot(a.input_dir,a.expected_property); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(payload,indent=2)+"\\n",encoding="utf-8")
  print(json.dumps({"output":str(a.output),"property":payload["property"],"date_range":payload["date_range"],"daily_rows":len(payload["daily"]),"channel_rows":len(payload["channels"])},indent=2)); return 0
 if __name__=="__main__": raise SystemExit(main())
