@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/dashboard.css";
 import dashboard from "../data/geo-dashboard.json";
+import { categories, getAssessment, vendors } from "../data/vendors.js";
 const ready = dashboard.status === "ready";
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const getRun = (mode) => dashboard.runs?.find((item) => item.experiment_mode === mode);
@@ -11,18 +12,32 @@ const metrics = dashboard.metrics || {};
 const formatNumber = (value) => new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(value ?? 0);
 const formatRate = (value) => value == null ? "—" : `${(value * 100).toFixed(1)}%`;
 const visibilityVendors = ["posthog", "amplitude", "mixpanel", "pendo"];
+const candidateLineCounts = {
+  posthog: { event_analytics: [9, 5], funnels: [14, 6], retention_analysis: [11, 6], user_segmentation: [8, 11], user_journeys: [17, 13], session_replay: [16, 20], heatmaps: [11, 7], ab_testing: [24, 34], feature_flags: [23, 31], in_app_guidance_onboarding: [7, 13], surveys_feedback: [10, 13], apis: [13, 4], data_export: [7, 1], data_warehouse_integration: [11, 2], third_party_data_integration: [27, 12] },
+  amplitude: { event_analytics: [11, 3], funnels: [21, 18], retention_analysis: [20, 18], user_segmentation: [32, 30], user_journeys: [27, 17], session_replay: [13, 15], heatmaps: [11, 9], ab_testing: [31, 38], feature_flags: [14, 24], in_app_guidance_onboarding: [14, 18], surveys_feedback: [11, 11], apis: [12, 5], data_export: [9, 4], data_warehouse_integration: [13, 8], third_party_data_integration: [43, 18] },
+  mixpanel: { event_analytics: [13, 8], funnels: [27, 27], retention_analysis: [25, 25], user_segmentation: [24, 26], user_journeys: [18, 11], session_replay: [7, 12], heatmaps: [8, 8], ab_testing: [36, 32], feature_flags: [13, 19], in_app_guidance_onboarding: [12, 13], surveys_feedback: [11, 10], apis: [14, 5], data_export: [8, 3], data_warehouse_integration: [9, 3], third_party_data_integration: [35, 17] },
+  pendo: { event_analytics: [6, 3], funnels: [13, 8], retention_analysis: [13, 6], user_segmentation: [17, 17], user_journeys: [17, 10], session_replay: [11, 14], heatmaps: [9, 8], ab_testing: [18, 19], feature_flags: [14, 14], in_app_guidance_onboarding: [17, 41], surveys_feedback: [17, 18], apis: [10, 7], data_export: [10, 4], data_warehouse_integration: [8, 2], third_party_data_integration: [30, 11] }
+};
 const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mode === "baseline_no_search" ? "Baseline (no search)" : mode;
+const getVendorVisibility = (mode, vendor) => getVisibility(mode).find((item) => item.vendor_id === vendor);
+const visibilityDelta = (vendor) => {
+  const assisted = getVendorVisibility("search_assisted", vendor);
+  const baseline = getVendorVisibility("baseline_no_search", vendor);
+  return assisted && baseline ? (assisted.visibility_rate - baseline.visibility_rate) * 100 : null;
+};
+const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.vendor_name || getVendorVisibility("baseline_no_search", vendor)?.vendor_name || vendor;
 ---
 <SiteLayout title="GEO Benchmark | ProductBench" description="Explore AI-generated product visibility across providers, prompts and benchmark conditions.">
   <main id="main" class="dashboard-page">
     <header class="dashboard-heading">
-      <div><p class="eyebrow">Experiment analytics</p><h1>GEO benchmark</h1><p class="hero-copy">Explore how AI models describe product analytics platforms, and compare results across benchmark conditions.</p></div>
+      <div><p class="eyebrow">Experiment analytics</p><h1>GEO benchmark</h1><p class="hero-copy">This exploratory experiment examines how often four product analytics platforms appear in AI-generated responses, and how those mentions differ between a no-search baseline and a condition using shared search results.</p></div>
       <div class="dashboard-meta"><span class:list={["data-status", ready ? "is-ready" : "is-pending"]}>{ready ? "Published snapshot" : "Awaiting benchmark data"}</span>{ready && <small>Run #{dashboard.run_id} · {modeLabel(dashboard.experiment_mode)}</small>}</div>
     </header>
     {ready ? <div class="dashboard-content">
-      <section class="metric-grid" aria-label="Benchmark summary">
+      <p class="summary-condition">Latest run summary · {modeLabel(dashboard.experiment_mode)}</p>
+      <section class="metric-grid" aria-label="Latest run summary">
         <article class="metric-card"><span>Responses</span><strong>{formatNumber(metrics.responses)}</strong><small>{formatNumber(metrics.successful_responses)} successful</small></article>
-        <article class="metric-card"><span>Brand mention records</span><strong>{formatNumber(metrics.brand_mention_records ?? metrics.brand_mentions)}</strong><small>Response × vendor records; not literal repetitions</small></article>
+        <article class="metric-card"><span>Response–platform mention records</span><strong>{formatNumber(metrics.brand_mention_records ?? metrics.brand_mentions)}</strong><small>Response–platform rows; not literal name repetitions</small></article>
         <article class="metric-card"><span>Candidate claims</span><strong>{formatNumber(metrics.candidate_claims)}</strong><small>Keyword co-occurrence extraction</small></article>
         <article class="metric-card"><span>Literal brand occurrences</span><strong>{formatNumber(metrics.literal_brand_mentions)}</strong><small>Regex-detected occurrences in response text</small></article>
       </section>
@@ -37,14 +52,15 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         <p class="data-note">A benchmark run is one experimental snapshot. Compare baseline and search-assisted results only when both conditions have been collected with comparable prompts, providers and repetition settings.</p>
       </section>
       <section class="dashboard-panel">
-        <div class="panel-heading panel-heading-compact"><h2>Baseline and search-assisted runs</h2></div>
+        <div class="panel-heading panel-heading-compact"><h2>Experimental conditions and sample</h2></div>
         <p>The dashboard includes both one-repetition runs: baseline without external search and search-assisted with shared Tavily results. Each condition contains 11 prompts × 3 providers (33 successful responses). Historical search-assisted visibility was backfilled from its archived raw responses because that original workflow predated dashboard export.</p>
         <p class="data-note">Tavily retrieved five results per prompt; the same prompt-level result set was shared across providers. The 165 response-level assignments represent repeated uses of shared prompt-level results, not 165 unique sources. Retrieved URLs and snippets were not independently validated as evidence for model claims.</p>
       </section>
       <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Calculated results</p><h2>Benchmark metrics by condition</h2><p>Side-by-side values from the published search-assisted and baseline runs.</p></div></div>
+        <div class="panel-heading"><div><h2>Benchmark metrics by condition</h2><p>Side-by-side values from the published search-assisted and baseline runs. Each condition contains 33 successful responses.</p></div></div>
+        <p class="table-scroll-hint">Scroll horizontally to compare all metrics and conditions.</p>
         <div class="table-scroll">
-          <table class="dashboard-table">
+          <table class="dashboard-table metric-comparison-table">
             <thead><tr><th>Metric</th><th>Definition</th><th>Search-assisted</th><th>Baseline (no search)</th></tr></thead>
             <tbody>
               <tr>
@@ -54,7 +70,7 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
                 <td><div class="metric-value-list">{getVisibility("baseline_no_search").map((item) => <span>{item.vendor_name}: {formatRate(item.visibility_rate)} ({item.responses_mentioning_vendor}/{item.successful_response_count})</span>)}</div></td>
               </tr>
               <tr><th>Literal brand occurrences</th><td class="metric-definition">Regex-detected brand-name matches in response text; one response can contain multiple occurrences.</td><td>{formatNumber(getRunMetric("search_assisted", "literal_brand_mentions"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "literal_brand_mentions"))}</td></tr>
-              <tr><th>Brand mention records</th><td class="metric-definition">Response-by-platform rows; one response can produce records for multiple platforms. Not literal name repetitions.</td><td>{formatNumber(getRunMetric("search_assisted", "brand_mention_records"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "brand_mention_records"))}</td></tr>
+              <tr><th>Response–platform mention records</th><td class="metric-definition">One row for each platform mentioned in a response; one response can produce multiple rows. Not literal name repetitions.</td><td>{formatNumber(getRunMetric("search_assisted", "brand_mention_records"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "brand_mention_records"))}</td></tr>
               <tr><th>Candidate capability claims</th><td class="metric-definition">Lines identified through vendor/capability keyword co-occurrence; heuristic candidates, not semantically verified claims.</td><td>{formatNumber(getRunMetric("search_assisted", "candidate_claims"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "candidate_claims"))}</td></tr>
               <tr>
                 <th>Status concordance</th>
@@ -62,13 +78,13 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
                 <td>{getRunMetric("search_assisted", "status_concordance") ? formatNumber(getRunMetric("search_assisted", "status_concordance").status_matches) + "/" + formatNumber(getRunMetric("search_assisted", "status_concordance").comparable_claims) + " (" + formatRate(getRunMetric("search_assisted", "status_concordance").status_concordance_rate) + ")" : "—"}</td>
                 <td>{getRunMetric("baseline_no_search", "status_concordance") ? formatNumber(getRunMetric("baseline_no_search", "status_concordance").status_matches) + "/" + formatNumber(getRunMetric("baseline_no_search", "status_concordance").comparable_claims) + " (" + formatRate(getRunMetric("baseline_no_search", "status_concordance").status_concordance_rate) + ")" : "—"}</td>
               </tr>
-              <tr><th>Search-source records</th><td class="metric-definition">Retrieved result assignments attached to responses; shared prompt-level results mean repeated assignments are not unique sources.</td><td>{formatNumber(getRunMetric("search_assisted", "search_sources"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "search_sources"))}</td></tr>
+              <tr><th>Search-result assignments</th><td class="metric-definition">Retrieved result assignments attached to responses. Shared prompt-level results mean repeated assignments are not unique sources.</td><td>{formatNumber(getRunMetric("search_assisted", "search_sources"))}</td><td>{formatNumber(getRunMetric("baseline_no_search", "search_sources"))}</td></tr>
             </tbody>          </table>
         </div>
         <p class="data-note">Candidate claims that could not be compared are excluded from the status-concordance denominator. The 165 search-source records are response-level assignments of shared prompt-level results, not unique sources.</p>
       </section>
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">AI visibility</p><h2>Vendor visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
+        <div class="panel-heading"><div><h2>Vendor AI visibility by condition</h2><p>Share of successful responses mentioning each platform at least once (33 responses per condition).</p></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Platform</th><th>Search-assisted</th><th>Baseline (no search)</th><th>Difference</th></tr></thead><tbody>
           {visibilityVendors.map((vendor) => {
             const assisted = dashboard.runs.find((item) => item.experiment_mode === "search_assisted")?.vendor_visibility?.find((item) => item.vendor_id === vendor);
@@ -79,14 +95,51 @@ const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mod
         </tbody></table></div>
         <p class="data-note">Descriptive results from one repetition only; small prompt counts and provider variation mean these differences are exploratory, not causal or statistically conclusive.</p>
       </section>}
+      {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Capability-level comparison</p><h2>GEO signals beside ProductBench assessments</h2><p>Selected examples place the published capability assessment beside status labels detected in model-response candidate lines.</p></div></div>
+        <p>ProductBench assessments are the researched feature classifications shown in the comparison. GEO signals are separate: the processor flags response lines when vendor and capability keywords occur together, then detects an explicit status word on that line. The examples below show candidate-line counts and detected labels for four capabilities; they are not manually verified model claims.</p>
+        <div class="table-scroll">
+          <table class="dashboard-table">
+            <thead><tr><th>Platform · capability</th><th>ProductBench assessment</th><th>Baseline GEO signals</th><th>Search-assisted GEO signals</th></tr></thead>
+            <tbody>
+              <tr><th>PostHog · In-app guidance and onboarding</th><td><span class="status status-unknown">Unknown</span></td><td>7 candidate lines · Full: 2</td><td>13 candidate lines · Full: 1, Partial: 1, None: 3</td></tr>
+              <tr><th>Mixpanel · Feature flags</th><td><span class="status status-unknown">Unknown</span></td><td>13 candidate lines · Full: 1, Partial: 1, None: 2</td><td>19 candidate lines · None: 1</td></tr>
+              <tr><th>Pendo · Heatmaps</th><td><span class="status status-partial">Partial</span></td><td>9 candidate lines · Full: 4</td><td>8 candidate lines · Partial: 1, None: 2</td></tr>
+              <tr><th>Pendo · A/B testing</th><td><span class="status status-partial">Partial</span></td><td>18 candidate lines · Full: 1, Partial: 3</td><td>19 candidate lines · None: 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="crosswalk-details">
+          <summary>View all 60 vendor-capability comparisons</summary>
+          <p class="data-note">Each row shows the current ProductBench classification beside the number of candidate response lines detected in each GEO condition. A zero means the heuristic detected no line for that vendor-capability pair; it does not establish that the model omitted or denied the feature.</p>
+          <div class="table-scroll">
+            <table class="dashboard-table">
+              <thead><tr><th>Platform</th><th>Capability</th><th>ProductBench assessment</th><th>Baseline candidate lines</th><th>Search-assisted candidate lines</th></tr></thead>
+              <tbody>
+                {vendors.flatMap((vendor) => categories.flatMap((category) => category.capabilities.map(([capabilityId, capabilityName]) => {
+                  const assessment = getAssessment(vendor.vendor_id, capabilityId);
+                  const counts = candidateLineCounts[vendor.vendor_id]?.[capabilityId] || [0, 0];
+                  return <tr><th>{vendor.vendor_name}</th><td>{capabilityName}</td><td><span class={"status status-" + (assessment?.status || "Unknown").toLowerCase()}>{assessment?.status || "Unknown"}</span></td><td>{counts[0]}</td><td>{counts[1]}</td></tr>;
+                })))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <p class="data-note">Counts are candidate lines, not unique responses or independently verified claims. They were extracted from baseline run #47540278186 and search-assisted run #47517720824. A line can be associated with more than one vendor or capability, and a detected status word may not describe the capability in the way the heuristic assumes. Missing labels are not evidence of omission; None and Unknown remain distinct. The full aggregate status-concordance metric is reported above and is not a factual-accuracy score.</p>
+      </section>}
+      {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
+        <div class="panel-heading panel-heading-compact"><h2>What the sample shows</h2></div>
+        <p>In these one-repetition samples, {vendorLabel("posthog")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "posthog")?.visibility_rate)} of baseline responses and {formatRate(getVendorVisibility("search_assisted", "posthog")?.visibility_rate)} of search-assisted responses. {vendorLabel("pendo")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "pendo")?.visibility_rate)} and {formatRate(getVendorVisibility("search_assisted", "pendo")?.visibility_rate)}, respectively. {vendorLabel("amplitude")} and {vendorLabel("mixpanel")} appeared in all successful responses in both conditions.</p>
+        <p class="data-note">These are descriptive differences in a small sample, not evidence that search causes greater visibility or that a platform was recommended. Visibility records whether a name appeared at least once; it does not measure prominence, sentiment, recommendation quality or user choice.</p>
+      </section>}
       {dashboard.runs?.length > 0 && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Experiment history</p><h2>Recent benchmark runs</h2><p>Each row is a separate collection cycle; use the condition label to distinguish the control from search-assisted runs.</p></div></div>
+        <div class="panel-heading"><div><h2>Recent benchmark runs</h2><p>Each row is a separate collection cycle; use the condition label to distinguish the control from search-assisted runs.</p></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Run</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Prompts</th></tr></thead><tbody>
           {dashboard.runs.slice().reverse().map((item) => <tr><th>#{item.run_id}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.metrics?.responses)}</td><td>{formatNumber(item.metrics?.successful_responses)}</td><td>{formatNumber(item.prompt_count)}</td></tr>)}
         </tbody></table></div>
       </section>}
       {dashboard.providers?.length > 0 && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Execution quality</p><h2>Provider performance</h2></div></div>
+        <div class="panel-heading"><div><h2>Provider performance</h2></div></div>
         <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Provider</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Avg. latency</th></tr></thead><tbody>
           {dashboard.providers.map((item) => <tr><th>{item.provider}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.response_count)}</td><td>{formatNumber(item.successful_responses)}</td><td>{item.avg_latency_seconds == null ? "—" : `${item.avg_latency_seconds.toFixed(2)} s`}</td></tr>)}
         </tbody></table></div>
