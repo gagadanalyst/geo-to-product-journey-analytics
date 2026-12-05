@@ -12,9 +12,9 @@ const maxSessions = Math.max(1, ...(dashboard.daily || []).map((item) => item.se
   <main id="main" class="dashboard-page">
     <header class="dashboard-heading">
       <div><p class="eyebrow">First-party measurement</p><h1>Website analytics</h1><p class="hero-copy">Understand how visitors discover and use ProductBench. This page reports aggregated GA4 data for the ProductBench website only.</p></div>
-      <div class="dashboard-meta"><span class="data-status {ready ? 'is-ready' : 'is-pending'}">{ready ? "Published GA4 report" : "GA4 setup required"}</span>{ready && <small>Last refreshed {dashboard.updated_at ? new Date(dashboard.updated_at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }) : "—"}</small>}</div>
+      <div class="dashboard-meta"><span class:list={["data-status", ready ? "is-ready" : "is-pending"]}>{ready ? "Published GA4 report" : "GA4 setup required"}</span>{ready && <small>Last refreshed {dashboard.updated_at ? new Date(dashboard.updated_at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }) : "—"}</small>}</div>
     </header>
-    {#if ready}
+    {ready ? <>
       <p class="period-note">Reporting period: {dashboard.date_range?.start_date} to {dashboard.date_range?.end_date}</p>
       <section class="metric-grid" aria-label="Website analytics summary">
         <article class="metric-card"><span>Users</span><strong>{number(metrics.total_users)}</strong><small>Distinct users in the period</small></article>
@@ -24,19 +24,17 @@ const maxSessions = Math.max(1, ...(dashboard.daily || []).map((item) => item.se
       </section>
       <section class="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">Traffic trend</p><h2>Sessions by day</h2></div></div>
-        {#if dashboard.daily?.length}
-          <div class="daily-bars" role="img" aria-label="Daily sessions bar chart">
-            {dashboard.daily.map((item) => <div class="daily-bar-item" title={`${item.date}: ${item.sessions} sessions`}><span class="daily-bar" style={`height:${Math.max(2, (item.sessions / maxSessions) * 100)}%`}></span><small>{item.date.slice(6, 8)}</small></div>)}
-          </div>
-          <p class="chart-caption">Daily sessions; day labels show the day of the month.</p>
-        {:else}<p class="data-note">No daily session data was returned for this period.</p>{/if}
+        {dashboard.daily?.length > 0 ? <div class="daily-bars" role="img" aria-label="Daily sessions bar chart">
+          {dashboard.daily.map((item) => <div class="daily-bar-item" title={`${item.date}: ${item.sessions} sessions`}><span class="daily-bar" style={`height:${Math.max(2, (item.sessions / maxSessions) * 100)}%`}></span><small>{item.date.slice(6, 8)}</small></div>)}
+        </div> : <p class="data-note">No daily session data was returned for this period.</p>}
+        <p class="chart-caption">Daily sessions; day labels show the day of the month.</p>
       </section>
       <div class="dashboard-two-column">
         <section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Acquisition</p><h2>Traffic channels</h2></div></div>
-          {#if dashboard.channels?.length}<div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Channel</th><th>Sessions</th><th>Engagement</th></tr></thead><tbody>{dashboard.channels.map((item) => <tr><th>{item.channel}</th><td>{number(item.sessions)}</td><td>{percent(item.engagement_rate)}</td></tr>)}</tbody></table></div>{:else}<p class="data-note">No channel data available.</p>{/if}
+          {dashboard.channels?.length > 0 ? <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Channel</th><th>Sessions</th><th>Engagement</th></tr></thead><tbody>{dashboard.channels.map((item) => <tr><th>{item.channel}</th><td>{number(item.sessions)}</td><td>{percent(item.engagement_rate)}</td></tr>)}</tbody></table></div> : <p class="data-note">No channel data available.</p>}
         </section>
         <section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Content</p><h2>Top landing pages</h2></div></div>
-          {#if dashboard.landing_pages?.length}<div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Landing page</th><th>Sessions</th></tr></thead><tbody>{dashboard.landing_pages.map((item) => <tr><th class="path-cell">{item.landing_page || "(not set)"}</th><td>{number(item.sessions)}</td></tr>)}</tbody></table></div>{:else}<p class="data-note">No landing-page data available.</p>{/if}
+          {dashboard.landing_pages?.length > 0 ? <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Landing page</th><th>Sessions</th></tr></thead><tbody>{dashboard.landing_pages.map((item) => <tr><th class="path-cell">{item.landing_page || "(not set)"}</th><td>{number(item.sessions)}</td></tr>)}</tbody></table></div> : <p class="data-note">No landing-page data available.</p>}
         </section>
       </div>
       <section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">Audience</p><h2>Devices and geography</h2></div></div>
@@ -46,13 +44,11 @@ const maxSessions = Math.max(1, ...(dashboard.daily || []).map((item) => item.se
         </div>
       </section>
       <p class="method-note">GA4 reporting can be delayed. Metrics are aggregated; no user-level records, identifiers or event parameters are published here.</p>
-    {:else}
-      <section class="empty-dashboard">
-        <span class="empty-icon" aria-hidden="true">◎</span><h2>GA4 reporting is not configured yet</h2>
-        <p>This page is ready to display aggregated ProductBench analytics. Configure the GA4 property ID and read-only service-account credential in GitHub Actions, then run the GA4 refresh workflow.</p>
-        <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/actions/workflows/ga4-data-refresh.yml" target="_blank" rel="noreferrer">Open GA4 refresh workflow ↗</a>
-      </section>
-    {/if}
+    </> : <section class="empty-dashboard">
+      <span class="empty-icon" aria-hidden="true">◎</span><h2>GA4 reporting is not configured yet</h2>
+      <p>This page is ready to display aggregated ProductBench analytics. Configure the GA4 property ID and read-only service-account credential in GitHub Actions, then run the GA4 refresh workflow.</p>
+      <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/actions/workflows/ga4-data-refresh.yml" target="_blank" rel="noreferrer">Open GA4 refresh workflow ↗</a>
+    </section>}
     <p class="dashboard-footnote">Measurement property: ProductBench GA4. <a href="https://support.google.com/analytics/answer/9304153" target="_blank" rel="noreferrer">About Google Analytics reporting ↗</a></p>
   </main>
 </SiteLayout>
