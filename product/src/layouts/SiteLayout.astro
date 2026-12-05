@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 const { title = "Independent product analytics research", description = "Compare product analytics platforms using transparent, evidence-led research." } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,23 +9,26 @@ const { title = "Independent product analytics research", description = "Compare
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#EEEFE9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href={import.meta.env.BASE_URL}>Signal / Product analytics</a>
+      <a class="wordmark" href={baseUrl}>Signal / Product analytics</a>
       <nav aria-label="Main navigation">
-        <a href={import.meta.env.BASE_URL}>Home</a>
-        <a href={import.meta.env.BASE_URL + "compare/"}>Compare</a>
-        <a href={import.meta.env.BASE_URL + "methodology/"}>Methodology</a>
+        <a href={baseUrl}>Home</a>
+        <a href={baseUrl + "compare/"}>Compare</a>
+        <a href={baseUrl + "methodology/"}>Methodology</a>
       </nav>
     </header>
     <slot />
     <footer class="site-footer">
       <span>Independent research · No sponsored rankings</span>
-      <a href={import.meta.env.BASE_URL + "methodology/"}>Methodology</a>
+      <a href={baseUrl + "methodology/"}>Methodology</a>
     </footer>
   </body>
 </html>

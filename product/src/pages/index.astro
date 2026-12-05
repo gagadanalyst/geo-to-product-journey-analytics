@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { categories, vendors } from "../data/vendors.js";
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
 const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) => item.assessment_date || vendor.assessment_date)).sort().at(-1);
+const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 <SiteLayout title="Independent product analytics platform research" description="A transparent, evidence-led comparison of PostHog, Amplitude, Mixpanel and Pendo across product analytics capabilities.">
   <main id="main">
@@ -13,8 +14,8 @@ const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) =>
         <p class="hero-subheading">Independent product research</p>
         <p class="hero-copy">Compare four leading platforms across {totalCapabilities} capabilities. Understand what each supports, where limitations apply, and the evidence behind every assessment.</p>
         <div class="home-actions">
-          <a class="primary-cta" href={import.meta.env.BASE_URL + "compare/"}>Compare platforms <span aria-hidden="true">→</span></a>
-          <a class="secondary-cta" href={import.meta.env.BASE_URL + "methodology/"}>Explore the methodology</a>
+          <a class="primary-cta" href={baseUrl + "compare/"}>Compare platforms <span aria-hidden="true">→</span></a>
+          <a class="secondary-cta" href={baseUrl + "methodology/"}>Explore the methodology</a>
         </div>
         <p class="home-reviewed">Research last reviewed <strong class="review-date">{latestDate}</strong></p>
       </div>
@@ -46,7 +47,7 @@ const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) =>
     <section class="home-band">
       <div class="page-width home-band-inner">
         <div><p class="eyebrow">A consistent framework</p><h2>Four platforms. {totalCapabilities} capabilities. No universal winner.</h2><p>The comparison is designed to help you evaluate platforms against your requirements—not to assign an arbitrary overall ranking.</p></div>
-        <a class="primary-cta" href={import.meta.env.BASE_URL + "compare/"}>Explore the comparison <span aria-hidden="true">→</span></a>
+        <a class="primary-cta" href={baseUrl + "compare/"}>Explore the comparison <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -64,7 +65,7 @@ const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) =>
 
     <section class="home-bottom page-width">
       <div><p class="eyebrow">Transparent by design</p><h2>See how the research is assessed.</h2><p>Understand the assessment statuses, evidence standards, scope and known limitations before relying on the comparison.</p></div>
-      <a class="secondary-cta" href={import.meta.env.BASE_URL + "methodology/"}>Read the methodology →</a>
+      <a class="secondary-cta" href={baseUrl + "methodology/"}>Read the methodology →</a>
     </section>
   </main>
 </SiteLayout>
