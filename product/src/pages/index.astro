@@ -1,175 +1,70 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { categories, vendors, vendorMeta, getAssessment, getVendorCounts } from "../data/vendors.js";
+import { categories, vendors } from "../data/vendors.js";
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
-const totalAssessments = vendors.length * totalCapabilities;
 const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) => item.assessment_date || vendor.assessment_date)).sort().at(-1);
 ---
-<SiteLayout>
+<SiteLayout title="Independent product analytics platform research" description="A transparent, evidence-led comparison of PostHog, Amplitude, Mixpanel and Pendo across product analytics capabilities.">
   <main id="main">
-    <section class="hero page-width">
-      <p class="eyebrow">Independent product research</p>
-      <h1>Product analytics platforms, compared by capability.</h1>
-      <p class="hero-copy">Compare the platforms against the product analytics requirements that matter to your team. Explore what each supports, where limitations apply, and the evidence behind every assessment.</p>
-      <p class="vendor-line" aria-label="Platforms compared">PostHog <span>·</span> Amplitude <span>·</span> Mixpanel <span>·</span> Pendo</p>
-      <div class="hero-meta">
-        <span class="scope-stat"><strong>{totalCapabilities}</strong> product capabilities</span>
-        <span class="scope-stat"><strong>{totalAssessments}</strong> assessments</span>
-        <span class="scope-note">Across 4 platforms</span>
-        <span class="scope-note">Research last reviewed {latestDate}</span>
+    <section class="home-hero page-width">
+      <div class="home-hero-copy">
+        <p class="eyebrow">Product analytics, without the guesswork</p>
+        <h1>Choose a product analytics platform based on what your team actually needs.</h1>
+        <p class="hero-subheading">Independent product research</p>
+        <p class="hero-copy">Compare four leading platforms across {totalCapabilities} capabilities. Understand what each supports, where limitations apply, and the evidence behind every assessment.</p>
+        <div class="home-actions">
+          <a class="primary-cta" href={import.meta.env.BASE_URL + "compare/"}>Compare platforms <span aria-hidden="true">→</span></a>
+          <a class="secondary-cta" href={import.meta.env.BASE_URL + "methodology/"}>Explore the methodology</a>
+        </div>
+        <p class="home-reviewed">Research last reviewed <strong class="review-date">{latestDate}</strong></p>
+      </div>
+      <div class="home-platform-panel" aria-label="Platforms included in the comparison">
+        <p class="eyebrow">Platforms in this comparison</p>
+        <ul>
+          <li><span class="platform-mark">P</span> PostHog</li>
+          <li><span class="platform-mark">A</span> Amplitude</li>
+          <li><span class="platform-mark">M</span> Mixpanel</li>
+          <li><span class="platform-mark">P</span> Pendo</li>
+        </ul>
+        <p>One consistent capability framework. Four independently assessed platforms.</p>
       </div>
     </section>
 
-    <section class="page-width comparison-section" id="compare" aria-labelledby="compare-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Requirements first</p>
-          <h2 id="compare-title">Build your comparison</h2>
-          <p class="section-copy">Choose the capabilities that matter. The table updates to show the same requirements across all four platforms.</p>
-        </div>
-        <div class="selection-actions">
-          <button type="button" class="text-button" id="select-all">Select all</button>
-          <button type="button" class="text-button" id="clear-all">Clear</button>
-        </div>
+    <section class="home-section page-width" aria-labelledby="why-title">
+      <div class="home-section-intro">
+        <p class="eyebrow">Why use this comparison?</p>
+        <h2 id="why-title">Look beyond feature lists.</h2>
+        <p>Product analytics platforms overlap, but their capabilities, product boundaries and availability can differ. A checklist alone rarely tells the whole story.</p>
       </div>
-
-      <div class="comparison-layout">
-        <aside class="filters" aria-label="Capability filters">
-          <label class="search-label" for="capability-search">Find a capability</label>
-          <input id="capability-search" type="search" placeholder="Search capabilities" autocomplete="off" />
-          <div class="filter-summary"><span id="selected-count">{totalCapabilities}</span> of {totalCapabilities} selected</div>
-          {categories.map((category) => (
-            <fieldset class="category-filter">
-              <legend><span>{category.name}</span><small>{category.level}</small></legend>
-              <p>{category.description}</p>
-              {category.capabilities.map(([id, name, definition]) => (
-                <label class="capability-option">
-                  <input type="checkbox" name="capability" value={id} checked />
-                  <span>{name}</span><span class="sr-only"> — {definition}</span>
-                </label>
-              ))}
-            </fieldset>
-          ))}
-        </aside>
-
-        <div class="results">
-          <div class="results-topline">
-            <div><h3>Platform support</h3><p>Open any status to see the assessment and its sources.</p></div>
-            <span class="scroll-hint">Scroll horizontally to compare platforms →</span>
-          </div>
-          <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
-            <table id="comparison-table">
-              <caption>Capability support across PostHog, Amplitude, Mixpanel and Pendo</caption>
-              <thead><tr>
-                <th scope="col" class="capability-column">Capability</th>
-                {vendors.map((vendor) => (
-                  <th scope="col">
-                    <a class="vendor-heading" href={vendorMeta[vendor.vendor_id].url} target="_blank" rel="noreferrer">{vendorMeta[vendor.vendor_id].name} <span aria-hidden="true">↗</span></a>
-                    <span class="vendor-counts">{getVendorCounts(vendor).Full || 0} Full · {getVendorCounts(vendor).Partial || 0} Partial</span>
-                  </th>
-                ))}
-              </tr></thead>
-              {categories.map((category) => (
-                <tbody data-category-body={category.id}>
-                  <tr class="category-row"><th colspan="5" scope="colgroup">
-                    <span>{category.name}</span><small>{category.level}</small><span class="category-description">{category.description}</span>
-                  </th></tr>
-                  {category.capabilities.map(([id, name, definition, why]) => (
-                    <tr data-capability-row={id} data-search-text={[name, definition, why].join(" ").toLowerCase()}>
-                      <th scope="row" class="capability-name">
-                        <span>{name}</span>
-                        <details class="capability-help">
-                          <summary>What it means</summary><p>{definition}</p><p><strong>Why it matters:</strong> {why}</p>
-                        </details>
-                      </th>
-                      {vendors.map((vendor) => {
-                        const assessment = getAssessment(vendor.vendor_id, id);
-                        const sources = assessment?.source_urls || [];
-                        const evidenceIds = assessment?.evidence_record_ids || [];
-                        const directions = assessment?.directional_assessments;
-                        return <td>
-                          {assessment ? <details class="assessment-detail">
-                            <summary class={"status status-" + assessment.status.toLowerCase()}><span class="status-dot" aria-hidden="true"></span>{assessment.status}</summary>
-                            <div class="assessment-content">
-                              <p>{assessment.explanation}</p>
-                              {assessment.vendor_plan_and_availability && <p><strong>Plan / availability:</strong> {assessment.vendor_plan_and_availability}</p>}
-                              {assessment.product_delivery_boundary && <p><strong>Product boundary:</strong> {assessment.product_delivery_boundary}</p>}
-                              {directions && <div class="direction-list">
-                                <strong>Integration direction</strong>
-                                {Object.entries(directions).map(([direction, result]) => <p><span>{direction === "inbound" ? "Inbound" : "Outbound"}:</span> {result.applicability === "not_applicable" ? "Not applicable" : result.status}</p>)}
-                              </div>}
-                              {evidenceIds.length > 0 && <p class="evidence-ids"><strong>Evidence:</strong> {evidenceIds.join(", ")}</p>}
-                              {sources.length > 0 && <div class="source-list">
-                                <strong>{evidenceIds.length ? "Source pages" : "Research leads — not direct evidence"}</strong>
-                                {sources.map((url) => <a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname} ↗</a>)}
-                              </div>}
-                              <p class="verified-date">Assessment date: {assessment.assessment_date || vendor.assessment_date}</p>
-                            </div>
-                          </details> : <span class="status status-unknown">Unknown</span>}
-                        </td>;
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              ))}
-            </table>
-          </div>
-          <p class="empty-state" id="empty-state" hidden>No capabilities match your search. Try another term or select a capability.</p>
-          <div class="legend" aria-label="Support status definitions">
-            <span><b class="legend-dot full"></b> Full — directly supported</span>
-            <span><b class="legend-dot partial"></b> Partial — meaningful limits</span>
-            <span><b class="legend-dot none"></b> None — confirmed unavailable</span>
-            <span><b class="legend-dot unknown"></b> Unknown — not established</span>
-          </div>
-        </div>
+      <div class="value-grid">
+        <article><span class="value-number">01</span><h3>Compare what matters</h3><p>Explore 15 product capabilities grouped around analytics, user behaviour, experimentation, engagement and data integration.</p></article>
+        <article><span class="value-number">02</span><h3>Understand the limitations</h3><p>See where support is partial, depends on a plan or separate product, or has not been established by the available evidence.</p></article>
+        <article><span class="value-number">03</span><h3>Follow the evidence</h3><p>Open assessments to inspect explanations, evidence references, source pages and review dates. Make your own decision from the underlying research.</p></article>
       </div>
     </section>
 
-    <section class="methodology page-width" id="methodology">
-      <p class="eyebrow">How to read this comparison</p><h2>Evidence before rankings.</h2>
-      <div class="method-grid">
-        <article><h3>No universal winner</h3><p>There is no weighted score or automatic winner. The right choice depends on your requirements and constraints.</p></article>
-        <article><h3>Unknown is not None</h3><p>Unknown means the available evidence does not establish support. It is not a claim that the capability is absent.</p></article>
-        <article><h3>Product boundaries matter</h3><p>Assessments distinguish native features from separate products, add-ons, plan limits and partner dependencies where research establishes them.</p></article>
-        <article><h3>Follow the sources</h3><p>Open each assessment to inspect its explanation, evidence references, source links and assessment date. Research leads are labelled separately from direct evidence.</p></article>
+    <section class="home-band">
+      <div class="page-width home-band-inner">
+        <div><p class="eyebrow">A consistent framework</p><h2>Four platforms. {totalCapabilities} capabilities. No universal winner.</h2><p>The comparison is designed to help you evaluate platforms against your requirements—not to assign an arbitrary overall ranking.</p></div>
+        <a class="primary-cta" href={import.meta.env.BASE_URL + "compare/"}>Explore the comparison <span aria-hidden="true">→</span></a>
       </div>
-      <p class="method-link"><a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research">Read the research and assessment method ↗</a></p>
+    </section>
+
+    <section class="home-section page-width how-section" aria-labelledby="how-title">
+      <div class="home-section-intro">
+        <p class="eyebrow">How to use the tool</p>
+        <h2 id="how-title">Start with your requirements.</h2>
+      </div>
+      <ol class="steps-grid">
+        <li><strong>Choose capabilities</strong><p>Filter the comparison to the product requirements that matter to your team.</p></li>
+        <li><strong>Compare platform support</strong><p>Review the same capabilities side by side across PostHog, Amplitude, Mixpanel and Pendo.</p></li>
+        <li><strong>Inspect the evidence</strong><p>Open an assessment to understand its status, limitations and supporting sources.</p></li>
+      </ol>
+    </section>
+
+    <section class="home-bottom page-width">
+      <div><p class="eyebrow">Transparent by design</p><h2>See how the research is assessed.</h2><p>Understand the assessment statuses, evidence standards, scope and known limitations before relying on the comparison.</p></div>
+      <a class="secondary-cta" href={import.meta.env.BASE_URL + "methodology/"}>Read the methodology →</a>
     </section>
   </main>
-  <script>
-    const checkboxes = [...document.querySelectorAll('input[name="capability"]')];
-    const rows = [...document.querySelectorAll("[data-capability-row]")];
-    const categoryBodies = [...document.querySelectorAll("[data-category-body]")];
-    const search = document.querySelector("#capability-search");
-    const selectedCount = document.querySelector("#selected-count");
-    const emptyState = document.querySelector("#empty-state");
-
-    function updateComparison() {
-      const selected = new Set(checkboxes.filter((input) => input.checked).map((input) => input.value));
-      const query = search.value.trim().toLowerCase();
-      let visibleRows = 0;
-      rows.forEach((row) => {
-        const visible = selected.has(row.dataset.capabilityRow) && row.dataset.searchText.includes(query);
-        row.hidden = !visible;
-        if (visible) visibleRows += 1;
-      });
-      categoryBodies.forEach((body) => {
-        body.hidden = !body.querySelector("tr[data-capability-row]:not([hidden])");
-      });
-      selectedCount.textContent = selected.size;
-      emptyState.hidden = visibleRows > 0;
-    }
-
-    checkboxes.forEach((input) => input.addEventListener("change", updateComparison));
-    search.addEventListener("input", updateComparison);
-    document.querySelector("#select-all").addEventListener("click", () => {
-      checkboxes.forEach((input) => { input.checked = true; });
-      updateComparison();
-    });
-    document.querySelector("#clear-all").addEventListener("click", () => {
-      checkboxes.forEach((input) => { input.checked = false; });
-      updateComparison();
-    });
-    updateComparison();
-  </script>
 </SiteLayout>
