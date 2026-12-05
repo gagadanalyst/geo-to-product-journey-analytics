@@ -5,7 +5,7 @@ const totalCapabilities = categories.reduce((total, category) => total + categor
 const totalAssessments = vendors.length * totalCapabilities;
 const researchDate = vendors.map((vendor) => vendor.assessment_date).filter(Boolean).sort().at(-1);
 const researchDateLabel = researchDate
-  ? new Date(`${researchDate}T00:00:00`).toLocaleDateString("en-CA", { day: "numeric", month: "short", year: "numeric" })
+  ? new Date(`${researchDate}T00:00:00`).toLocaleDateString("en-CA", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
   : "Date not established";
 ---
 <SiteLayout title="ProductBench — Compare product analytics platforms" description="Compare PostHog, Amplitude, Mixpanel and Pendo across 15 product capabilities. Explore independent assessments and the evidence behind every status.">
@@ -64,10 +64,10 @@ const researchDateLabel = researchDate
           <div class="legend" aria-label="Support status definitions">
             <span><b class="legend-dot full" aria-hidden="true"></b>Full: directly supported</span>
             <span><b class="legend-dot partial" aria-hidden="true"></b>Partial: meaningful limits</span>
-            <span><b class="legend-dot none" aria-hidden="true"></b>None: no support identified</span>
+            <span><b class="legend-dot none" aria-hidden="true"></b>None: confirmed unavailable</span>
             <span><b class="legend-dot unknown" aria-hidden="true"></b>Unknown: not established</span>
           </div>
-          <p class="research-date">Research updated: <time datetime={researchDate}>{researchDateLabel}</time></p>
+          <p class="research-date">Assessment date: <time datetime={researchDate}>{researchDateLabel}</time></p>
         </div>
         <p class="comparison-footnote">No weighted score or automatic winner. The right fit depends on your team's requirements. <a href={import.meta.env.BASE_URL + "methodology/"}>Read the methodology</a>.</p>
         <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
