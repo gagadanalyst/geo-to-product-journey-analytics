@@ -62,6 +62,10 @@ for (const htmlFile of htmlFiles) {
   const attributes = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)];
 
   for (const match of attributes) {
+    const tagStart = html.lastIndexOf("<", match.index);
+    const tagEnd = html.indexOf(">", match.index);
+    const tag = tagStart >= 0 && tagEnd >= 0 ? html.slice(tagStart, tagEnd + 1) : "";
+    if (/^<link\\b/i.test(tag) && /rel=["'][^"']*(?:preconnect|dns-prefetch)/i.test(tag)) continue;
     const raw = decodeEntities(match[1].trim());
     if (!raw || /^(?:mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
     let url;
@@ -102,7 +106,7 @@ async function checkExternal(urlString) {
   const url = new URL(urlString);
   try {
     let response = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(12000) });
-    if (response.status === 405 || response.status === 501) {
+    if (response.status === 404 || response.status === 405 || response.status === 501) {
       response = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(12000) });
     }
     if (response.status === 403 || response.status === 429) {
