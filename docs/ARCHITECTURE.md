@@ -5,6 +5,7 @@ ProductBench is a static website and a lightweight measurement pipeline. It has 
 ## System view
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EAF8FD","primaryTextColor":"#28343E","primaryBorderColor":"#21B6E8","lineColor":"#21B6E8","secondaryColor":"#E9EEF3","tertiaryColor":"#FFFFFF","fontFamily":"Arial, sans-serif"}}}%%
 flowchart TB
     subgraph Web["Static product experience"]
         Astro["Astro + JavaScript"]
