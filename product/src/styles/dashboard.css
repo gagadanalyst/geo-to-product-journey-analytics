@@ -13,9 +13,9 @@
 .metric-card small { color:#8a918e; font-size:11px; line-height:1.4; }
 .dashboard-panel { min-width:0; margin:0 0 16px; padding:20px; border:1px solid #e5e5dc; border-radius:9px; background:#fffefa; }
 .panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:16px; }
-.panel-heading h2 { margin:0; color:#344652; font-size:19px; letter-spacing:-.025em; }
+.panel-heading h2 { margin:0; color:#a86454; font-size:24px; line-height:1.2; letter-spacing:-.025em; }
 .panel-heading-compact { margin-bottom:12px; }
-.panel-heading-compact h2 { color:#a45d4c; font-size:15px; font-weight:750; letter-spacing:-.01em; }
+.panel-heading-compact h2 { font-size:20px; font-weight:750; letter-spacing:-.02em; }
 .metric-definition { min-width:280px; color:#737f82; font-size:12px; line-height:1.55; font-variant-numeric:normal; }
 .dashboard-table th:first-child { min-width:155px; }
 .dashboard-table td:nth-child(2) { min-width:280px; }
