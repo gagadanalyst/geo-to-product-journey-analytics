@@ -23,15 +23,15 @@ def number(value, column):
 
 def read_report(path, dimension, expected_property):
  lines=path.read_text(encoding="utf-8-sig").splitlines()
- if len(lines)<6: raise ValueError(path.name+": missing GA4 metadata or header")
- metadata=[line.lstrip("# ").strip() for line in lines[:4] if line.strip()]
+ if len(lines)<7: raise ValueError(path.name+": missing GA4 metadata or header")
+ metadata=[line[1:].strip() for line in lines[:5] if line.startswith("#") and line[1:].strip(" #-")]
  prop=metadata[0] if metadata else ""
  if prop.casefold()!=expected_property.casefold():
   raise ValueError(path.name+": expected GA4 property "+repr(expected_property)+", found "+repr(prop)+"; do not publish another property's traffic")
  match=re.fullmatch(r"(\d{8})-(\d{8})",metadata[2] if len(metadata)>2 else "")
  if not match: raise ValueError(path.name+": invalid GA4 reporting period")
  period={"start_date":datetime.strptime(match.group(1),"%Y%m%d").date().isoformat(),"end_date":datetime.strptime(match.group(2),"%Y%m%d").date().isoformat()}
- rows=list(csv.reader(lines[4:]))
+ rows=list(csv.reader(lines[5:]))
  expected=[dimension,*METRICS]
  if not rows or rows[0]!=expected: raise ValueError(path.name+": expected columns "+repr(expected)+", found "+repr(rows[0] if rows else []))
  observations=[]; totals=None; seen=set()
