@@ -126,17 +126,6 @@ const researchDateLabel = researchDate || "Date not established";
                         </a>}
                       </td>;
                     })}
-                              </div>
-                            </div>}
-                            {uniqueSources.length > 0 && <div class="source-list">
-                              <strong>{evidenceIds.length ? "Vendor source pages" : "Research leads — not direct evidence"}</strong>
-                              {uniqueSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>)}
-                            </div>}
-                            <p class="verified-date">Assessment date: {assessment.assessment_date || vendor.assessment_date}</p>
-                          </div>
-                        </details> : <span class="status status-unknown">Unknown</span>}
-                      </td>;
-                    })}
                   </tr>
                 ))}
               </tbody>
