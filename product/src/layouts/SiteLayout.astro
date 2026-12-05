@@ -2,6 +2,8 @@
 import "../styles/global.css";
 const { title = "ProductBench — Product Analytics Platform Comparison", description = "Benchmark product analytics platforms by capability. Compare independent assessments and inspect the evidence behind them." } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const debugMode = import.meta.env.DEV;
 ---
 <!doctype html>
 <html lang="en">
@@ -29,7 +31,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
           <a class="nav-link" href={baseUrl} aria-current={Astro.url.pathname === baseUrl ? "page" : undefined}>
             <span class="nav-icon" aria-hidden="true">▦</span><span>Comparison</span>
           </a>
-          <a class="nav-link" href={baseUrl + "methodology/"} aria-current={Astro.url.pathname.startsWith(baseUrl + "methodology") ? "page" : undefined}>
+          <a class="nav-link" href={baseUrl + "methodology/"} data-analytics-event="methodology_opened" aria-current={Astro.url.pathname.startsWith(baseUrl + "methodology") ? "page" : undefined}>
             <span class="nav-icon" aria-hidden="true">◎</span><span>Methodology</span>
           </a>
         </nav>
@@ -45,10 +47,66 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
           </div>
           <footer class="site-footer">
             <span>Independent research · No sponsored rankings</span>
-            <a href={baseUrl + "methodology/"}>How we assess platforms ↗</a>
+            <a href={baseUrl + "methodology/"} data-analytics-event="methodology_opened">How we assess platforms ↗</a>
           </footer>
         </div>
       </div>
       </div>
     </div>
+
+      {measurementId && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+          <script is:inline define:vars={{ measurementId, debugMode }}>
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag("js", new Date());
+            window.gtag("config", measurementId, { debug_mode: debugMode });
+            function trackProductBenchEvent(name, parameters) {
+              if (typeof window.gtag === "function") window.gtag("event", name, parameters);
+            }
+            document.addEventListener("change", function (event) {
+              const target = event.target;
+              if (target.matches("#capability-search") && target.value.trim()) {
+                trackProductBenchEvent("comparison_search", { search_active: true });
+              }
+              if (target.matches('input[name="capability"]')) {
+                trackProductBenchEvent("comparison_filter_used", {
+                  capability_id: target.value,
+                  selection_action: target.checked ? "selected" : "deselected",
+                  selected_count: document.querySelectorAll('input[name="capability"]:checked').length
+                });
+              }
+            });
+            document.addEventListener("click", function (event) {
+              const target = event.target;
+              const trackedLink = target.closest("a[data-analytics-event]");
+              if (trackedLink) {
+                const eventName = trackedLink.dataset.analyticsEvent;
+                const parameters = {};
+                if (eventName === "evidence_link_clicked") {
+                  parameters.platform_id = trackedLink.dataset.platformId;
+                  parameters.capability_id = trackedLink.dataset.capabilityId;
+                  parameters.resource_type = "vendor_documentation";
+                }
+                trackProductBenchEvent(eventName, parameters);
+              }
+              const filterAction = target.closest("[data-analytics-filter-action]");
+              if (filterAction) {
+                trackProductBenchEvent("comparison_filter_used", {
+                  filter_action: filterAction.dataset.analyticsFilterAction,
+                  selected_count: document.querySelectorAll('input[name="capability"]:checked').length
+                });
+              }
+            });
+            document.addEventListener("toggle", function (event) {
+              const target = event.target;
+              if (target.matches("details.capability-help") && target.open) {
+                const row = target.closest("[data-capability-row]");
+                if (row) trackProductBenchEvent("assessment_detail_opened", { capability_id: row.dataset.capabilityRow });
+              }
+            }, true);
+          </script>
+        </>
+      )}
   </body></html>
