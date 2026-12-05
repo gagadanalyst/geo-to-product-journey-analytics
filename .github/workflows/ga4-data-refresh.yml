@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add product/public/data/ga4-dashboard.json
+          git add product/src/data/ga4-dashboard.json
           if git diff --cached --quiet; then
             echo "GA4 dashboard data is unchanged."
           else
