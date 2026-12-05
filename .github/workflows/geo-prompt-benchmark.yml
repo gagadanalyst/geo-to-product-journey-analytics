@@ -33,13 +33,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run GEO runner unit tests
-        run: python -m unittest collector.tests.test_run_geo_benchmark
+      - name: Install DuckDB dependency
+        run: python -m pip install -r requirements-analytics.txt
+
+      - name: Run GEO collector and processing unit tests
+        run: python -m unittest collector.tests.test_run_geo_benchmark data_pipeline.tests.test_process_geo_results
 
       - name: Validate prompt library
         run: python collector/src/run_geo_benchmark.py --validate-only
 
       - name: Run baseline benchmark
+        id: benchmark
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -47,11 +51,35 @@ jobs:
           COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
         run: python collector/src/run_geo_benchmark.py --repetitions "${{ inputs.repetitions }}"
 
+      - name: Process responses and build DuckDB
+        if: always() && steps.benchmark.outcome != 'skipped'
+        run: |
+          input_file="$(find collected_geo_data/raw -maxdepth 1 -type f -name '*.jsonl' -print | sort | tail -n 1)"
+          if [ -z "$input_file" ]; then
+            echo "No raw JSONL benchmark output found."
+            exit 1
+          fi
+          mkdir -p collected_geo_data/processed
+          database="collected_geo_data/processed/geo-benchmark-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.duckdb"
+          summary="${database%.duckdb}-summary.json"
+          python data_pipeline/src/process_geo_results.py --input "$input_file" --database "$database" | tee "$summary"
+
       - name: Upload raw benchmark responses
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: geo-benchmark-${{ github.run_id }}-${{ github.run_attempt }}
-          path: artifacts/geo-runs/*.jsonl
+          path: collected_geo_data/raw/*.jsonl
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Upload processed DuckDB and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-processed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            collected_geo_data/processed/*.duckdb
+            collected_geo_data/processed/*-summary.json
           if-no-files-found: warn
           retention-days: 90
