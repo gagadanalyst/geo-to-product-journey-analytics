@@ -8,7 +8,6 @@
  */
 import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -116,7 +115,12 @@ async function checkExternal(urlString) {
   }
 }
 
-const externalResults = await Promise.all([...externalUrls].map(async (url) => [url, await checkExternal(url)]));
+const externalEntries = [...externalUrls];
+const externalResults = [];
+for (let index = 0; index < externalEntries.length; index += 6) {
+  const batch = externalEntries.slice(index, index + 6);
+  externalResults.push(...await Promise.all(batch.map(async (url) => [url, await checkExternal(url)])));
+}
 const externalErrors = externalResults.filter(([, result]) => result.kind === "error");
 const externalWarnings = externalResults.filter(([, result]) => result.kind === "warning");
 externalCount = externalUrls.size;
