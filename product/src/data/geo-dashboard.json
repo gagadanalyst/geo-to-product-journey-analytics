@@ -17,6 +17,78 @@
     "candidate_claims": 815,
     "search_sources": 165
   },
-  "providers": [],
-  "vendor_visibility": []
+  "providers": [
+    {
+      "provider": "Groq",
+      "model": "GPT-OSS 120B",
+      "experiment_mode": "search_assisted",
+      "response_count": 11,
+      "successful_responses": 11,
+      "avg_latency_seconds": null
+    },
+    {
+      "provider": "Cloudflare",
+      "model": "Llama 3.3 70B",
+      "experiment_mode": "search_assisted",
+      "response_count": 11,
+      "successful_responses": 11,
+      "avg_latency_seconds": null
+    },
+    {
+      "provider": "Cohere",
+      "model": "Command R7B",
+      "experiment_mode": "search_assisted",
+      "response_count": 11,
+      "successful_responses": 11,
+      "avg_latency_seconds": null
+    }
+  ],
+  "vendor_visibility": [],
+  "runs": [
+    {
+      "run_id": "47517720824",
+      "experiment_mode": "search_assisted",
+      "experiment_modes": [
+        "search_assisted"
+      ],
+      "prompt_count": 11,
+      "provider_count": 3,
+      "updated_at": null,
+      "metrics": {
+        "responses": 33,
+        "successful_responses": 33,
+        "brand_mentions": 128,
+        "urls": 6,
+        "candidate_claims": 815,
+        "search_sources": 165
+      },
+      "providers": [
+        {
+          "provider": "Groq",
+          "model": "GPT-OSS 120B",
+          "experiment_mode": "search_assisted",
+          "response_count": 11,
+          "successful_responses": 11,
+          "avg_latency_seconds": null
+        },
+        {
+          "provider": "Cloudflare",
+          "model": "Llama 3.3 70B",
+          "experiment_mode": "search_assisted",
+          "response_count": 11,
+          "successful_responses": 11,
+          "avg_latency_seconds": null
+        },
+        {
+          "provider": "Cohere",
+          "model": "Command R7B",
+          "experiment_mode": "search_assisted",
+          "response_count": 11,
+          "successful_responses": 11,
+          "avg_latency_seconds": null
+        }
+      ],
+      "vendor_visibility": []
+    }
+  ]
 }
