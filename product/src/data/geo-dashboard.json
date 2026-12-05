@@ -4,7 +4,8 @@
   "run_id": "47540278186",
   "experiment_mode": "baseline_no_search",
   "experiment_modes": [
-    "baseline_no_search"
+    "baseline_no_search",
+    "search_assisted"
   ],
   "prompt_count": 11,
   "provider_count": 3,
@@ -15,7 +16,9 @@
     "brand_mentions": 119,
     "urls": 19,
     "candidate_claims": 960,
-    "search_sources": 0
+    "search_sources": 0,
+    "brand_mention_records": 119,
+    "literal_brand_mentions": 809
   },
   "providers": [
     {
@@ -50,7 +53,7 @@
       "vendor_name": "Amplitude",
       "responses_mentioning_vendor": 33,
       "successful_response_count": 33,
-      "visibility_rate": 1.0
+      "visibility_rate": 1
     },
     {
       "experiment_mode": "baseline_no_search",
@@ -58,7 +61,7 @@
       "vendor_name": "Mixpanel",
       "responses_mentioning_vendor": 33,
       "successful_response_count": 33,
-      "visibility_rate": 1.0
+      "visibility_rate": 1
     },
     {
       "experiment_mode": "baseline_no_search",
@@ -93,35 +96,70 @@
         "brand_mentions": 128,
         "urls": 6,
         "candidate_claims": 815,
-        "search_sources": 165
+        "search_sources": 165,
+        "brand_mention_records": 128,
+        "literal_brand_mentions": 655
       },
       "providers": [
         {
-          "provider": "Groq",
-          "model": "GPT-OSS 120B",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
           "experiment_mode": "search_assisted",
           "response_count": 11,
           "successful_responses": 11,
-          "avg_latency_seconds": null
+          "avg_latency_seconds": 6.2
         },
         {
-          "provider": "Cloudflare",
-          "model": "Llama 3.3 70B",
+          "provider": "cloudflare",
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
           "experiment_mode": "search_assisted",
           "response_count": 11,
           "successful_responses": 11,
-          "avg_latency_seconds": null
+          "avg_latency_seconds": 9.994
         },
         {
-          "provider": "Cohere",
-          "model": "Command R7B",
+          "provider": "cohere",
+          "model": "command-r7b-12-2024",
           "experiment_mode": "search_assisted",
           "response_count": 11,
           "successful_responses": 11,
-          "avg_latency_seconds": null
+          "avg_latency_seconds": 9.262
         }
       ],
-      "vendor_visibility": []
+      "vendor_visibility": [
+        {
+          "experiment_mode": "search_assisted",
+          "vendor_id": "posthog",
+          "vendor_name": "PostHog",
+          "responses_mentioning_vendor": 31,
+          "successful_response_count": 33,
+          "visibility_rate": 0.93939
+        },
+        {
+          "experiment_mode": "search_assisted",
+          "vendor_id": "amplitude",
+          "vendor_name": "Amplitude",
+          "responses_mentioning_vendor": 33,
+          "successful_response_count": 33,
+          "visibility_rate": 1
+        },
+        {
+          "experiment_mode": "search_assisted",
+          "vendor_id": "mixpanel",
+          "vendor_name": "Mixpanel",
+          "responses_mentioning_vendor": 33,
+          "successful_response_count": 33,
+          "visibility_rate": 1
+        },
+        {
+          "experiment_mode": "search_assisted",
+          "vendor_id": "pendo",
+          "vendor_name": "Pendo",
+          "responses_mentioning_vendor": 31,
+          "successful_response_count": 33,
+          "visibility_rate": 0.93939
+        }
+      ]
     },
     {
       "run_id": "47540278186",
@@ -138,7 +176,9 @@
         "brand_mentions": 119,
         "urls": 19,
         "candidate_claims": 960,
-        "search_sources": 0
+        "search_sources": 0,
+        "brand_mention_records": 119,
+        "literal_brand_mentions": 809
       },
       "providers": [
         {
@@ -173,7 +213,7 @@
           "vendor_name": "Amplitude",
           "responses_mentioning_vendor": 33,
           "successful_response_count": 33,
-          "visibility_rate": 1.0
+          "visibility_rate": 1
         },
         {
           "experiment_mode": "baseline_no_search",
@@ -181,7 +221,7 @@
           "vendor_name": "Mixpanel",
           "responses_mentioning_vendor": 33,
           "successful_response_count": 33,
-          "visibility_rate": 1.0
+          "visibility_rate": 1
         },
         {
           "experiment_mode": "baseline_no_search",
