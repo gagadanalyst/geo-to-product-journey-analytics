@@ -56,6 +56,12 @@ const totalAssessments = vendors.length * totalCapabilities;
       </details>
 
       <div class="results">
+        <div class="legend" aria-label="Support status definitions">
+          <span><b class="legend-dot full"></b> Full — directly supported</span>
+          <span><b class="legend-dot partial"></b> Partial — meaningful limits</span>
+          <span><b class="legend-dot none"></b> None — confirmed unavailable</span>
+          <span><b class="legend-dot unknown"></b> Unknown — not established</span>
+        </div>
         <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
           <table id="comparison-table">
             <caption>Capability support across PostHog, Amplitude, Mixpanel and Pendo</caption>
@@ -114,12 +120,6 @@ const totalAssessments = vendors.length * totalCapabilities;
           </table>
         </div>
         <p class="empty-state" id="empty-state" hidden>No capabilities match your search. Try another term or select a capability.</p>
-        <div class="legend" aria-label="Support status definitions">
-          <span><b class="legend-dot full"></b> Full — directly supported</span>
-          <span><b class="legend-dot partial"></b> Partial — meaningful limits</span>
-          <span><b class="legend-dot none"></b> None — confirmed unavailable</span>
-          <span><b class="legend-dot unknown"></b> Unknown — not established</span>
-        </div>
       </div>
       <p class="comparison-footnote">No weighted score or automatic winner. The right fit depends on your team's requirements. <a href={import.meta.env.BASE_URL + "methodology/"}>Read the methodology</a>.</p>
     </section>
