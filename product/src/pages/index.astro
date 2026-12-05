@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { categories, vendors, vendorMeta, getAssessment, getVendorCounts } from "../data/vendors.js";
 import capabilityDocLinks from "../data/capability-doc-links.json";
+const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
 const totalAssessments = vendors.length * totalCapabilities;
 const researchDate = vendors.map((vendor) => vendor.assessment_date).filter(Boolean).sort().at(-1);
@@ -95,7 +96,7 @@ const researchDateLabel = researchDate || "Date not established";
           </div>
           <p class="research-date">Assessment date: <time datetime={researchDate}>{researchDateLabel}</time></p>
         </div>
-        <p class="comparison-footnote">No weighted score or automatic winner. The right fit depends on your team's requirements. <a href={import.meta.env.BASE_URL + "methodology/"}>Read the methodology</a>.</p>
+        <p class="comparison-footnote">No weighted score or automatic winner. The right fit depends on your team's requirements. <a href={baseUrl + "methodology/"}>Read the methodology</a>.</p>
         <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
           <table id="comparison-table" aria-label="Product analytics platform capability comparison">
             
