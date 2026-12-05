@@ -74,7 +74,7 @@ def build_snapshot(property_id: str, credentials_json: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "product/public/data/ga4-dashboard.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "product/src/data/ga4-dashboard.json")
     args = parser.parse_args()
     property_id = os.environ.get("GA4_PROPERTY_ID")
     credentials_json = os.environ.get("GA4_SERVICE_ACCOUNT_JSON")
