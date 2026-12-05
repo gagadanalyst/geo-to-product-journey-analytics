@@ -58,6 +58,59 @@ class ProviderAPIError(RuntimeError):
         self.details = details
 
 
+class EmptyProviderResponse(RuntimeError):
+    """A successful API response that contains no usable assistant text."""
+
+    def __init__(self, details: dict):
+        super().__init__("Provider returned an empty or unsupported text response")
+        self.details = details
+
+
+def extract_groq_text(response: dict) -> str:
+    """Extract Groq text or raise with safe completion metadata (never reasoning text)."""
+    choices = response.get("choices") if isinstance(response, dict) else None
+    choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+    message = choice.get("message") if isinstance(choice.get("message"), dict) else {}
+    content = message.get("content")
+
+    usage = response.get("usage") if isinstance(response, dict) else None
+    usage = usage if isinstance(usage, dict) else {}
+    safe_usage = {
+        key: usage[key]
+        for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+        if isinstance(usage.get(key), (int, float))
+    }
+    completion_details = usage.get("completion_tokens_details")
+    if isinstance(completion_details, dict):
+        reasoning_tokens = completion_details.get("reasoning_tokens")
+        if isinstance(reasoning_tokens, (int, float)):
+            safe_usage["reasoning_tokens"] = reasoning_tokens
+
+    reasoning = message.get("reasoning", message.get("reasoning_content"))
+    diagnostics = {
+        "provider": "groq",
+        "exception_type": "EmptyProviderResponse",
+        "http_status": 200,
+        "finish_reason": choice.get("finish_reason"),
+        "usage": safe_usage,
+        "choices_count": len(choices) if isinstance(choices, list) else None,
+        "message_keys": sorted(message.keys()) if message else [],
+        "content_type": type(content).__name__ if "content" in message else "missing",
+        "content_length": len(content) if isinstance(content, str) else None,
+        "refusal_present": message.get("refusal") is not None,
+        "tool_calls_count": (
+            len(message.get("tool_calls"))
+            if isinstance(message.get("tool_calls"), list)
+            else 0
+        ),
+        "reasoning_length_chars": len(reasoning) if isinstance(reasoning, str) else None,
+    }
+
+    if isinstance(content, str) and content.strip():
+        return content
+    raise EmptyProviderResponse(diagnostics)
+
+
 def parse_error_body(raw: str) -> tuple[str | None, str | None, str | None, str | None]:
     """Extract common error fields while retaining the bounded original response body."""
     try:
@@ -173,7 +226,7 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
             {"Authorization": f"Bearer {api_key}"},
             body,
         )
-        text = response["choices"][0]["message"]["content"]
+        text = extract_groq_text(response)
         settings = {"max_completion_tokens": 700, "temperature": "provider_default"}
     elif provider == "cloudflare":
         account_id = os.environ["CLOUDFLARE_ACCOUNT_ID"]
@@ -289,7 +342,7 @@ def main() -> int:
                         print(f"OK {prompt['prompt_id']} {provider} repetition={repetition}")
                     except Exception as exc:  # retain failures in the run record
                         record["error"] = str(exc)[:2000]
-                        if isinstance(exc, ProviderAPIError):
+                        if isinstance(exc, (ProviderAPIError, EmptyProviderResponse)):
                             record["error_details"] = exc.details
                         else:
                             record["error_details"] = {
