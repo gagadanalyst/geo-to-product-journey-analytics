@@ -1,40 +1,74 @@
 # ProductBench
 
-**Benchmark product analytics platforms.**
+**An evidence-led comparison of product analytics platforms, with an experiment in AI-generated product visibility.**
 
-Compare product analytics capabilities, understand platform trade-offs, and inspect the evidence behind each assessment. The current comparison covers PostHog, Amplitude, Mixpanel and Pendo across 15 capabilities.
+[Open ProductBench](https://gagadanalyst.github.io/geo-to-product-journey-analytics/) · [GEO benchmark](https://gagadanalyst.github.io/geo-to-product-journey-analytics/geo-benchmark/) · [Website analytics](https://gagadanalyst.github.io/geo-to-product-journey-analytics/website-analytics/) · [Methodology](https://gagadanalyst.github.io/geo-to-product-journey-analytics/methodology/)
 
-ProductBench is the user-facing comparison product within the broader GEO-to-Product Journey Analytics portfolio project. The wider project separately studies AI-generated product visibility, AI-referred website acquisition and visitor engagement; these are distinct evidence streams and are not treated as causal.
+ProductBench compares **PostHog, Amplitude, Mixpanel and Pendo** across **15 capabilities and 60 evidence-backed assessments**. The wider project measures how those platforms appear in a fixed set of AI prompts and separately instruments visitor behaviour on the comparison website.
 
-## Project Documentation
+## What the project demonstrates
 
-- [Project Goals](docs/PROJECT_GOALS.md)
-- [Project Execution Plan](docs/PROJECT_EXECUTION_PLAN.md)
-- [Project Specification](docs/PROJECT_SPEC.md)
-- [Project Progress and Restart Notes](docs/PROJECT_PROGRESS.md)
-- [GEO response processing and evaluation](docs/GEO_PROCESSING.md)
+- **Product and market research:** a consistent capability framework, traceable vendor evidence and transparent Full / Partial / None / Unknown classifications.
+- **GEO measurement:** 11 fixed prompts, three model providers and matched baseline versus search-assisted conditions.
+- **Analytics engineering:** Python collection and processing, append-only JSONL observations, DuckDB analysis and reproducible dashboard exports.
+- **Product analytics:** GA4 event instrumentation and a separate website-analytics reporting workflow.
 
-## Repository data
+## Selected result
 
-GEO benchmark outputs and derived analytical data are stored locally under `collected_geo_data/`:
+In one-repetition samples of 33 successful responses per condition, PostHog appeared in **78.8%** of baseline responses and **93.9%** of search-assisted responses. Pendo appeared in **81.8%** and **93.9%**, respectively. Amplitude and Mixpanel appeared in all responses in both conditions.
 
-- `collected_geo_data/raw/` — preserved raw JSONL responses.
-- `collected_geo_data/processed/` — structured DuckDB analytical data.
+These are descriptive prompt-sample observations, not statistical or causal evidence that search improves real-world visibility. Capability-line extraction is heuristic and is not a factual-accuracy score.
 
-Collected data is excluded from Git and should be backed up separately. GitHub Actions benchmark artifacts are retained for 90 days. Static platform and capability data used by ProductBench belongs under `product/data/` and `docs/research/`.
+## How it fits together
 
-## Project components
+```mermaid
+flowchart LR
+    subgraph Product["ProductBench website"]
+        Site["Astro comparison experience"]
+        GA["GA4 events"]
+        Site --> GA
+    end
 
-- `product/` — ProductBench, the user-facing Astro product.
-- `collector/` — versioned prompt library and fixed-provider GEO benchmark runner (Groq, Cloudflare Workers AI and Cohere).
-- `data_pipeline/` — deterministic response extraction, assessment comparison and DuckDB persistence.
-- `analytics_engineering/` — dbt + DuckDB transformations, tests and analytical models.
-- `collected_geo_data/` — local raw JSONL and processed analytical data.
-- `docs/` — project planning, methodology and progress records.
+    subgraph GEO["GEO experiment"]
+        Prompts["Versioned prompt library"]
+        Search["Tavily context (search-assisted only)"]
+        Models["Groq · Cloudflare · Cohere"]
+        Prompts --> Models
+        Search --> Models
+        Models --> Raw["Raw JSONL responses"]
+        Raw --> Python["Python processing"]
+        Python --> DB["DuckDB"]
+        DB --> Snapshot["Published GEO snapshot"]
+    end
 
-Data flow: provider APIs → collector → raw JSONL → Python processing → DuckDB → analytics engineering → findings. GA4 measures ProductBench visitor behaviour separately; do not conflate GEO observations with website events.
+    GA --> GAReport["GA4 Exploration CSV"]
+    GAReport --> GAImport["Validated Python importer"]
+    GAImport --> GAView["Website analytics snapshot"]
 
+    Snapshot --> Dashboard["Astro analytics pages"]
+    GAView --> Dashboard
+```
 
-## Vendor research evidence collection
+GEO prompt observations and GA4 visitor behaviour remain separate evidence streams. The project does not infer that AI mentions caused website visits or conversions.
 
-The existing vendor page probe can prepare a review queue from official product and documentation URLs. See [Vendor research evidence collector](docs/VENDOR_RESEARCH_COLLECTOR.md). It preserves source captures and emits candidate passages; it never changes the approved truth dataset automatically.
+## Technology
+
+Astro · JavaScript · GitHub Pages · GA4 · Python · JSONL · DuckDB · Tavily · Groq · Cloudflare Workers AI · Cohere
+
+## Explore the work
+
+| Resource | What it contains |
+|---|---|
+| [GEO findings](docs/GEO_FINDINGS.md) | Sample, visibility results, status concordance and limitations |
+| [Architecture](docs/ARCHITECTURE.md) | Components, data flow and separation of measurement streams |
+| [Runbook](docs/RUNBOOK.md) | Setup, collection, processing, tests and dashboard refresh |
+| [Methodology](https://gagadanalyst.github.io/geo-to-product-journey-analytics/methodology/) | Product assessment and experiment methodology |
+| [Project specification](docs/PROJECT_SPEC.md) | Scope, data contracts and design decisions |
+
+## Measurement caveat
+
+The ProductBench GA4 snapshot currently reports zero users and sessions for **7 November–4 December 2026**. The instrumentation and import workflow are implemented, but this period does not yet support meaningful engagement conclusions.
+
+---
+
+Built as an individual portfolio project. [Source code](https://github.com/gagadanalyst/geo-to-product-journey-analytics).

@@ -1,6 +1,6 @@
 # ProductBench GA4 setup
 
-ProductBench uses its own GA4 property and web stream, separate from the portfolio website.
+ProductBench uses a dedicated GA4 property and web stream, separate from the portfolio website. The site sends events only when `PUBLIC_GA_MEASUREMENT_ID` is configured.
 
 ## Local configuration
 
@@ -10,9 +10,7 @@ From the repository root:
 cp product/.env.example product/.env
 ```
 
-Set `PUBLIC_GA_MEASUREMENT_ID` in `product/.env` to the ProductBench stream ID. The local `.env` file is ignored by Git.
-
-Start the site from the product directory:
+Set `PUBLIC_GA_MEASUREMENT_ID` in `product/.env`. The local file is ignored by Git. The measurement ID is public configuration, not an API secret.
 
 ```bash
 cd product
@@ -20,31 +18,36 @@ npm install
 npm run dev
 ```
 
-GA4 is disabled when the variable is absent. Local development enables GA4 debug mode; production builds do not. The Measurement ID is public configuration, not an API secret.
+Local development enables GA4 debug mode; production builds do not.
 
-## Event map
+## Implemented event map
 
 | Event | Trigger | Parameters |
 |---|---|---|
 | `page_view` | GA4 automatic page view on page load | GA4 page context |
-| `comparison_search` | A non-empty capability search is committed | `search_active` |
-| `comparison_filter_used` | Capability checkbox, Select all or Clear changes selection | `capability_id`, `selection_action`, `selected_count`; bulk actions use `filter_action` |
-| `assessment_detail_opened` | Visitor expands a “What it means” explanation | `capability_id` |
+| `comparison_search` | Non-empty capability search is committed | `search_active` |
+| `comparison_filter_used` | Capability selection, Select all or Clear | `capability_id`, `selection_action`, `selected_count`; bulk actions use `filter_action` |
+| `assessment_detail_opened` | Visitor expands a capability explanation | `capability_id` |
 | `evidence_link_clicked` | Visitor opens vendor capability documentation | `platform_id`, `capability_id`, `resource_type` |
 | `methodology_opened` | Visitor opens methodology from navigation or footer | No custom parameters |
+| `vendor_outbound_click` | Visitor clicks an intentional vendor link | `vendor_id`, `link_url`, `source_page` |
 
-Search text is deliberately not sent to GA4. Custom events contain no names, email addresses, free-form text or other personally identifying information.
+Search text is not sent to GA4. Custom events do not include names, email addresses, free-form text or other personally identifying information.
 
-## Local verification
+## Verify events
 
-1. Run the site with the local Measurement ID configured.
-2. Use the comparison controls, expand a capability explanation, open a vendor documentation link and visit the methodology page.
-3. In GA4, open **Admin → Data display → DebugView** (or DebugView under Reports, depending on the current Analytics UI).
+1. Run the site with the ProductBench measurement ID configured.
+2. Use comparison search and filters, expand a capability explanation, open vendor documentation and navigate to methodology.
+3. In GA4, inspect DebugView and Realtime.
 4. Confirm the events above appear. Browser privacy settings or extensions may block analytics requests.
-5. Check Realtime as well, allowing for normal reporting latency.
-
-The `page_view` event is sent by GA4 configuration and is not duplicated by custom handlers.
+5. Allow for normal GA4 reporting latency before relying on standard reports.
 
 ## Deployment configuration
 
-Before the eventual GitHub Pages deployment, add a repository Actions variable named `PUBLIC_GA_MEASUREMENT_ID` with the ProductBench stream ID and expose it to the Astro build. Do not commit the local `product/.env` file.
+The GitHub Pages build receives `PUBLIC_GA_MEASUREMENT_ID` as a repository Actions variable. Do not commit `product/.env`.
+
+## Reporting status
+
+Website analytics data is refreshed manually from a saved GA4 Free-form Exploration. The current snapshot covers **7 November–4 December 2026** and contains zero users, sessions, page views and engaged sessions. Instrumentation is implemented, but this snapshot does not yet support meaningful engagement or funnel conclusions.
+
+See [dashboard data](DASHBOARD_DATA.md) for the CSV export/import process.
