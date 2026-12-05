@@ -26,6 +26,34 @@ const researchDateLabel = researchDate
       </div>
     </section>
 
+    <div class="guide-reopen-row">
+      <button type="button" class="text-button" id="guide-reopen" hidden>How to use this comparison</button>
+    </div>
+    <section class="usage-guide" id="usage-guide" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <div>
+          <p class="guide-eyebrow">A quick guide</p>
+          <h2 id="guide-title">Get more from the comparison</h2>
+        </div>
+        <button type="button" class="text-button" id="guide-dismiss">Dismiss guide</button>
+      </div>
+      <div class="guide-steps">
+        <article>
+          <span class="guide-step-number">01</span>
+          <div><h3>Compare</h3><p>Scan 15 capabilities across four platforms. Use <strong>Refine by capability</strong> to focus on the areas that matter to your team.</p></div>
+        </article>
+        <article>
+          <span class="guide-step-number">02</span>
+          <div><h3>Inspect</h3><p>Select an assessed status label to expand its explanation and product limitations. Select <strong>What it means</strong> to understand a capability.</p></div>
+        </article>
+        <article>
+          <span class="guide-step-number">03</span>
+          <div><h3>Verify</h3><p>Follow the source links inside an assessment to review the original vendor material behind the evaluation.</p></div>
+        </article>
+      </div>
+      <p class="guide-note"><strong>Keep in mind:</strong> Unknown means the available evidence has not established support. It does not mean the capability is unavailable.</p>
+    </section>
+
     <section class="comparison-section" id="compare" aria-labelledby="compare-title">
 
       <details class="capability-picker">
@@ -138,6 +166,32 @@ const researchDateLabel = researchDate
     const search = document.querySelector("#capability-search");
     const selectedCount = document.querySelector("#selected-count");
     const emptyState = document.querySelector("#empty-state");
+    const usageGuide = document.querySelector("#usage-guide");
+    const guideReopen = document.querySelector("#guide-reopen");
+    const guideDismiss = document.querySelector("#guide-dismiss");
+    const guideStorageKey = "productbench-guide-dismissed-v1";
+
+    function setGuideVisible(visible) {
+      usageGuide.hidden = !visible;
+      guideReopen.hidden = visible;
+      if (visible) {
+        guideReopen.setAttribute("aria-expanded", "true");
+      } else {
+        guideReopen.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    try {
+      if (localStorage.getItem(guideStorageKey) === "true") setGuideVisible(false);
+    } catch {
+      // Keep the guide available when browser storage is unavailable.
+    }
+
+    guideDismiss.addEventListener("click", () => {
+      setGuideVisible(false);
+      try { localStorage.setItem(guideStorageKey, "true"); } catch { /* Current-session dismissal still works. */ }
+    });
+    guideReopen.addEventListener("click", () => setGuideVisible(true));
 
     function updateComparison() {
       const selected = new Set(checkboxes.filter((input) => input.checked).map((input) => input.value));
