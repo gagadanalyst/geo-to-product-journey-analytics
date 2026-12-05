@@ -24,6 +24,9 @@ USER_AGENT = (
     "ProductBench-GEO-Benchmark/1.0 "
     "(+https://github.com/gagadanalyst/geo-to-product-journey-analytics)"
 )
+GROQ_MAX_COMPLETION_TOKENS = 2000
+GROQ_REASONING_EFFORT = "low"
+
 ERROR_RESPONSE_HEADERS = (
     "content-type",
     "cf-ray",
@@ -218,7 +221,9 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt},
             ],
-            "max_completion_tokens": 700,
+            "max_completion_tokens": GROQ_MAX_COMPLETION_TOKENS,
+            "reasoning_effort": GROQ_REASONING_EFFORT,
+            "include_reasoning": False,
         }
         response = post_json(
             provider,
@@ -227,7 +232,12 @@ def call_provider(provider: str, prompt: str, system_prompt: str) -> tuple[str, 
             body,
         )
         text = extract_groq_text(response)
-        settings = {"max_completion_tokens": 700, "temperature": "provider_default"}
+        settings = {
+            "max_completion_tokens": GROQ_MAX_COMPLETION_TOKENS,
+            "reasoning_effort": GROQ_REASONING_EFFORT,
+            "include_reasoning": False,
+            "temperature": "provider_default",
+        }
     elif provider == "cloudflare":
         account_id = os.environ["CLOUDFLARE_ACCOUNT_ID"]
         url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{cfg['model']}"
