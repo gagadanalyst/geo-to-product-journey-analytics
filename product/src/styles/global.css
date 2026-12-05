@@ -63,7 +63,7 @@ body { min-width: 320px; margin: 0; background: #e9d9d2; color: var(--ink); }
 .workspace-intro h1 { max-width: 680px; margin: 0 0 9px; color: #263747; font-size: clamp(29px, 3vw, 38px); line-height: 1.12; font-weight: 750; letter-spacing: -.045em; }
 .hero-copy { max-width: 620px; margin: 0; color: #68747b; font-size: 15px; line-height: 1.6; }
 .research-scope { display: grid; justify-items: start; gap: 12px; min-width: 0; }
-.scope-metrics { display: flex; flex-wrap: wrap; gap: 9px; }
+.scope-metrics { display: flex; flex-wrap: wrap; justify-self: end; justify-content: flex-end; gap: 9px; }
 .scope-metrics span { display: inline-flex; align-items: baseline; gap: 7px; padding: 7px 12px; border: 1px solid #e8e2da; border-radius: 7px; background: #faf8f3; color: #65727a; font-size: 12px; }
 .scope-metrics strong { color: #263f50; font-size: 20px; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
 .platform-names { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
