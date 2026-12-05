@@ -1,8 +1,8 @@
-# Project Specification
+# ProductBench — Project Specification
 
 ## 1. Purpose
 
-Build a static product analytics platform comparison website and a small measurement pipeline to study:
+Build ProductBench, a static product analytics platform comparison website, alongside a small measurement pipeline to study:
 
 1. What selected generative AI prompts return about four product analytics platforms.
 2. How visitors discover and interact with the comparison website.
@@ -24,7 +24,7 @@ Platform descriptions and capability claims should be based on verifiable, curre
 
 ### Visitor journey and functionality
 
-The site must:
+ProductBench must:
 - Be responsive and built as a static Astro + JavaScript website.
 - Present concise platform profiles and comparison information.
 - Let visitors select required capabilities (for example, event analytics, funnels, retention, experimentation and session replay).
@@ -37,7 +37,7 @@ Shortlist state is visit-level only. No account, login, user profile, custom bac
 
 ## 3. Product analytics requirements
 
-Use Google Analytics 4 (GA4) to measure acquisition and the key website interactions.
+Use Google Analytics 4 (GA4) to measure acquisition and key interactions on ProductBench.
 
 ### Required events
 

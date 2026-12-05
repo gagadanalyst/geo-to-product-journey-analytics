@@ -6,12 +6,11 @@ const totalAssessments = vendors.length * totalCapabilities;
 const latestDate = vendors.flatMap((vendor) => vendor.capabilities.map((item) => item.assessment_date || vendor.assessment_date)).sort().at(-1);
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<SiteLayout title="Compare product analytics platforms" description="Compare PostHog, Amplitude, Mixpanel and Pendo across 15 product capabilities, with transparent assessments and evidence.">
+<SiteLayout title="Compare product analytics platforms | ProductBench" description="Benchmark PostHog, Amplitude, Mixpanel and Pendo across 15 product capabilities, with independent assessments and supporting evidence.">
   <main id="main">
     <section class="hero page-width">
-      <h1>Product analytics platforms, compared by capability.</h1>
-      <p class="hero-subheading">Independent product research</p>
-      <p class="hero-copy">Compare the platforms against the product analytics requirements that matter to your team. Explore what each supports, where limitations apply, and the evidence behind every assessment.</p>
+      <h1>Product analytics platforms, benchmarked by capability.</h1>
+      <p class="hero-copy">Explore 15 capabilities across four platforms, with assessments linked to supporting evidence.</p>
       <p class="vendor-line" aria-label="Platforms compared">PostHog <span>·</span> Amplitude <span>·</span> Mixpanel <span>·</span> Pendo</p>
       <div class="hero-meta">
         <span class="scope-stat"><strong>{totalCapabilities}</strong> product capabilities</span>
