@@ -1,6 +1,6 @@
 # ProductBench dashboard data
 
-The ProductBench site is static Astro on GitHub Pages. Dashboard pages read generated JSON files from `product/public/data/`; browsers do not connect to provider APIs, DuckDB or the GA4 API.
+The ProductBench site is static Astro on GitHub Pages. Dashboard pages read generated JSON files from `product/src/data/`; browsers do not connect to provider APIs, DuckDB or the GA4 API.
 
 ## GEO benchmark
 
