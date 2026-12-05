@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "not_configured",
+  "updated_at": null,
+  "date_range": null,
+  "metrics": {
+    "total_users": 0,
+    "sessions": 0,
+    "page_views": 0,
+    "engaged_sessions": 0,
+    "engagement_rate": null,
+    "average_session_duration": null
+  },
+  "daily": [],
+  "channels": [],
+  "landing_pages": [],
+  "devices": [],
+  "countries": []
+}
