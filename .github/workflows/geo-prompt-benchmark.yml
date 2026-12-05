@@ -55,7 +55,7 @@ jobs:
           mkdir -p collected_geo_data/raw
           rm -f collected_geo_data/raw/*.jsonl
 
-      - name: Run baseline benchmark
+      - name: Run selected benchmark condition
         id: benchmark
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
