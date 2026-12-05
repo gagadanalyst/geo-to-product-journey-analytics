@@ -1,6 +1,7 @@
 """Unit tests for safe Groq empty-completion diagnostics."""
 
 import unittest
+from urllib.error import HTTPError
 
 from unittest.mock import patch
 
@@ -88,6 +89,81 @@ class GroqGenerationSettingsTests(unittest.TestCase):
         self.assertEqual(settings["max_completion_tokens"], 2000)
         self.assertEqual(settings["reasoning_effort"], "low")
         self.assertIs(settings["include_reasoning"], False)
+
+
+
+
+class ProviderRetryTests(unittest.TestCase):
+    def _http_error(self, status, headers=None, body=b'{"error":{"message":"temporary"}}'):
+        from email.message import Message
+        from io import BytesIO
+        response_headers = Message()
+        for key, value in (headers or {}).items():
+            response_headers[key] = value
+        return HTTPError("https://example.test", status, "provider error", response_headers, BytesIO(body))
+
+    @patch("collector.src.run_geo_benchmark.time.sleep")
+    @patch("collector.src.run_geo_benchmark.urlopen")
+    def test_retries_503_then_succeeds_and_records_retry_count(self, mock_urlopen, mock_sleep):
+        from collector.src.run_geo_benchmark import post_json
+        response = unittest.mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"ok": true}'
+        mock_urlopen.side_effect = [self._http_error(503), response]
+        metadata = {}
+        result = post_json("cloudflare", "https://example.test", {}, {}, metadata)
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(metadata["retry_count"], 1)
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once_with(1)
+
+    @patch("collector.src.run_geo_benchmark.time.sleep")
+    @patch("collector.src.run_geo_benchmark.urlopen")
+    def test_honors_retry_after_seconds(self, mock_urlopen, mock_sleep):
+        from collector.src.run_geo_benchmark import post_json
+        response = unittest.mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"ok": true}'
+        mock_urlopen.side_effect = [self._http_error(429, {"Retry-After": "3"}), response]
+        post_json("cloudflare", "https://example.test", {}, {})
+        mock_sleep.assert_called_once_with(3.0)
+
+    @patch("collector.src.run_geo_benchmark.time.sleep")
+    @patch("collector.src.run_geo_benchmark.urlopen")
+    def test_does_not_retry_permanent_4xx(self, mock_urlopen, mock_sleep):
+        from collector.src.run_geo_benchmark import ProviderAPIError, post_json
+        mock_urlopen.side_effect = self._http_error(400)
+        with self.assertRaises(ProviderAPIError) as raised:
+            post_json("cloudflare", "https://example.test", {}, {})
+        self.assertEqual(raised.exception.details["http_status"], 400)
+        self.assertEqual(raised.exception.details["retry_count"], 0)
+        self.assertEqual(mock_urlopen.call_count, 1)
+        mock_sleep.assert_not_called()
+
+    @patch("collector.src.run_geo_benchmark.time.sleep")
+    @patch("collector.src.run_geo_benchmark.urlopen")
+    def test_retries_transient_network_error(self, mock_urlopen, mock_sleep):
+        from urllib.error import URLError
+        from collector.src.run_geo_benchmark import post_json
+        response = unittest.mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"ok": true}'
+        mock_urlopen.side_effect = [URLError("temporary connection failure"), response]
+        metadata = {}
+        result = post_json("cloudflare", "https://example.test", {}, {}, metadata)
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(metadata["retry_count"], 1)
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once_with(1)
+
+    @patch("collector.src.run_geo_benchmark.time.sleep")
+    @patch("collector.src.run_geo_benchmark.urlopen")
+    def test_stops_after_max_retries(self, mock_urlopen, mock_sleep):
+        from collector.src.run_geo_benchmark import MAX_RETRIES, ProviderAPIError, post_json
+        mock_urlopen.side_effect = self._http_error(503)
+        with self.assertRaises(ProviderAPIError) as raised:
+            post_json("cloudflare", "https://example.test", {}, {})
+        self.assertEqual(mock_urlopen.call_count, MAX_RETRIES + 1)
+        self.assertEqual(raised.exception.details["retry_count"], MAX_RETRIES)
+        self.assertEqual(mock_sleep.call_count, MAX_RETRIES)
+
 
 
 if __name__ == "__main__":
