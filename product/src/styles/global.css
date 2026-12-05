@@ -27,7 +27,7 @@ body { min-width: 320px; margin: 0; background: #e9d9d2; color: var(--ink); }
   background: #d6b3a5 url("./toronto-waterfront.svg") center / cover no-repeat fixed;
 }
 .app-shell {
-  display: flex; align-items: stretch; width: min(1440px, 82vw);
+  display: flex; align-items: stretch; width: min(1360px, 76vw);
   height: calc(100svh - 48px); min-height: 0; margin: 0 auto;
 }
 .app-sidebar {
@@ -156,13 +156,14 @@ tbody tr[data-capability-row]:hover > * { background: #f8f1e9; }
 .methodology-page .methodology-source a { color: #ae624f; }
 .methodology-page .primary-cta { background: #c96c55; color: #fff; border-color: #b85d48; }
 @media (max-width: 1100px) {
+  .app-shell { width: 94vw; }
   .capability-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .workspace { padding: 30px; }
   .workspace-intro { align-items: flex-start; flex-direction: column; }
   .intro-meta { justify-content: flex-start; }
 }
 @media (max-width: 760px) {
-   .toronto-scene { display: flex; flex-direction: column; min-height: 100svh; padding: 10px; background-attachment: scroll; }
+  .toronto-scene { display: flex; flex-direction: column; min-height: 100svh; padding: 10px; background-attachment: scroll; }
   .app-shell { display: flex; flex-direction: column; width: 100%; height: calc(100svh - 100px); min-height: 0; gap: 9px; }
   .app-sidebar { display: block; flex: 0 0 auto; padding: 4px 2px 0; }
   .wordmark { margin: 0 0 8px 3px; font-size: 25px; }
