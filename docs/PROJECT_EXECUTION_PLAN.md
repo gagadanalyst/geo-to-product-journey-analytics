@@ -4,7 +4,7 @@
 
 Deliver a compact, reproducible portfolio MVP within the original 30-hour planning budget. The project prioritises credible evidence and a working measurement workflow over infrastructure breadth.
 
-The technology plan evolved during implementation. This document records the delivered approach rather than treating the original Gemini/BigQuery/dbt choices as outstanding requirements.
+The technology plan evolved during implementation. This document records the delivered approach rather than treating the original Gemini/dbt choices as outstanding requirements.
 
 ## Delivered technology
 
@@ -21,7 +21,7 @@ The technology plan evolved during implementation. This document records the del
 | Reporting | Static JSON snapshots rendered by Astro |
 | Source control and automation | GitHub and GitHub Actions |
 
-BigQuery was deferred. The current processing path uses Python and DuckDB SQL; dbt is not part of the current execution path. GA4 exports are refreshed manually from a saved Exploration.
+The current processing path uses Python and DuckDB SQL; dbt is not part of the current execution path. GA4 exports are refreshed manually from a saved Exploration.
 
 ## Execution phases and current outcome
 
