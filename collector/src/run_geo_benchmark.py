@@ -58,7 +58,7 @@ class ProviderAPIError(RuntimeError):
         self.details = details
 
 
-def parse_error_body(raw: str) -> tuple[dict | None, str | None, str | None, str | None]:
+def parse_error_body(raw: str) -> tuple[str | None, str | None, str | None, str | None]:
     """Extract common error fields while retaining the bounded original response body."""
     try:
         payload = json.loads(raw)
@@ -68,27 +68,31 @@ def parse_error_body(raw: str) -> tuple[dict | None, str | None, str | None, str
     if not isinstance(payload, dict):
         return None, None, None, raw or None
 
-    error = payload.get("error", payload)
-    if isinstance(error, list):
-        first = error[0] if error and isinstance(error[0], dict) else {}
-    elif isinstance(error, dict):
-        first = error
+    # Groq commonly uses {"error": {...}}; Cloudflare uses {"errors": [...]}.
+    error = payload.get("error")
+    if isinstance(error, dict):
+        candidates = [error]
+    elif isinstance(error, list):
+        candidates = [item for item in error if isinstance(item, dict)]
+    elif isinstance(payload.get("errors"), list):
+        candidates = [item for item in payload["errors"] if isinstance(item, dict)]
     else:
-        first = {}
+        candidates = []
 
-    code = first.get("code")
+    first = candidates[0] if candidates else {}
+    codes = [str(item["code"]) for item in candidates if item.get("code") is not None]
+    messages = [
+        str(item["message"])
+        for item in candidates
+        if item.get("message")
+    ]
+    code = ", ".join(codes) or (str(first["code"]) if first.get("code") is not None else None)
     error_type = first.get("type") or first.get("name")
-    message = first.get("message") or payload.get("message")
-    if not message and isinstance(payload.get("errors"), list):
-        messages = [
-            item.get("message")
-            for item in payload["errors"]
-            if isinstance(item, dict) and item.get("message")
-        ]
-        message = "; ".join(messages) or None
+    message = "; ".join(messages) or payload.get("message")
 
+    # Preserve non-standard but useful JSON error payloads in the raw body.
     return (
-        str(code) if code is not None else None,
+        code,
         str(error_type) if error_type is not None else None,
         str(message) if message is not None else None,
         raw or None,
