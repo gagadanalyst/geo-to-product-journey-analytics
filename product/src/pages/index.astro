@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { categories, vendors, vendorMeta, getAssessment, getVendorCounts } from "../data/vendors.js";
+import evidenceRecordLinks from "../data/evidence-record-links.json";
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
 const totalAssessments = vendors.length * totalCapabilities;
 const researchDate = vendors.map((vendor) => vendor.assessment_date).filter(Boolean).sort().at(-1);
@@ -125,6 +126,14 @@ const researchDateLabel = researchDate || "Date not established";
                       const assessment = getAssessment(vendor.vendor_id, id);
                       const sources = assessment?.source_urls || [];
                       const evidenceIds = assessment?.evidence_record_ids || [];
+                      const evidenceRecords = evidenceRecordLinks[vendor.vendor_id]?.[id] || [];
+                      const sourceDetails = sources.map((url) => ({
+                        url,
+                        title: evidenceRecords.find((record) => record.sourceUrl === url)?.sourceTitle || new URL(url).hostname,
+                      }));
+                      const uniqueSources = sourceDetails.filter((source, index) =>
+                        sourceDetails.findIndex((item) => item.url === source.url) === index
+                      );
                       const directions = assessment?.directional_assessments;
                       return <td>
                         {assessment ? <details class="assessment-detail">
@@ -137,10 +146,20 @@ const researchDateLabel = researchDate || "Date not established";
                               <strong>Integration direction</strong>
                               {Object.entries(directions).map(([direction, result]) => <p><span>{direction === "inbound" ? "Inbound" : "Outbound"}:</span> {result.applicability === "not_applicable" ? "Not applicable" : result.status}</p>)}
                             </div>}
-                            {evidenceIds.length > 0 && <p class="evidence-ids"><strong>Evidence:</strong> {evidenceIds.join(", ")}</p>}
-                            {sources.length > 0 && <div class="source-list">
-                              <strong>{evidenceIds.length ? "Source pages" : "Research leads — not direct evidence"}</strong>
-                              {sources.map((url) => <a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname} ↗</a>)}
+                            {evidenceIds.length > 0 && <div class="evidence-ids">
+                              <strong>Research records</strong>
+                              <div class="evidence-record-links">
+                                {evidenceIds.map((recordId) => {
+                                  const record = evidenceRecords.find((item) => item.id === recordId);
+                                  return record
+                                    ? <a href={record.url} target="_blank" rel="noreferrer">{recordId} ↗</a>
+                                    : <span>{recordId}</span>;
+                                })}
+                              </div>
+                            </div>}
+                            {uniqueSources.length > 0 && <div class="source-list">
+                              <strong>{evidenceIds.length ? "Vendor source pages" : "Research leads — not direct evidence"}</strong>
+                              {uniqueSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>)}
                             </div>}
                             <p class="verified-date">Assessment date: {assessment.assessment_date || vendor.assessment_date}</p>
                           </div>
