@@ -65,8 +65,8 @@ const researchDateLabel = researchDate || "Date not established";
             <label class="search-label" for="capability-search">Find a capability</label>
             <input id="capability-search" type="search" placeholder="Search capabilities" autocomplete="off" />
             <div class="selection-actions">
-              <button type="button" class="text-button" id="select-all">Select all</button>
-              <button type="button" class="text-button" id="clear-all">Clear</button>
+              <button type="button" class="text-button" id="select-all" data-analytics-filter-action="select_all">Select all</button>
+              <button type="button" class="text-button" id="clear-all" data-analytics-filter-action="clear_all">Clear</button>
             </div>
           </div>
           <div class="capability-groups">
@@ -127,7 +127,7 @@ const researchDateLabel = researchDate || "Date not established";
                       const status = assessment?.status || "Unknown";
                       return <td class="assessment-cell">
                         <span class={"status status-" + status.toLowerCase()}>{status}</span>
-                        {docLink && <a class="capability-doc-link" href={docLink.url} target="_blank" rel="noreferrer">
+                        {docLink && <a class="capability-doc-link" href={docLink.url} target="_blank" rel="noreferrer" data-analytics-event="evidence_link_clicked" data-platform-id={vendor.vendor_id} data-capability-id={id}>
                           View docs ↗
                         </a>}
                       </td>;
