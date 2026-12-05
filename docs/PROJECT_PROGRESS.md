@@ -1,139 +1,71 @@
-# Project Progress and Restart Notes
+# Project progress and handover
 
-> Operational handover record. Update after each meaningful task so work can resume after an interruption or in a new conversation.
+> Current-state record for resuming work. Prefer verified repository state and workflow results over historical plans.
 
-## Current status
+## Current status — 5 December 2026
 
-- **Project:** GEO-to-Product Journey Analytics
-- **Current phase:** Phase 1 — product requirements and data/source contracts.
-- **Status:** Project planning and repository scaffold are in place. Product comparison requirements are documented in `docs/PRODUCT_COMPARISON_PRD.md`. Initial vendor source-discovery pilot is recorded under `docs/vendor-source-pilot/`.
-- **Latest task:** 2026-12-03 — reviewed official vendor source pages for PostHog, Amplitude, Mixpanel and Pendo; created comparison PRD and pilot evidence records.
-- **Implementation status:** Website, recurring collector, extraction pipeline, DuckDB/dbt implementation and monthly automation have not started.
-- **Raw HTML status:** Not captured in this pilot. The available page retrieval returned extracted text, not original HTTP response bodies. A local HTTP/HTML capture proof of concept remains open.
-- **Time tracking:** Record actual hours; do not infer from commit dates.
+- **Project:** GEO-to-Product Journey Analytics; user-facing product: ProductBench.
+- **Delivery state:** Core website, GEO collection, Python/DuckDB processing and static reporting are implemented.
+- **Current focus:** Documentation, reproducibility instructions and final QA.
+- **Public site:** https://gagadanalyst.github.io/geo-to-product-journey-analytics/
+- **Repository:** https://github.com/gagadanalyst/geo-to-product-journey-analytics
 
-## Completed
+## Delivered components
 
-- [x] Agreed the MVP purpose, scope and success criteria.
-- [x] Locked initial toolchain: Astro + JavaScript, GitHub Pages, Codex CLI with manual review, GA4, Gemini API, Python, JSONL, DuckDB, dbt Core + dbt-duckdb.
-- [x] Deferred BigQuery and a separate dashboard.
-- [x] Agreed component-level repository structure.
-- [x] Created project goals, execution plan and development specification.
-- [x] Agreed four comparison platforms: PostHog, Amplitude, Mixpanel and Pendo.
-- [x] Agreed five comparison categories and capability taxonomy, including Core/Advanced editorial groupings.
-- [x] Agreed support statuses: Full, Partial, None and Unknown; Unknown is not None.
-- [x] Agreed no numerical scoring, weighted ranking or generic winner.
-- [x] Agreed concise, consistent vendor profile structure and evidence-backed methodology.
-- [x] Agreed simple automated monthly collection/testing with exception review for ambiguous or suspicious changes.
-- [x] Created `docs/PRODUCT_COMPARISON_PRD.md`.
-- [x] Ran an initial official-source content discovery pilot for all four vendors.
-- [x] Recorded page-level source notes and coverage assessment under `docs/vendor-source-pilot/`.
+- ProductBench comparison for PostHog, Amplitude, Mixpanel and Pendo across 15 capabilities and 60 assessments.
+- Astro + JavaScript static website deployed with GitHub Pages.
+- Dedicated ProductBench GA4 property and interaction instrumentation.
+- Versioned GEO prompt library v1.0.0 with 11 prompts and shared system prompt v1.0.0.
+- Three-provider runner: Groq, Cloudflare Workers AI and Cohere.
+- Baseline and Tavily search-assisted experiment modes.
+- JSONL raw response collection, Python processing and DuckDB analytical tables/views.
+- GEO dashboard snapshot exporter and GA4 Exploration CSV importer.
+- Public GEO benchmark, website analytics and methodology pages.
+- Findings document for the two one-repetition benchmark runs.
 
-## Vendor source pilot — 2026-12-03
+## Current published GEO sample
 
-**Result:** PASS for source-content feasibility; NOT YET TESTED for raw HTML capture or scheduled automation.
+| Condition | Successful responses | Prompt count | Providers |
+|---|---:|---:|---:|
+| Baseline (no search) | 33 | 11 | 3 |
+| Search-assisted | 33 | 11 | 3 |
 
-The inspected official pages surfaced useful information for the agreed comparison:
-- PostHog product analytics docs: events, funnels, retention, paths and API access; related docs for experiments and other products.
-- Amplitude product analytics docs: onboarding, feature engagement, retention, segmentation and plan distinctions.
-- Mixpanel pricing: broad analytics, replay, heatmaps, experiments and feature-flag matrix with usage/plan limits.
-- Pendo help-centre overview: journeys, paths, funnels, feature adoption, guides, surveys, replay and integrations.
+The search-assisted run used up to five Tavily results per prompt and shared the same prompt-level result set across providers. Visibility differences are descriptive observations from one repetition, not causal evidence or statistical significance.
 
-These are source-coverage observations, not final vendor support classifications. Dedicated feature, integration and pricing pages are still required. The pilot's source notes preserve URLs and extracted text/observations, not raw HTML. See `docs/vendor-source-pilot/PILOT_RESULTS.md`.
+See [GEO findings](GEO_FINDINGS.md) for results, run provenance and limitations.
 
-## Current repository layout
+## Website analytics state
 
-    geo-to-product-journey-analytics/
-    ├── README.md
-    ├── product/
-    │   ├── pages/
-    │   ├── components/
-    │   └── data/
-    ├── collector/
-    │   ├── prompts/
-    │   ├── src/
-    │   └── tests/
-    ├── data_pipeline/
-    │   ├── src/
-    │   └── tests/
-    ├── analytics_engineering/
-    │   ├── models/
-    │   │   ├── staging/
-    │   │   ├── intermediate/
-    │   │   └── marts/
-    │   └── tests/
-    ├── collected_geo_data/
-    │   ├── raw/
-    │   └── processed/
-    └── docs/
+The published GA4 snapshot is sourced from a ProductBench Free-form Exploration CSV export covering **7 November–4 December 2026**. It reports zero users, sessions, page views and engaged sessions. Instrumentation and the manual import workflow exist, but the available period does not support meaningful engagement conclusions. BigQuery is deferred.
 
-## Decisions to preserve
+## Architecture and scope decisions
 
-- Four platforms: PostHog, Amplitude, Mixpanel and Pendo.
-- Comparison taxonomy: Core analytics (Core); User behaviour (Advanced); Experimentation (Advanced); Engagement (Advanced); Data and integration (Advanced/Optional).
-- Capabilities: event analytics, funnels, retention analysis, user segmentation, user journeys, session replay, heatmaps, A/B testing, feature flags, in-app guidance and onboarding, surveys and feedback, APIs, data export, data warehouse integration, third-party data integration.
-- Support statuses: Full, Partial, None, Unknown. Unknown != None.
-- No numerical score, weighted score or universal winner.
-- Feature selection drives the comparison table; show only selected features.
-- Profiles are short overviews with identical section order.
-- Product onboarding means helping end users learn/use the product, not vendor implementation onboarding.
-- Monthly review is a policy for the implemented refresh process; do not claim reviews before they occur.
-- Automate routine retrieval/validation; flag uncertain or material changes for exception review.
-- Keep raw vendor page captures private and respect vendor terms; do not publish full copyrighted HTML.
-- GEO collection starts with Gemini API and approximately 10–12 fixed prompts.
-- Raw GEO observations are append-only JSONL; Python processing loads normalized observations into DuckDB.
-- dbt Core + dbt-duckdb owns analytical SQL transformations, tests and documentation.
-- Keep GEO observations separate from GA4 visitor analytics.
-- Do not commit API keys, raw GEO datasets or generated DuckDB files.
-- Initial MVP effort cap: 30 hours. No scope expansion without explicit agreement.
+- Astro + JavaScript on GitHub Pages; no custom backend or accounts.
+- Python collection and processing; raw JSONL and DuckDB are local workflow data.
+- GEO dashboard and GA4 dashboard are static JSON snapshots.
+- GA4 and GEO remain separate evidence streams.
+- No dbt project is part of the current execution path.
+- No BigQuery integration in the current MVP.
+- No claim that AI mentions caused visits, engagement or conversions.
+- No claim that heuristic candidate lines are semantically verified claims.
 
-## Known issues and blockers
+## Validation and outstanding closure work
 
-- Raw HTML capture has not yet been demonstrated. Need a local HTTP fetch proof of concept that saves response body and metadata.
-- Need to map a targeted set of official source URLs to each capability and profile field.
-- Need to test whether dynamic pages require browser-rendered DOM; use only when normal HTTP retrieval is insufficient.
-- Vendor terms, robots/access rules, rate limits and copyright considerations must be checked before automated archival.
-- Gemini API availability, quotas, model naming and current terms must be checked when GEO implementation begins.
-- GA4 reporting may be delayed; validate event firing with debugging tools before relying on standard reports.
+Automated GitHub Actions workflows cover product build/link checks, GEO collector/processing/exporter tests and GA4 importer tests. The GEO benchmark workflow also validates prompts and runs collection/processing.
 
-## Validation record
+A configured workflow is not proof that the latest commit passed. Confirm the latest run results in GitHub Actions before final sign-off.
 
-| Date | Area | Check | Result |
-|---|---|---|---|
-| 2026-12-03 | Vendor sources | Official page content discovery for four vendors | Useful capability/pricing content found; see pilot results |
-| Not started | Raw page capture | HTTP response body + metadata archive | Pending |
-| Not started | Website | Astro build | Pending |
-| Not started | Collector | Unit tests / Ruff | Pending |
-| Not started | GEO data | JSONL-to-DuckDB processing | Pending |
-| Not started | Analytics | GA4 event verification | Pending |
-
-## Time log
-
-| Work item | Estimated hours | Actual hours | Notes |
-|---|---:|---:|---|
-| Planning, repository setup and data contracts | 1.5 | Not recorded | Track actual effort as work proceeds |
-| Product requirements and vendor source discovery | Within planning/contingency; reassess | Not recorded | Do not infer actual hours from timestamps |
-
-The overall 30-hour budget remains in `PROJECT_EXECUTION_PLAN.md`.
+Remaining:
+- [ ] Review documentation against current source and workflow behaviour.
+- [ ] Verify setup and runbook commands in a clean environment.
+- [ ] Confirm latest build, link and data-pipeline checks pass.
+- [ ] Recheck public website navigation and documentation links.
+- [ ] Record final QA summary and close the project.
 
 ## Restart procedure
 
-1. Read `PROJECT_GOALS.md`, `PROJECT_EXECUTION_PLAN.md`, `PROJECT_SPEC.md` and `PRODUCT_COMPARISON_PRD.md` in `docs/`.
-2. Read this file for the last verified state, blockers and next action.
-3. Review `docs/vendor-source-pilot/PILOT_RESULTS.md` and source page records.
-4. Check latest repository commit and working tree before changing files.
-5. Run checks relevant to the current task; do not assume previous checks still pass.
-6. Update this file with outcome, commit reference, validation results, actual time and next action.
-
-## Next action
-
-Build a minimal local proof of concept for fetching a small sample of official vendor URLs over HTTP and saving:
-- original response HTML;
-- final URL and page title;
-- collection timestamp;
-- HTTP status and content type;
-- collection method and content hash.
-
-Test a few representative pages, including one likely dynamic/pricing page. Check terms and access restrictions first. Verify HTML is genuinely captured and readable before designing the full source registry or monthly workflow. Then expand the source map to the remaining comparison capabilities and profile requirements.
-
-Do not begin full scheduled extraction until the limited capture test demonstrates the necessary content can be collected reliably.
+1. Read the root README and [architecture](ARCHITECTURE.md).
+2. Follow [RUNBOOK.md](RUNBOOK.md) for setup and reproduction.
+3. Review [GEO findings](GEO_FINDINGS.md), [GEO processing](GEO_PROCESSING.md), [GA4 setup](GA4_SETUP.md) and [dashboard data](DASHBOARD_DATA.md).
+4. Check open pull requests and latest workflow runs before modifying or declaring anything complete.
+5. Update this handover file only with verified changes and outcomes.
