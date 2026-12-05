@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "run_id": "47517720824",
+  "experiment_mode": "search_assisted",
+  "prompt_count": 11,
+  "provider_count": 3,
+  "updated_at": "2026-12-05T12:30:00Z",
+  "metrics": {
+    "responses": 33,
+    "successful_responses": 33,
+    "brand_mentions": 128,
+    "urls": 6,
+    "candidate_claims": 815,
+    "search_sources": 165
+  },
+  "providers": [],
+  "vendor_visibility": []
+}
