@@ -1,64 +1,42 @@
-# Project Goals
-
-## Project
-
-**ProductBench** — the product within GEO-to-Product Journey Analytics
-
-*Measuring generative engine visibility, AI-driven acquisition and downstream product engagement.*
-
-## Problem and opportunity
-
-Generative AI systems are becoming another way people discover and evaluate software. However, a brand appearing in an AI-generated answer is not the same as receiving an impression, a referral visit or a product conversion. Those outcomes require different evidence and measurement methods.
-
-ProductBench is the product-comparison website within this portfolio project; the wider project also includes a repeatable GEO measurement process. It examines what selected AI search prompts return, while separately measuring how visitors acquire, compare and shortlist product analytics platforms on the website.
+# Project goals
 
 ## Purpose
 
-Demonstrate practical skills across:
+**GEO-to-Product Journey Analytics** is an individual portfolio project demonstrating practical skills in product research, Generative Engine Optimization (GEO), marketing measurement, product analytics and analytics engineering.
 
-- Generative Engine Optimization (GEO) research and measurement.
-- Marketing acquisition measurement and source analysis.
-- Product analytics event design, funnels and engagement analysis.
-- Python-based data collection and processing.
-- SQL analysis using DuckDB.
-- Clear communication of evidence, limitations and recommendations.
+Its user-facing product is **ProductBench**, a static comparison experience for PostHog, Amplitude, Mixpanel and Pendo.
 
-The website compares four product analytics platforms: PostHog, Amplitude, Mixpanel and Pendo. It is a portfolio experiment and comparison tool, not a claim of real-world adoption or implementation of those platforms.
+## What it measures
 
-## Objectives
+1. **Product capability evidence:** 60 assessments across 15 capabilities and four platforms, classified Full, Partial, None or Unknown with supporting research.
+2. **AI-generated visibility:** a fixed 11-prompt library run against three provider/model combinations under baseline and search-assisted conditions.
+3. **Website acquisition and engagement:** GA4 events and reporting for visitors interacting with ProductBench.
 
-1. Publish ProductBench, a useful, responsive comparison website with capability selection, platform comparison, recommendations and a visit-level shortlist.
-2. Instrument meaningful website interactions in Google Analytics 4 (GA4).
-3. Run a fixed library of public evaluation prompts against the Gemini API and preserve the responses as raw observations.
-4. Structure prompt results into queryable DuckDB tables, retaining links to the original JSONL records.
-5. Analyze platform mentions and citations across prompts, and analyze website acquisition and engagement independently.
-6. Identify any demonstrable AI-referred website traffic without assuming that prompt mentions caused visits or conversions.
-7. Produce concise findings, recommendations and a transparent account of methodology and limitations.
+These are separate evidence streams. A brand mention in a model response is not a search impression, referral click or conversion. The project only describes AI-referred website traffic when GA4 source evidence supports that interpretation.
 
-## Success criteria
+## Delivered approach
 
-The project is successful when it delivers:
-
-- A working public website with the agreed comparison interactions.
-- Verified GA4 events for the defined user journey.
-- A repeatable GEO collection process with prompt, model, timestamp, response and collection metadata.
-- Preserved raw JSONL responses and structured, queryable DuckDB records.
-- Reproducible SQL analysis of mentions, citations, prompt categories and competitors.
-- Basic acquisition and product-engagement analysis from GA4.
-- Documented findings, limitations, run instructions and known data gaps.
-
-A measurable increase in AI visibility is **not** a required success outcome. A small prompt sample may show no stable change, and that is a valid finding. The primary outcome is a credible measurement process and evidence-based analysis—not a guaranteed GEO uplift.
+- Astro and JavaScript website hosted on GitHub Pages.
+- GA4 instrumentation using a dedicated ProductBench property.
+- Python GEO collector using Groq, Cloudflare Workers AI and Cohere.
+- Tavily Search context for the search-assisted experiment.
+- Raw GEO observations preserved as JSONL.
+- Python processing and DuckDB analytical storage.
+- Static GEO and website-analytics snapshots generated for the website.
+- Written findings, methodology and reproducibility instructions.
 
 ## Measurement principles
 
-- Treat GEO prompt observations and GA4 visitor analytics as separate datasets.
-- A brand mention is not an AI answer impression; a citation is not proof of a click.
-- Do not infer causation between prompt visibility and website behaviour.
-- Attribute AI referral traffic only when available referral/source evidence supports it.
-- Record the prompt, provider/model and collection time so results can be interpreted in context.
-- Preserve raw responses and document extraction failures or ambiguous mentions.
-- Report sample size, collection coverage and methodological limitations alongside findings.
+- Keep the prompt set, provider/model IDs, condition and run metadata with each observation.
+- Preserve raw responses; make processing repeatable.
+- Define counting units, sample sizes and limitations alongside results.
+- Distinguish response-level brand presence from literal occurrence counts.
+- Treat candidate capability claims as heuristic extractions, not semantic fact checks.
+- Treat status concordance as comparison with ProductBench assessments, not factual accuracy.
+- Do not infer causality between GEO observations and website behaviour.
 
 ## Scope boundaries
 
-The initial MVP is limited to four product analytics platforms, one GEO provider (Gemini), a fixed set of approximately 10–12 prompts, GA4 website analytics, Python processing, JSONL and DuckDB. BigQuery, a separate dashboard, a custom backend, authentication, user accounts and multi-provider GEO collection are deferred.
+The current MVP has no custom backend, authentication, user accounts, server-side database or BigQuery integration. GA4 reporting is refreshed through CSV exports. GEO processing uses Python and DuckDB; dbt is not part of the current execution path.
+
+A measurable improvement in AI visibility is not a success requirement. Success is a usable public product, reproducible collection and processing, useful descriptive analysis, and transparent documentation.
