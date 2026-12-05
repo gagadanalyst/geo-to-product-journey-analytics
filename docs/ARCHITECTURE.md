@@ -74,7 +74,6 @@ GEO and GA4 meet only in the website presentation layer. GEO prompt results are 
 ## Deliberate boundaries
 
 - No custom backend, authentication, user accounts or server-side database.
-- No BigQuery export or integration in the current MVP.
 - No dbt project is part of the current execution path; transformations use Python and DuckDB SQL.
 - GEO and GA4 are not joined at user or session level.
 - Raw GEO data, DuckDB files, GA4 source CSVs and credentials are not committed or exposed to site visitors.
