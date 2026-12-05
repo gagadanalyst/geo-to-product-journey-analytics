@@ -2,7 +2,7 @@
 
 ## Project
 
-**GEO-to-Product Journey Analytics**
+**ProductBench** — the product within GEO-to-Product Journey Analytics
 
 *Measuring generative engine visibility, AI-driven acquisition and downstream product engagement.*
 
@@ -10,7 +10,7 @@
 
 Generative AI systems are becoming another way people discover and evaluate software. However, a brand appearing in an AI-generated answer is not the same as receiving an impression, a referral visit or a product conversion. Those outcomes require different evidence and measurement methods.
 
-This project creates a small, observable product-comparison website and a repeatable GEO measurement process. It examines what selected AI search prompts return, while separately measuring how visitors acquire, compare and shortlist product analytics platforms on the website.
+ProductBench is the product-comparison website within this portfolio project; the wider project also includes a repeatable GEO measurement process. It examines what selected AI search prompts return, while separately measuring how visitors acquire, compare and shortlist product analytics platforms on the website.
 
 ## Purpose
 
@@ -27,7 +27,7 @@ The website compares four product analytics platforms: PostHog, Amplitude, Mixpa
 
 ## Objectives
 
-1. Publish a useful, responsive comparison website with capability selection, platform comparison, recommendations and a visit-level shortlist.
+1. Publish ProductBench, a useful, responsive comparison website with capability selection, platform comparison, recommendations and a visit-level shortlist.
 2. Instrument meaningful website interactions in Google Analytics 4 (GA4).
 3. Run a fixed library of public evaluation prompts against the Gemini API and preserve the responses as raw observations.
 4. Structure prompt results into queryable DuckDB tables, retaining links to the original JSONL records.
