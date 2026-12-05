@@ -57,10 +57,10 @@ const totalAssessments = vendors.length * totalCapabilities;
 
       <div class="results">
         <div class="legend" aria-label="Support status definitions">
-          <span><b class="legend-dot full"></b> Full — directly supported</span>
-          <span><b class="legend-dot partial"></b> Partial — meaningful limits</span>
-          <span><b class="legend-dot none"></b> None — confirmed unavailable</span>
-          <span><b class="legend-dot unknown"></b> Unknown — not established</span>
+          <span>Full — directly supported</span>
+          <span>Partial — meaningful limits</span>
+          <span>None — confirmed unavailable</span>
+          <span>Unknown — not established</span>
         </div>
         <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
           <table id="comparison-table" aria-label="Product analytics platform capability comparison">
@@ -94,7 +94,7 @@ const totalAssessments = vendors.length * totalCapabilities;
                       const directions = assessment?.directional_assessments;
                       return <td>
                         {assessment ? <details class="assessment-detail">
-                          <summary class={"status status-" + assessment.status.toLowerCase()}><span class="status-dot" aria-hidden="true"></span>{assessment.status}</summary>
+                          <summary class={"status status-" + assessment.status.toLowerCase()}>{assessment.status}</summary>
                           <div class="assessment-content">
                             <p>{assessment.explanation}</p>
                             {assessment.vendor_plan_and_availability && <p><strong>Plan / availability:</strong> {assessment.vendor_plan_and_availability}</p>}
