@@ -22,23 +22,23 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="toronto-scene">
+      <aside class="app-sidebar" aria-label="ProductBench navigation">
+        <a class="wordmark" href={baseUrl} aria-label="ProductBench home">Product<span>Bench</span></a>
+        <p class="sidebar-kicker">INDEPENDENT PRODUCT RESEARCH</p>
+        <nav class="sidebar-nav">
+          <a class="nav-link" href={baseUrl} aria-current={Astro.url.pathname === baseUrl ? "page" : undefined}>
+            <span class="nav-icon" aria-hidden="true">▦</span><span>Comparison</span>
+          </a>
+          <a class="nav-link" href={baseUrl + "methodology/"} aria-current={Astro.url.pathname.startsWith(baseUrl + "methodology") ? "page" : undefined}>
+            <span class="nav-icon" aria-hidden="true">◎</span><span>Methodology</span>
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="toronto-mark" aria-hidden="true">✳</span>
+          <span>Built with curiosity<br /><strong>Toronto, Canada</strong></span>
+        </div>
+      </aside>
       <div class="app-window">
-        <aside class="app-sidebar" aria-label="ProductBench navigation">
-          <a class="wordmark" href={baseUrl} aria-label="ProductBench home">Product<span>Bench</span></a>
-          <p class="sidebar-kicker">INDEPENDENT PRODUCT RESEARCH</p>
-          <nav class="sidebar-nav">
-            <a class="nav-link" href={baseUrl} aria-current={Astro.url.pathname === baseUrl ? "page" : undefined}>
-              <span class="nav-icon" aria-hidden="true">▦</span><span>Comparison</span>
-            </a>
-            <a class="nav-link" href={baseUrl + "methodology/"}>
-              <span class="nav-icon" aria-hidden="true">◎</span><span>Methodology</span>
-            </a>
-          </nav>
-          <div class="sidebar-bottom">
-            <span class="toronto-mark" aria-hidden="true">✳</span>
-            <span>Built with curiosity<br /><strong>Toronto, Canada</strong></span>
-          </div>
-        </aside>
         <div class="app-main">
           <div class="workspace">
             <slot />
@@ -50,5 +50,4 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_UR
         </div>
       </div>
     </div>
-  </body>
-</html>
+  </body></html>
