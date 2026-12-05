@@ -55,7 +55,8 @@ class ExportGeoDashboardTests(unittest.TestCase):
             self.assertEqual(payload["metrics"]["successful_responses"], 2)
             self.assertEqual(payload["metrics"]["brand_mentions"], 1)
             self.assertEqual(payload["metrics"]["candidate_claims"], 2)
-            self.assertEqual(payload["providers"][0]["response_count"], 2)
+            groq = next(item for item in payload["providers"] if item["provider"] == "groq")
+            self.assertEqual(groq["response_count"], 2)
             self.assertEqual(payload["vendor_visibility"][0]["visibility_rate"], 0.5)
 
 
