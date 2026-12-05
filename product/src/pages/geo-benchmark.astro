@@ -44,10 +44,10 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
       <section class="dashboard-panel">
         <div class="panel-heading panel-heading-compact"><h2>Benchmark coverage</h2></div>
         <div class="coverage-grid">
-          <div><span>Prompts</span><strong>{dashboard.prompt_count ?? "—"}</strong></div>
-          <div><span>Providers</span><strong>{dashboard.provider_count ?? "—"}</strong></div>
-          <div><span>Condition</span><strong>{modeLabel(dashboard.experiment_mode)}</strong></div>
-          <div><span>Updated</span><strong>{dashboard.updated_at ? new Date(dashboard.updated_at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "—"}</strong></div>
+          <div class="coverage-item coverage-item-count"><span>Prompts</span><strong>{dashboard.prompt_count ?? "—"}</strong></div>
+          <div class="coverage-item coverage-item-count"><span>Providers</span><strong>{dashboard.provider_count ?? "—"}</strong></div>
+          <div class="coverage-item coverage-item-detail"><span>Condition</span><strong>{modeLabel(dashboard.experiment_mode)}</strong></div>
+          <div class="coverage-item coverage-item-detail"><span>Updated</span><strong>{dashboard.updated_at ? new Date(dashboard.updated_at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "—"}</strong></div>
         </div>
         <p class="data-note">A benchmark run is one experimental snapshot. Compare baseline and search-assisted results only when both conditions have been collected with comparable prompts, providers and repetition settings.</p>
       </section>
