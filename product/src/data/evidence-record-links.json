@@ -1,0 +1,1000 @@
+{
+  "posthog": {
+    "event_analytics": [
+      {
+        "id": "ev-posthog-event-analytics-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L1",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "Product Analytics uses captured and custom events to analyze adoption, conversion and retention."
+      }
+    ],
+    "funnels": [
+      {
+        "id": "ev-posthog-funnels-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L2",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "Funnels are named as a standard insight for conversion analysis."
+      }
+    ],
+    "retention_analysis": [
+      {
+        "id": "ev-posthog-retention-analysis-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L3",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "Retention and stickiness are named as standard analysis types."
+      }
+    ],
+    "user_journeys": [
+      {
+        "id": "ev-posthog-user-journeys-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L4",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "Paths are named as an analysis type for product usage."
+      }
+    ],
+    "session_replay": [
+      {
+        "id": "ev-posthog-session-replay-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L5",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "insufficient",
+        "summary": "The page mentions opening related replays, without describing capture or playback."
+      },
+      {
+        "id": "ev-posthog-session-replay-workflow-002",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L11",
+        "sourceUrl": "https://posthog.com/docs/session-replay",
+        "sourceTitle": "Session Replay - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "Session Replay records and plays back user sessions, supports web and multiple mobile SDKs, provides an event timeline, and documents recording rules, masking and retention controls."
+      },
+      {
+        "id": "ev-posthog-session-replay-usage-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L21",
+        "sourceUrl": "https://posthog.com/session-replay",
+        "sourceTitle": "Session Replay – Record and watch user sessions | PostHog",
+        "relevance": "related",
+        "summary": "The Session Replay product page states that the first 5,000 recordings per month are free and additional recordings are metered."
+      }
+    ],
+    "ab_testing": [
+      {
+        "id": "ev-posthog-ab-testing-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L6",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "insufficient",
+        "summary": "The page mentions measuring experiment results, without describing experiment setup or testing."
+      },
+      {
+        "id": "ev-posthog-ab-testing-workflow-002",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L13",
+        "sourceUrl": "https://posthog.com/experiments",
+        "sourceTitle": "Experiments – Run tests and validate ideas with PostHog",
+        "relevance": "direct",
+        "summary": "Experiments support A/B, A/B/n, holdout, fake-door and redirect tests, with metrics, cohort/geography targeting, variants and Bayesian or frequentist analysis."
+      }
+    ],
+    "feature_flags": [
+      {
+        "id": "ev-posthog-feature-flags-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L7",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "insufficient",
+        "summary": "The page refers to flags seen by users, without describing flag creation or rollout."
+      },
+      {
+        "id": "ev-posthog-feature-flags-management-002",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L14",
+        "sourceUrl": "https://posthog.com/feature-flags",
+        "sourceTitle": "Feature Flags – Ship safely and control rollouts with PostHog",
+        "relevance": "direct",
+        "summary": "Feature Flags support boolean and multivariate variants, user/group/percentage targeting, phased rollout, kill switches, SDK/API evaluation and scheduled or immediate disabling."
+      },
+      {
+        "id": "ev-posthog-feature-flags-usage-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L22",
+        "sourceUrl": "https://posthog.com/feature-flags",
+        "sourceTitle": "Feature Flags – Ship safely and control rollouts with PostHog",
+        "relevance": "related",
+        "summary": "The Feature Flags product page states that the first 1,000,000 requests per month are free and subsequent requests are metered."
+      }
+    ],
+    "apis": [
+      {
+        "id": "ev-posthog-apis-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L8",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "The page describes API use to create/read insights and run analytics queries."
+      }
+    ],
+    "user_segmentation": [
+      {
+        "id": "ev-posthog-user-segmentation-properties-context-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L9",
+        "sourceUrl": "https://posthog.com/docs/product-analytics",
+        "sourceTitle": "Product analytics - Docs - PostHog",
+        "relevance": "insufficient",
+        "summary": "Product Analytics describes person and group properties as dimensions for breaking down insights, but does not establish reusable cohort creation, saving or sharing."
+      },
+      {
+        "id": "ev-posthog-user-segmentation-tools-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L10",
+        "sourceUrl": "https://posthog.com/blog/how-to-do-user-segmentation",
+        "sourceTitle": "What is user segmentation? - PostHog",
+        "relevance": "direct",
+        "summary": "PostHog is described as enabling exploration of segmented users with funnels, trends, paths and other analytics tools."
+      }
+    ],
+    "heatmaps": [
+      {
+        "id": "ev-posthog-heatmaps-workflow-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L12",
+        "sourceUrl": "https://posthog.com/heatmaps",
+        "sourceTitle": "Heatmaps - PostHog",
+        "relevance": "direct",
+        "summary": "Heatmaps, clickmaps and scrollmaps visualize clicks, mouse movement, scrolling, dead clicks and rage clicks; the page describes toolbar and in-product viewing plus capture prerequisites."
+      }
+    ],
+    "surveys_feedback": [
+      {
+        "id": "ev-posthog-surveys-workflow-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L15",
+        "sourceUrl": "https://posthog.com/surveys",
+        "sourceTitle": "Surveys – Collect product feedback with PostHog",
+        "relevance": "direct",
+        "summary": "Surveys support in-product no-code or API delivery, freeform, multiple-choice, NPS, rating and emoji questions, targeting, response collection and analysis."
+      },
+      {
+        "id": "ev-posthog-ai-feedback-surveys-beta-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L16",
+        "sourceUrl": "https://posthog.com/docs/ai-observability/collect-user-feedback",
+        "sourceTitle": "Collecting user feedback - Docs - PostHog",
+        "relevance": "related",
+        "summary": "AI trace feedback is a beta workflow integrated with Surveys; it supports thumbs-up/down and follow-up questions and links responses to AI traces."
+      },
+      {
+        "id": "ev-posthog-surveys-usage-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L23",
+        "sourceUrl": "https://posthog.com/surveys",
+        "sourceTitle": "Surveys – Collect product feedback with PostHog",
+        "relevance": "related",
+        "summary": "The Surveys product page states that the first 1,500 responses per month are free and additional responses are metered."
+      }
+    ],
+    "data_export": [
+      {
+        "id": "ev-posthog-data-export-destinations-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L17",
+        "sourceUrl": "https://posthog.com/docs/data-pipelines/destinations",
+        "sourceTitle": "Realtime analytics data exports - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "Data Pipelines exports PostHog events in real time to preconfigured destinations or custom HTTP webhooks, with event/property/SQL filtering, testing and monitoring."
+      }
+    ],
+    "data_warehouse_integration": [
+      {
+        "id": "ev-posthog-warehouse-sync-beta-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L18",
+        "sourceUrl": "https://posthog.com/warehouse",
+        "sourceTitle": "Warehouse – All your data, one warehouse",
+        "relevance": "related",
+        "summary": "PostHog Warehouse is a PostHog-hosted database that syncs connected sources such as Stripe, HubSpot and Postgres into Warehouse; the Warehouse product is in beta with access arranged by the PostHog team."
+      }
+    ],
+    "third_party_data_integration": [
+      {
+        "id": "ev-posthog-third-party-inbound-integrations-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L19",
+        "sourceUrl": "https://posthog.com/warehouse",
+        "sourceTitle": "Warehouse – All your data, one warehouse",
+        "relevance": "direct",
+        "summary": "PostHog Warehouse documentation names Stripe, HubSpot and Postgres among external sources synchronized into PostHog Warehouse."
+      },
+      {
+        "id": "ev-posthog-third-party-outbound-destinations-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/posthog.jsonl#L20",
+        "sourceUrl": "https://posthog.com/docs/data-pipelines/destinations",
+        "sourceTitle": "Realtime analytics data exports - Docs - PostHog",
+        "relevance": "direct",
+        "summary": "PostHog Data Pipelines sends event data outbound to dozens of preconfigured third-party destinations and can use a custom webhook for other HTTP endpoints."
+      }
+    ]
+  },
+  "amplitude": {
+    "event_analytics": [
+      {
+        "id": "ev-amplitude-event-analytics-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L1",
+        "sourceUrl": "https://www.amplitude.com/docs/analytics/product-analytics",
+        "sourceTitle": "Out-of-the-box Product Analytics | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Product Analytics views use events, metrics, filters and breakdown properties."
+      }
+    ],
+    "funnels": [
+      {
+        "id": "ev-amplitude-funnels-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L2",
+        "sourceUrl": "https://www.amplitude.com/docs/analytics/product-analytics",
+        "sourceTitle": "Out-of-the-box Product Analytics | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "The Onboarding view is a conversion funnel built from configured event steps."
+      }
+    ],
+    "retention_analysis": [
+      {
+        "id": "ev-amplitude-retention-analysis-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L3",
+        "sourceUrl": "https://www.amplitude.com/docs/analytics/product-analytics",
+        "sourceTitle": "Out-of-the-box Product Analytics | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "The Product Overview and Retention views report user retention behavior."
+      }
+    ],
+    "user_segmentation": [
+      {
+        "id": "ev-amplitude-user-segmentation-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L4",
+        "sourceUrl": "https://www.amplitude.com/docs/analytics/product-analytics",
+        "sourceTitle": "Out-of-the-box Product Analytics | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "The page describes shared segmentation controls and limits view editing to Growth or Enterprise Administrator/Manager roles."
+      }
+    ],
+    "user_journeys": [
+      {
+        "id": "ev-amplitude-user-journeys-path-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L5",
+        "sourceUrl": "https://amplitude.com/docs/analytics/charts/journeys/journeys-understand-visualizations",
+        "sourceTitle": "Understand and use the Journeys visualizations | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Journeys includes Pathfinder and Journey Map visualizations that expose event sequences, path popularity, drops and conversion paths; users can drill into branches and create cohorts from events, with cohort creation unavailable for paths containing dropped-off steps."
+      }
+    ],
+    "session_replay": [
+      {
+        "id": "ev-amplitude-session-replay-workflow-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L6",
+        "sourceUrl": "https://amplitude.com/docs/session-replay/overview",
+        "sourceTitle": "Understand Session Replay | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Session Replay records and plays back individual user sessions alongside an event timeline, with session matching, error/frustration analytics and links from charts and user lookup."
+      },
+      {
+        "id": "ev-amplitude-session-replay-retention-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L7",
+        "sourceUrl": "https://amplitude.com/docs/session-replay/replay-data-lifecycle",
+        "sourceTitle": "Manage replay retention and deletion | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Raw replay retention is 30 days by default when the plan includes Session Replay; additional retention can be purchased up to 12 months, with different included retention on native mobile/Flutter extra-volume paths."
+      },
+      {
+        "id": "ev-amplitude-session-replay-privacy-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L8",
+        "sourceUrl": "https://amplitude.com/docs/session-replay/manage-privacy-settings-for-session-replay",
+        "sourceTitle": "Manage privacy settings for Session Replay | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Session Replay provides configurable masking presets and CSS selector overrides for masking, unmasking or excluding content; HTML attribute values are not masked by those settings."
+      }
+    ],
+    "heatmaps": [
+      {
+        "id": "ev-amplitude-heatmaps-types-dependency-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L9",
+        "sourceUrl": "https://amplitude.com/docs/heatmaps/heatmaps-vs-session-replay",
+        "sourceTitle": "Heatmaps vs. Session Replay | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Heatmaps aggregates web-session clicks, element interaction and scroll depth into click, selector and scroll maps; it uses Session Replay web capture and SDK/plugin minimum versions, requires sufficient tracked data, and low replay sampling limits accuracy."
+      }
+    ],
+    "ab_testing": [
+      {
+        "id": "ev-amplitude-ab-testing-experiment-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L10",
+        "sourceUrl": "https://amplitude.com/docs/feature-experiment/experiment-quick-start",
+        "sourceTitle": "Experiment Quick Start | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude Experiment supports creating experiments with control/treatment variants, assigning rollout percentages, targeting audiences/pages, setting success and guardrail metrics, and starting experiments for analysis."
+      }
+    ],
+    "feature_flags": [
+      {
+        "id": "ev-amplitude-feature-flags-management-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L11",
+        "sourceUrl": "https://amplitude.com/docs/feature-experiment/data-model",
+        "sourceTitle": "Data model | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude Experiment projects contain flags, experiments and deployments; flags can serve variable experiences, target users by properties, evaluate locally or remotely, and support standard flagging and rollouts without user analysis."
+      },
+      {
+        "id": "ev-amplitude-feature-flags-cohort-dependency-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L12",
+        "sourceUrl": "https://amplitude.com/docs/feature-experiment/cohort-targeting",
+        "sourceTitle": "Cohort Targeting | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Cohort-based experiment targeting is documented with plan and cohort-size constraints; the article says cohort targeting availability varies by Growth/Enterprise plan and add-on."
+      }
+    ],
+    "in_app_guidance_onboarding": [
+      {
+        "id": "ev-amplitude-in-app-guides-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L13",
+        "sourceUrl": "https://amplitude.com/docs/guides-and-surveys/guide-overview",
+        "sourceTitle": "Overview | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Guides and Surveys documentation describes multi-step guides, walkthroughs, tooltips, checklists, banners, cards and mobile carousel experiences delivered in product."
+      },
+      {
+        "id": "ev-amplitude-in-app-guide-targeting-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L14",
+        "sourceUrl": "https://amplitude.com/docs/guides-and-surveys/setup-and-target",
+        "sourceTitle": "Setup and Targeting | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Guides can target user segments and cohorts, use percentage rollout and bucketing, trigger from events or UI interactions, and be scoped to pages or DOM elements."
+      }
+    ],
+    "surveys_feedback": [
+      {
+        "id": "ev-amplitude-surveys-analytics-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L15",
+        "sourceUrl": "https://amplitude.com/docs/guides-and-surveys/analyze-a-survey",
+        "sourceTitle": "Analyze a Survey | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude surveys provide aggregate insights and response-level analysis, including NPS breakdowns, filtering, individual responses, and CSV export of responses with selected user properties."
+      }
+    ],
+    "apis": [
+      {
+        "id": "ev-amplitude-analytics-api-read-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L16",
+        "sourceUrl": "https://amplitude.com/docs/apis/analytics/dashboard-rest",
+        "sourceTitle": "Dashboard REST API | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Dashboard REST API returns dashboard graph data in JSON and documents HTTP Basic authentication using project API key/secret, concurrency and rate/cost limits."
+      },
+      {
+        "id": "ev-amplitude-cohorts-api-write-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L17",
+        "sourceUrl": "https://amplitude.com/docs/apis/analytics/behavioral-cohorts",
+        "sourceTitle": "Behavioral Cohorts API | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Behavioral Cohorts API supports listing and exporting cohorts and creating, replacing, or incrementally updating cohort membership; the page documents add-on and plan limits."
+      }
+    ],
+    "data_export": [
+      {
+        "id": "ev-amplitude-export-api-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L18",
+        "sourceUrl": "https://amplitude.com/docs/apis/analytics/export",
+        "sourceTitle": "Export API | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Export API returns raw project event data as a ZIP archive of gzip files containing JSON events, with documented authentication, export delay and size/rate limits."
+      },
+      {
+        "id": "ev-amplitude-snowflake-outbound-export-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L19",
+        "sourceUrl": "https://amplitude.com/docs/data/destination-catalog/snowflake",
+        "sourceTitle": "Snowflake | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude Data supports recurring and historical export of Amplitude event data and merged IDs to a customer Snowflake account; Enterprise Express forwarding is available for raw events."
+      }
+    ],
+    "data_warehouse_integration": [
+      {
+        "id": "ev-amplitude-snowflake-integration-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L20",
+        "sourceUrl": "https://amplitude.com/docs/data/source-catalog/snowflake",
+        "sourceTitle": "Snowflake Data Import | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude can ingest event, user, group and metric data from Snowflake using full, timestamp, append-only CDC or mirror sync strategies, with scheduled syncs from every five minutes to monthly."
+      },
+      {
+        "id": "ev-amplitude-snowflake-destination-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L21",
+        "sourceUrl": "https://amplitude.com/docs/data/destination-catalog/snowflake",
+        "sourceTitle": "Snowflake | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude supports recurring and historical exports from Amplitude to Snowflake, including event data, merged IDs and (where enabled) transformation/custom-event definitions."
+      }
+    ],
+    "third_party_data_integration": [
+      {
+        "id": "ev-amplitude-segment-inbound-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L22",
+        "sourceUrl": "https://amplitude.com/docs/data/source-catalog/segment",
+        "sourceTitle": "Segment | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude documents a Segment integration that sends data from Segment sources into Amplitude through Segment’s Amplitude destination; Segment supplies the external collection/routing platform."
+      },
+      {
+        "id": "ev-amplitude-destination-catalog-outbound-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/amplitude.jsonl#L23",
+        "sourceUrl": "https://amplitude.com/docs/data/destination-catalog",
+        "sourceTitle": "Destination catalog | Amplitude Docs",
+        "relevance": "direct",
+        "summary": "Amplitude Data documents a destination catalog for forwarding Amplitude data to external systems; the captured catalog enumerates destination options and setup-specific dependencies."
+      }
+    ]
+  },
+  "mixpanel": {
+    "event_analytics": [
+      {
+        "id": "ev-mixpanel-event-analytics-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L1",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The plan comparison lists Insights and custom event analysis across Free, Growth and Enterprise."
+      }
+    ],
+    "funnels": [
+      {
+        "id": "ev-mixpanel-funnels-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L2",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The matrix lists funnels across plans and the Free plan card includes Funnels & retention analysis."
+      }
+    ],
+    "retention_analysis": [
+      {
+        "id": "ev-mixpanel-retention-analysis-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L3",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The matrix describes retention analysis and lists it on Free, Growth and Enterprise."
+      }
+    ],
+    "user_segmentation": [
+      {
+        "id": "ev-mixpanel-user-segmentation-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L4",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "insufficient",
+        "summary": "The page lists custom events and separately identifies Group Analytics as a paid add-on."
+      },
+      {
+        "id": "ev-mixpanel-cohort-plan-availability-002",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L14",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "Pricing lists behavioral cohorts as available on Growth and Enterprise; Free users can create cohorts but cannot save them."
+      }
+    ],
+    "user_journeys": [
+      {
+        "id": "ev-mixpanel-user-journeys-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L5",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The Flows row describes identifying top user paths."
+      }
+    ],
+    "session_replay": [
+      {
+        "id": "ev-mixpanel-session-replay-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L6",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "insufficient",
+        "summary": "The page lists Session Replay and retention periods of 30 days for Free/Growth and 7–360 days for Enterprise."
+      },
+      {
+        "id": "ev-mixpanel-session-replay-workflow-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L15",
+        "sourceUrl": "https://mixpanel.com/platform/session-replay/",
+        "sourceTitle": "Session Replay and Heatmaps for Web and Mobile Apps | Mixpanel",
+        "relevance": "direct",
+        "summary": "Session Replay records website or app use, including clicks, scrolling and points where users get stuck; users can filter replays by events, properties or cohorts and open sessions from analytics charts."
+      },
+      {
+        "id": "ev-mixpanel-session-replay-platforms-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L16",
+        "sourceUrl": "https://mixpanel.com/platform/session-replay/",
+        "sourceTitle": "Session Replay and Heatmaps for Web and Mobile Apps | Mixpanel",
+        "relevance": "direct",
+        "summary": "The page says Session Replay is available for websites, native iOS and Android, React Native and Electron apps, and mentions CDPs including Segment and mParticle."
+      },
+      {
+        "id": "ev-mixpanel-session-replay-privacy-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L17",
+        "sourceUrl": "https://mixpanel.com/platform/session-replay/",
+        "sourceTitle": "Session Replay and Heatmaps for Web and Mobile Apps | Mixpanel",
+        "relevance": "direct",
+        "summary": "The page says Session Replay and Heatmaps mask screen content, text, images, video and user inputs by default."
+      },
+      {
+        "id": "ev-mixpanel-session-replay-retention-addon-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L18",
+        "sourceUrl": "https://mixpanel.com/platform/session-replay/",
+        "sourceTitle": "Session Replay and Heatmaps for Web and Mobile Apps | Mixpanel",
+        "relevance": "direct",
+        "summary": "Replay retention is 30 days by default; Enterprise customers can use the Session Replay add-on to set retention from 7 to 360 days."
+      }
+    ],
+    "heatmaps": [
+      {
+        "id": "ev-mixpanel-heatmaps-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L7",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "insufficient",
+        "summary": "The page lists heatmaps and clickmaps across Free, Growth and Enterprise."
+      },
+      {
+        "id": "ev-mixpanel-heatmaps-web-visualization-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L19",
+        "sourceUrl": "https://mixpanel.com/platform/session-replay/",
+        "sourceTitle": "Session Replay and Heatmaps for Web and Mobile Apps | Mixpanel",
+        "relevance": "direct",
+        "summary": "The page describes heatmaps as visualizing hot spots, dead zones and missed opportunities on web pages, and presents them alongside session replay for investigating behavior."
+      },
+      {
+        "id": "ev-mixpanel-heatmaps-usage-inclusion-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L20",
+        "sourceUrl": "https://mixpanel.com/platform/session-replay/",
+        "sourceTitle": "Session Replay and Heatmaps for Web and Mobile Apps | Mixpanel",
+        "relevance": "direct",
+        "summary": "The page says Heatmaps are included at no extra cost and do not count toward MTUs or billable events."
+      }
+    ],
+    "ab_testing": [
+      {
+        "id": "ev-mixpanel-ab-testing-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L8",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The page lists multi-variant experiments and monthly experiment-user limits by plan."
+      }
+    ],
+    "feature_flags": [
+      {
+        "id": "ev-mixpanel-feature-flags-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L9",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "insufficient",
+        "summary": "The page lists feature flags and plan-specific active-flag limits."
+      },
+      {
+        "id": "ev-mixpanel-feature-flag-cohort-targeting-boundary-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L21",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The Feature Flags section lists cohort targeting for all three plans; group cohort targeting is unavailable on Free and included with purchase of Group Analytics on Growth and Enterprise."
+      }
+    ],
+    "apis": [
+      {
+        "id": "ev-mixpanel-apis-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L10",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The matrix distinguishes ingestion/export API access from Growth/Enterprise Query API access."
+      }
+    ],
+    "data_export": [
+      {
+        "id": "ev-mixpanel-data-export-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L11",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "The matrix lists API export and a paid Data Pipelines add-on for event/profile export."
+      }
+    ],
+    "data_warehouse_integration": [
+      {
+        "id": "ev-mixpanel-data-warehouse-integration-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L12",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "direct",
+        "summary": "Warehouse connectors and outbound Data Pipelines are separately listed with paid-plan/add-on conditions."
+      }
+    ],
+    "third_party_data_integration": [
+      {
+        "id": "ev-mixpanel-third-party-data-integration-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L13",
+        "sourceUrl": "https://mixpanel.com/pricing/",
+        "sourceTitle": "Mixpanel Pricing: Find Your Plan & Get Started | Mixpanel",
+        "relevance": "insufficient",
+        "summary": "The page broadly lists CDP, DevOps and ETL integrations without naming connectors."
+      },
+      {
+        "id": "ev-mixpanel-partner-directory-process-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L26",
+        "sourceUrl": "https://mixpanel.com/partners/integrations",
+        "sourceTitle": "Mixpanel Tech Partner Directory",
+        "relevance": "related",
+        "summary": "The page describes third parties creating an integration, publishing setup documentation, and applying to be listed in Mixpanel’s Integration Partner directory; it does not specify connector behavior."
+      },
+      {
+        "id": "ev-mixpanel-userguiding-data-flow-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L27",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/userguiding",
+        "sourceTitle": "UserGuiding | Mixpanel Tech Partner Directory",
+        "relevance": "direct",
+        "summary": "UserGuiding describes sending onboarding interaction data to Mixpanel, including Guide, Hotspot, Checklist and Resource Center usage and survey responses."
+      },
+      {
+        "id": "ev-mixpanel-product-fruits-data-flow-context-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L28",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/product-fruits",
+        "sourceTitle": "Product Fruits | Mixpanel Tech Partner Directory",
+        "relevance": "related",
+        "summary": "The directory labels Product Fruits as an Events into Mixpanel integration and provides a link to integration instructions; the captured page does not establish the event fields or detailed flow."
+      },
+      {
+        "id": "ev-mixpanel-sprig-data-flow-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L29",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/sprig",
+        "sourceTitle": "Sprig | Mixpanel Tech Partner Directory",
+        "relevance": "direct",
+        "summary": "The Sprig page says survey responses collected in Sprig flow into Mixpanel for combined analysis with product analytics."
+      },
+      {
+        "id": "ev-mixpanel-survicate-data-flow-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L30",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/survicate",
+        "sourceTitle": "Survicate | Mixpanel Tech Partner Directory",
+        "relevance": "direct",
+        "summary": "Survicate says its integration sends NPS, CSAT and custom survey responses into Mixpanel as events and user properties."
+      }
+    ],
+    "in_app_guidance_onboarding": [
+      {
+        "id": "ev-mixpanel-userguiding-onboarding-partner-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L22",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/userguiding",
+        "sourceTitle": "UserGuiding | Mixpanel Tech Partner Directory",
+        "relevance": "related",
+        "summary": "The partner page describes UserGuiding as an onboarding platform with interactive walkthroughs and says its guide, checklist and resource-center interactions can be sent to and analyzed in Mixpanel."
+      },
+      {
+        "id": "ev-mixpanel-product-fruits-onboarding-partner-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L23",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/product-fruits",
+        "sourceTitle": "Product Fruits | Mixpanel Tech Partner Directory",
+        "relevance": "related",
+        "summary": "The Partner Directory lists Product Fruits under Onboarding / Walkthrough and Events into Mixpanel; its page heading describes product tours, tooltips, feedback and in-app announcements, but the extracted page does not detail the data exchange."
+      }
+    ],
+    "surveys_feedback": [
+      {
+        "id": "ev-mixpanel-sprig-survey-partner-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L24",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/sprig",
+        "sourceTitle": "Sprig | Mixpanel Tech Partner Directory",
+        "relevance": "related",
+        "summary": "The page identifies Sprig as an enterprise survey platform and says responses collected in Sprig flow into Mixpanel through the integration."
+      },
+      {
+        "id": "ev-mixpanel-survicate-survey-partner-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/mixpanel.jsonl#L25",
+        "sourceUrl": "https://mixpanel.com/partners/integrations/partner/survicate",
+        "sourceTitle": "Survicate | Mixpanel Tech Partner Directory",
+        "relevance": "related",
+        "summary": "The page identifies Survicate as a feedback platform for email, web, in-product and mobile surveys and says survey responses can be sent to Mixpanel as events and user properties."
+      }
+    ]
+  },
+  "pendo": {
+    "event_analytics": [
+      {
+        "id": "ev-pendo-event-analytics-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L1",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo describes product data types, custom Track Events and product reports."
+      },
+      {
+        "id": "ev-pendo-event-analytics-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L13",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo Free captures user-behavior events and includes page/feature/event usage and visitor/account reports."
+      }
+    ],
+    "funnels": [
+      {
+        "id": "ev-pendo-funnels-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L2",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/360031863292-Funnels",
+        "sourceTitle": "Funnels – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Funnels measure movement through defined app steps and identify drop-offs."
+      },
+      {
+        "id": "ev-pendo-funnels-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L14",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo Free includes retention, path and funnel reports."
+      }
+    ],
+    "retention_analysis": [
+      {
+        "id": "ev-pendo-retention-analysis-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L3",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "The analytics section describes retention reports for accounts and visitors."
+      },
+      {
+        "id": "ev-pendo-retention-analysis-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L15",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo Free includes retention reports."
+      }
+    ],
+    "user_segmentation": [
+      {
+        "id": "ev-pendo-user-segmentation-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L4",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Segments group visitors/accounts by metadata and product usage for analytics filtering and guide targeting."
+      },
+      {
+        "id": "ev-pendo-user-segmentation-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L16",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo Free includes Segments, but after exceeding 500 MAUs users cannot create new segments until upgrading."
+      }
+    ],
+    "user_journeys": [
+      {
+        "id": "ev-pendo-user-journeys-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L5",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Analytics paths, funnels, workflows and journeys evaluate completion and drop-off."
+      },
+      {
+        "id": "ev-pendo-user-journeys-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L17",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo Free includes path reports, supporting analytical user path exploration."
+      }
+    ],
+    "session_replay": [
+      {
+        "id": "ev-pendo-session-replay-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L6",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20415707164059-Overview-of-Session-Replay",
+        "sourceTitle": "Overview of Session Replay – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Replay captures web interactions after admin activation, supports segmentation/privacy controls, has platform exclusions and retention limits."
+      },
+      {
+        "id": "ev-pendo-session-replay-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L18",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Session Replay is not included with Pendo Free and is listed among features unlocked by upgrading."
+      }
+    ],
+    "in_app_guidance_onboarding": [
+      {
+        "id": "ev-pendo-in-app-guidance-onboarding-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L7",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/40690798780827-Understand-the-Guides-product-and-plan-differences",
+        "sourceTitle": "Understand the Guides product and plan differences – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Guides provides targeted messages, walkthroughs, tooltips and announcements, with Guides/Guides Pro differences."
+      },
+      {
+        "id": "ev-pendo-in-app-guidance-onboarding-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L19",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Guides are included in Pendo Free, while creation of new guides stops after exceeding 500 MAUs."
+      }
+    ],
+    "surveys_feedback": [
+      {
+        "id": "ev-pendo-surveys-feedback-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L8",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo describes NPS surveys and a Sentiment add-on with PMF/CSAT tools."
+      },
+      {
+        "id": "ev-pendo-surveys-feedback-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L20",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo Free includes branded NPS surveys; creation of new NPS surveys stops after exceeding 500 MAUs."
+      }
+    ],
+    "apis": [
+      {
+        "id": "ev-pendo-apis-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L9",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Track Events use an API; Pendo also describes custom integrations using APIs and webhooks."
+      },
+      {
+        "id": "ev-pendo-apis-addon-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L22",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/46795976791323-Overview-of-Pendo-integrations",
+        "sourceTitle": "Overview of Pendo integrations – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo identifies Data Sync and API as paid add-ons; custom API/webhook integrations are priced separately."
+      }
+    ],
+    "data_export": [
+      {
+        "id": "ev-pendo-data-export-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L10",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Data Sync sends event data in bulk to cloud storage for downstream use."
+      },
+      {
+        "id": "ev-pendo-data-export-addon-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L23",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/46795976791323-Overview-of-Pendo-integrations",
+        "sourceTitle": "Overview of Pendo integrations – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo identifies Data Sync and API as paid add-ons; custom API/webhook integrations are priced separately."
+      }
+    ],
+    "data_warehouse_integration": [
+      {
+        "id": "ev-pendo-data-warehouse-integration-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L11",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/20826000368411-Take-a-tour-of-Pendo",
+        "sourceTitle": "Take a tour of Pendo – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo describes sending data to a warehouse/BI tool through Data Sync."
+      },
+      {
+        "id": "ev-pendo-data-warehouse-integration-addon-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L24",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/46795976791323-Overview-of-Pendo-integrations",
+        "sourceTitle": "Overview of Pendo integrations – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo identifies Data Sync and API as paid add-ons; custom API/webhook integrations are priced separately."
+      },
+      {
+        "id": "ev-pendo-data-warehouse-destination-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L33",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/46795976791323-Overview-of-Pendo-integrations",
+        "sourceTitle": "Overview of Pendo integrations – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo explicitly identifies data destination integrations as outbound integrations and gives sending Pendo data to a data warehouse as an example."
+      }
+    ],
+    "third_party_data_integration": [
+      {
+        "id": "ev-pendo-third-party-data-integration-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L12",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/46795976791323-Overview-of-Pendo-integrations",
+        "sourceTitle": "Overview of Pendo integrations – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo documents integrations with other tools and custom integration approaches."
+      },
+      {
+        "id": "ev-pendo-third-party-data-integration-free-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L21",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/6069107464091-Pendo-Free",
+        "sourceTitle": "Pendo Free – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Third-party integrations are not included in Pendo Free and require upgrading."
+      }
+    ],
+    "heatmaps": [
+      {
+        "id": "ev-pendo-heatmaps-feature-engagement-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L25",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/360031950372-Feature-heatmap",
+        "sourceTitle": "Feature heatmap – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "The Visual Design Studio heatmap overlays tagged and suggested UI Features with a blue-to-red gradient based on relative Feature click engagement over the last 30 days. It provides feature-level metrics such as clicks, percentiles and unique visitors, and is only available within Visual Design Studio."
+      },
+      {
+        "id": "ev-pendo-heatmaps-mobile-limit-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L26",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/360031950372-Feature-heatmap",
+        "sourceTitle": "Feature heatmap – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "The Feature heatmap functionality is not available for mobile customers."
+      }
+    ],
+    "ab_testing": [
+      {
+        "id": "ev-pendo-ab-testing-guide-experiments-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L27",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/37754430083611-A-B-testing-with-guides",
+        "sourceTitle": "A/B testing with guides – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "Pendo supports controlled A/B experiments comparing two guide experiences (including guide versus no guide) against a shared conversion goal, with audience segments, traffic distribution, duration, optional rollout and statistical confidence reporting."
+      },
+      {
+        "id": "ev-pendo-ab-testing-guides-pro-restriction-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L28",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/40690798780827-Understand-the-Guides-product-and-plan-differences",
+        "sourceTitle": "Understand the Guides product and plan differences – Pendo Help Center",
+        "relevance": "direct",
+        "summary": "The Guides plan comparison lists Guide A/B experiments as not included with Guides and included with Guides Pro; it directs users to contact their account representative to request a Guides Pro upgrade."
+      }
+    ],
+    "feature_flags": [
+      {
+        "id": "ev-pendo-feature-flags-tagging-context-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L29",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/27370731453083-View-and-manage-tagged-Features",
+        "sourceTitle": "View and manage tagged Features – Pendo Help Center",
+        "relevance": "insufficient",
+        "summary": "The article describes tagging UI elements with HTML/CSS rules and analyzing Feature clicks and visitor engagement. It does not describe creating, targeting, rolling out or disabling feature flags."
+      },
+      {
+        "id": "ev-pendo-optimizely-feature-flag-dependency-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L30",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/360043325411-Optimizely-Full-Stack-Use-Pendo-Segments-in-Feature-Flags-and-Experimentation",
+        "sourceTitle": "Optimizely Full Stack: Use Pendo Segments in Feature Flags and Experimentation – Pendo Help Center",
+        "relevance": "related",
+        "summary": "The guide describes using Pendo Segments and Visitor Reports as audience inputs for Optimizely Full Stack experiments and feature flags; the winning variation is rolled out as an Optimizely feature flag."
+      },
+      {
+        "id": "ev-pendo-novus-flag-rollout-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L31",
+        "sourceUrl": "https://www.pendo.io/pendo-blog/introducing-novus/",
+        "sourceTitle": "Introducing Novus: The product agent  | Pendo.io",
+        "relevance": "direct",
+        "summary": "Pendo describes Novus setting up a product launch that includes a feature flag with compound rollout segments (internal team, active users, then a percentage sample), with a human reviewing and approving the plan."
+      },
+      {
+        "id": "ev-pendo-mcp-flag-tools-context-001",
+        "url": "https://github.com/gagadanalyst/geo-to-product-journey-analytics/blob/main/docs/research/evidence_records/pendo.jsonl#L32",
+        "sourceUrl": "https://support.pendo.io/hc/en-us/articles/42476316360731-Pendo-MCP-tools-for-AI-agents",
+        "sourceTitle": "Pendo MCP tools for AI agents – Pendo Help Center",
+        "relevance": "ambiguous",
+        "summary": "Pendo MCP documentation says segments backing a feature flag must be managed through feature-flag tools, but the captured tool inventory does not describe those tools or their flag operations."
+      }
+    ]
+  }
+}
