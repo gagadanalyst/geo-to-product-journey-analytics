@@ -1,0 +1,60 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import "../styles/dashboard.css";
+import dashboard from "../../public/data/geo-dashboard.json";
+const ready = dashboard.status === "ready";
+const metrics = dashboard.metrics || {};
+const formatNumber = (value) => new Intl.NumberFormat("en-CA", { maximumFractionDigits: 1 }).format(value ?? 0);
+const formatRate = (value) => value == null ? "—" : `${(value * 100).toFixed(1)}%`;
+const modeLabel = (mode) => mode === "search_assisted" ? "Search-assisted" : mode === "baseline_no_search" ? "Baseline (no search)" : mode;
+---
+<SiteLayout title="GEO Benchmark | ProductBench" description="Explore AI-generated product visibility across providers, prompts and benchmark conditions.">
+  <main id="main" class="dashboard-page">
+    <header class="dashboard-heading">
+      <div><p class="eyebrow">Experiment analytics</p><h1>GEO benchmark</h1><p class="hero-copy">Explore how AI models describe product analytics platforms, and compare results across benchmark conditions.</p></div>
+      <div class="dashboard-meta"><span class="data-status {ready ? 'is-ready' : 'is-pending'}">{ready ? "Published snapshot" : "Awaiting benchmark data"}</span>{ready && <small>Run #{dashboard.run_id} · {modeLabel(dashboard.experiment_mode)}</small>}</div>
+    </header>
+    {#if ready}
+      <section class="metric-grid" aria-label="Benchmark summary">
+        <article class="metric-card"><span>Responses</span><strong>{formatNumber(metrics.responses)}</strong><small>{formatNumber(metrics.successful_responses)} successful</small></article>
+        <article class="metric-card"><span>Brand mentions</span><strong>{formatNumber(metrics.brand_mentions)}</strong><small>Across four assessed platforms</small></article>
+        <article class="metric-card"><span>Candidate claims</span><strong>{formatNumber(metrics.candidate_claims)}</strong><small>Keyword co-occurrence extraction</small></article>
+        <article class="metric-card"><span>Search sources</span><strong>{formatNumber(metrics.search_sources)}</strong><small>Retrieved source records</small></article>
+      </section>
+      <section class="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Experiment design</p><h2>Benchmark coverage</h2></div></div>
+        <div class="coverage-grid">
+          <div><span>Prompts</span><strong>{dashboard.prompt_count ?? "—"}</strong></div>
+          <div><span>Providers</span><strong>{dashboard.provider_count ?? "—"}</strong></div>
+          <div><span>Condition</span><strong>{modeLabel(dashboard.experiment_mode)}</strong></div>
+          <div><span>Updated</span><strong>{dashboard.updated_at ? new Date(dashboard.updated_at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "—"}</strong></div>
+        </div>
+        <p class="data-note">A benchmark run is one experimental snapshot. Compare baseline and search-assisted results only when both conditions have been collected with comparable prompts, providers and repetition settings.</p>
+      </section>
+      {#if dashboard.providers?.length}
+        <section class="dashboard-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Execution quality</p><h2>Provider performance</h2></div></div>
+          <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Provider</th><th>Condition</th><th>Responses</th><th>Successful</th><th>Avg. latency</th></tr></thead><tbody>
+            {dashboard.providers.map((item) => <tr><th>{item.provider}</th><td>{modeLabel(item.experiment_mode)}</td><td>{formatNumber(item.response_count)}</td><td>{formatNumber(item.successful_responses)}</td><td>{item.avg_latency_seconds == null ? "—" : `${item.avg_latency_seconds.toFixed(2)} s`}</td></tr>)}
+          </tbody></table></div>
+        </section>
+      {/if}
+      {#if dashboard.vendor_visibility?.length}
+        <section class="dashboard-panel">
+          <div class="panel-heading"><div><p class="eyebrow">AI visibility</p><h2>Brand visibility by condition</h2><p>Share of successful responses mentioning each platform at least once.</p></div></div>
+          <div class="bar-list">
+            {dashboard.vendor_visibility.map((item) => <div class="bar-row"><div class="bar-label"><strong>{item.vendor_name}</strong><span>{formatRate(item.visibility_rate)} · {formatNumber(item.responses_mentioning_vendor)} / {formatNumber(item.successful_response_count)}</span></div><div class="bar-track"><span style={`width:${Math.max(0, Math.min(100, (item.visibility_rate || 0) * 100))}%`}></span></div><small>{modeLabel(item.experiment_mode)}</small></div>)}
+          </div>
+        </section>
+      {/if}
+      <p class="method-note">Interpretation limits: brand mentions measure presence, not recommendation quality. Candidate claims are keyword co-occurrence heuristics, not semantic fact-checks. Retrieved URLs are not independently validated evidence.</p>
+    {:else}
+      <section class="empty-dashboard">
+        <span class="empty-icon" aria-hidden="true">↗</span><h2>No published benchmark snapshot yet</h2>
+        <p>Run the GEO benchmark workflow. After successful processing, GitHub Actions publishes an aggregated JSON snapshot for this page.</p>
+        <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/actions/workflows/geo-prompt-benchmark.yml" target="_blank" rel="noreferrer">Open benchmark workflow ↗</a>
+      </section>
+    {/if}
+    <p class="dashboard-footnote">Data is aggregated from processed benchmark responses. <a href={import.meta.env.BASE_URL + "methodology/"}>Read the product comparison methodology</a>.</p>
+  </main>
+</SiteLayout>
