@@ -64,7 +64,7 @@ class GeoDuckDBTests(unittest.TestCase):
     def test_persistence_views_denominator_and_idempotency(self):
         records = [
             {"cycle_id": "c", "repetition": 1, "prompt_id": "P003", "prompt_category": "feature_knowledge", "provider": "groq", "model": "m", "experiment_mode": "baseline_no_search", "brand_cues": "named", "status": "success", "response_text": "PostHog session replay is Full."},
-            {"cycle_id": "c", "repetition": 1, "prompt_id": "P003", "prompt_category": "feature_knowledge", "provider": "groq", "model": "m", "experiment_mode": "baseline_no_search", "brand_cues": "named", "status": "success", "response_text": "No brand mentioned here."},
+            {"cycle_id": "c", "repetition": 2, "prompt_id": "P003", "prompt_category": "feature_knowledge", "provider": "groq", "model": "m", "experiment_mode": "baseline_no_search", "brand_cues": "named", "status": "success", "response_text": "No brand mentioned here."},
         ]
         truth = {("posthog", "session_replay"): {"status": "Full", "assessment_date": "2026-12-04", "evidence_record_ids": [], "source_urls": []}}
         with tempfile.TemporaryDirectory() as tmp:
