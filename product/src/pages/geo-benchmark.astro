@@ -53,7 +53,7 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
       </section>
       <section class="dashboard-panel">
         <div class="panel-heading panel-heading-compact"><h2>Experimental conditions and sample</h2></div>
-        <p>The dashboard includes both one-repetition runs: baseline without external search and search-assisted with shared Tavily results. Each condition contains 11 prompts × 3 providers (33 successful responses). Historical search-assisted visibility was backfilled from its archived raw responses because that original workflow predated dashboard export.</p>
+        <p class="benchmark-explainer">The dashboard includes both one-repetition runs: baseline without external search and search-assisted with shared Tavily results. Each condition contains 11 prompts × 3 providers (33 successful responses). Historical search-assisted visibility was backfilled from its archived raw responses because that original workflow predated dashboard export.</p>
         <p class="data-note">Tavily retrieved five results per prompt; the same prompt-level result set was shared across providers. The 165 response-level assignments represent repeated uses of shared prompt-level results, not 165 unique sources. Retrieved URLs and snippets were not independently validated as evidence for model claims.</p>
       </section>
       <section class="dashboard-panel">
@@ -96,8 +96,8 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
         <p class="data-note">Descriptive results from one repetition only; small prompt counts and provider variation mean these differences are exploratory, not causal or statistically conclusive.</p>
       </section>}
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">Capability-level comparison</p><h2>GEO signals beside ProductBench assessments</h2><p>Selected examples place the published capability assessment beside status labels detected in model-response candidate lines.</p></div></div>
-        <p>ProductBench assessments are the researched feature classifications shown in the comparison. GEO signals are separate: the processor flags response lines when vendor and capability keywords occur together, then detects an explicit status word on that line. The examples below show candidate-line counts and detected labels for four capabilities; they are not manually verified model claims.</p>
+        <div class="panel-heading"><div><h2>GEO signals beside ProductBench assessments</h2><p>Selected examples place the published capability assessment beside status labels detected in model-response candidate lines.</p></div></div>
+        <p class="benchmark-explainer">ProductBench assessments are the researched feature classifications shown in the comparison. GEO signals are separate: the processor flags response lines when vendor and capability keywords occur together, then detects an explicit status word on that line. The examples below show candidate-line counts and detected labels for four capabilities; they are not manually verified model claims.</p>
         <div class="table-scroll">
           <table class="dashboard-table">
             <thead><tr><th>Platform · capability</th><th>ProductBench assessment</th><th>Baseline GEO signals</th><th>Search-assisted GEO signals</th></tr></thead>
@@ -129,7 +129,7 @@ const vendorLabel = (vendor) => getVendorVisibility("search_assisted", vendor)?.
       </section>}
       {dashboard.runs?.some((item) => item.vendor_visibility?.length > 0) && <section class="dashboard-panel">
         <div class="panel-heading panel-heading-compact"><h2>What the sample shows</h2></div>
-        <p>In these one-repetition samples, {vendorLabel("posthog")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "posthog")?.visibility_rate)} of baseline responses and {formatRate(getVendorVisibility("search_assisted", "posthog")?.visibility_rate)} of search-assisted responses. {vendorLabel("pendo")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "pendo")?.visibility_rate)} and {formatRate(getVendorVisibility("search_assisted", "pendo")?.visibility_rate)}, respectively. {vendorLabel("amplitude")} and {vendorLabel("mixpanel")} appeared in all successful responses in both conditions.</p>
+        <p class="benchmark-explainer">In these one-repetition samples, {vendorLabel("posthog")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "posthog")?.visibility_rate)} of baseline responses and {formatRate(getVendorVisibility("search_assisted", "posthog")?.visibility_rate)} of search-assisted responses. {vendorLabel("pendo")} appeared in {formatRate(getVendorVisibility("baseline_no_search", "pendo")?.visibility_rate)} and {formatRate(getVendorVisibility("search_assisted", "pendo")?.visibility_rate)}, respectively. {vendorLabel("amplitude")} and {vendorLabel("mixpanel")} appeared in all successful responses in both conditions.</p>
         <p class="data-note">These are descriptive differences in a small sample, not evidence that search causes greater visibility or that a platform was recommended. Visibility records whether a name appeared at least once; it does not measure prominence, sentiment, recommendation quality or user choice.</p>
       </section>}
       {dashboard.runs?.length > 0 && <section class="dashboard-panel">
