@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gagadanalyst.github.io/geo-to-product-journey-analytics/sitemap-index.xml
