@@ -22,7 +22,8 @@ These are descriptive prompt-sample observations, not statistical or causal evid
 ## How it fits together
 
 ```mermaid
-flowchart LR
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EAF8FD","primaryTextColor":"#28343E","primaryBorderColor":"#21B6E8","lineColor":"#21B6E8","secondaryColor":"#E9EEF3","tertiaryColor":"#FFFFFF","fontFamily":"Arial, sans-serif"}}}%%
+flowchart TB
     subgraph Product["ProductBench website"]
         Site["Astro comparison experience"]
         GA["GA4 events"]
