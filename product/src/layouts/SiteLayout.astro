@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-const { title = "Product analytics platform comparison", description = "Compare four product analytics platforms against the capabilities that matter to your team." } = Astro.props;
+const { title = "Independent product analytics research", description = "Compare product analytics platforms using transparent, evidence-led research." } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,18 +12,19 @@ const { title = "Product analytics platform comparison", description = "Compare 
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to comparison</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href={import.meta.env.BASE_URL}>Signal / Product analytics</a>
       <nav aria-label="Main navigation">
-        <a href="#compare">Compare</a>
-        <a href="#methodology">Methodology</a>
+        <a href={import.meta.env.BASE_URL}>Home</a>
+        <a href={import.meta.env.BASE_URL + "compare/"}>Compare</a>
+        <a href={import.meta.env.BASE_URL + "methodology/"}>Methodology</a>
       </nav>
     </header>
     <slot />
     <footer class="site-footer">
       <span>Independent research · No sponsored rankings</span>
-      <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics">Project and methodology</a>
+      <a href={import.meta.env.BASE_URL + "methodology/"}>Methodology</a>
     </footer>
   </body>
 </html>
