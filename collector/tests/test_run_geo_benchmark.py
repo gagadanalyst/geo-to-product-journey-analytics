@@ -140,6 +140,21 @@ class ProviderRetryTests(unittest.TestCase):
 
     @patch("collector.src.run_geo_benchmark.time.sleep")
     @patch("collector.src.run_geo_benchmark.urlopen")
+    def test_retries_transient_network_error(self, mock_urlopen, mock_sleep):
+        from urllib.error import URLError
+        from collector.src.run_geo_benchmark import post_json
+        response = unittest.mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"ok": true}'
+        mock_urlopen.side_effect = [URLError("temporary connection failure"), response]
+        metadata = {}
+        result = post_json("cloudflare", "https://example.test", {}, {}, metadata)
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(metadata["retry_count"], 1)
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once_with(1)
+
+    @patch("collector.src.run_geo_benchmark.time.sleep")
+    @patch("collector.src.run_geo_benchmark.urlopen")
     def test_stops_after_max_retries(self, mock_urlopen, mock_sleep):
         from collector.src.run_geo_benchmark import MAX_RETRIES, ProviderAPIError, post_json
         mock_urlopen.side_effect = self._http_error(503)
