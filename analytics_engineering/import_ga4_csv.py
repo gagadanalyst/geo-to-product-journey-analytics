@@ -28,7 +28,7 @@ def read_report(path, dimension, expected_property):
  prop=metadata[0] if metadata else ""
  if prop.casefold()!=expected_property.casefold():
   raise ValueError(path.name+": expected GA4 property "+repr(expected_property)+", found "+repr(prop)+"; do not publish another property's traffic")
- match=re.fullmatch(r"(\\d{8})-(\\d{8})",metadata[2] if len(metadata)>2 else "")
+ match=re.fullmatch(r"(\d{8})-(\d{8})",metadata[2] if len(metadata)>2 else "")
  if not match: raise ValueError(path.name+": invalid GA4 reporting period")
  period={"start_date":datetime.strptime(match.group(1),"%Y%m%d").date().isoformat(),"end_date":datetime.strptime(match.group(2),"%Y%m%d").date().isoformat()}
 
@@ -84,6 +84,6 @@ def build_snapshot(input_dir, expected_property="ProductBench", extracted_at=Non
 
 def main():
  p=argparse.ArgumentParser(description=__doc__); p.add_argument("--input-dir",type=Path,default=ROOT/"data/ga4"); p.add_argument("--output",type=Path,default=ROOT/"product/src/data/ga4-dashboard.json"); p.add_argument("--expected-property",default="ProductBench"); a=p.parse_args()
- payload=build_snapshot(a.input_dir,a.expected_property); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(payload,indent=2)+"\\n",encoding="utf-8")
+ payload=build_snapshot(a.input_dir,a.expected_property); a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(payload,indent=2)+"\n",encoding="utf-8")
  print(json.dumps({"output":str(a.output),"property":payload["property"],"date_range":payload["date_range"],"daily_rows":len(payload["daily"]),"channel_rows":len(payload["channels"])},indent=2)); return 0
 if __name__=="__main__": raise SystemExit(main())
