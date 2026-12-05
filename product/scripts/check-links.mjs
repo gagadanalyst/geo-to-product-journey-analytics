@@ -55,7 +55,6 @@ let externalCount = 0;
 
 for (const htmlFile of htmlFiles) {
   const html = await readFile(htmlFile, "utf8");
-  const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => decodeEntities(match[1])));
   const relative = path.relative(dist, htmlFile).split(path.sep).join("/");
   const pagePath = relative.endsWith("index.html") ? relative.slice(0, -"index.html".length) : relative;
   const pageUrl = siteBase + pagePath;
@@ -65,7 +64,7 @@ for (const htmlFile of htmlFiles) {
     const tagStart = html.lastIndexOf("<", match.index);
     const tagEnd = html.indexOf(">", match.index);
     const tag = tagStart >= 0 && tagEnd >= 0 ? html.slice(tagStart, tagEnd + 1) : "";
-    if (/^<link\\b/i.test(tag) && /rel=["'][^"']*(?:preconnect|dns-prefetch)/i.test(tag)) continue;
+    if (/^<link\b/i.test(tag) && /rel=["'][^"']*(?:preconnect|dns-prefetch)/i.test(tag)) continue;
     const raw = decodeEntities(match[1].trim());
     if (!raw || /^(?:mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
     let url;
