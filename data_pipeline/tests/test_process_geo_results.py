@@ -63,7 +63,7 @@ class GeoExtractionTests(unittest.TestCase):
 class GeoDuckDBTests(unittest.TestCase):
     def test_persistence_views_denominator_and_idempotency(self):
         records = [
-            {"cycle_id": "c", "repetition": 1, "prompt_id": "P003", "prompt_category": "feature_knowledge", "provider": "groq", "model": "m", "experiment_mode": "baseline_no_search", "brand_cues": "named", "status": "success", "response_text": "PostHog session replay is Full."},
+            {"cycle_id": "c", "repetition": 1, "prompt_id": "P003", "prompt_category": "feature_knowledge", "provider": "groq", "model": "m", "experiment_mode": "baseline_no_search", "brand_cues": "named", "status": "success", "response_text": "PostHog session replay is Full.", "search_results": [{"title": "Docs", "url": "https://posthog.com/docs", "content": "Snippet", "score": 0.9, "published_date": "2026-12-01"}]},
             {"cycle_id": "c", "repetition": 2, "prompt_id": "P003", "prompt_category": "feature_knowledge", "provider": "groq", "model": "m", "experiment_mode": "baseline_no_search", "brand_cues": "named", "status": "success", "response_text": "No brand mentioned here."},
         ]
         truth = {("posthog", "session_replay"): {"status": "Full", "assessment_date": "2026-12-04", "evidence_record_ids": [], "source_urls": []}}
@@ -75,6 +75,7 @@ class GeoDuckDBTests(unittest.TestCase):
             con = duckdb.connect(str(db), read_only=True)
             try:
                 self.assertEqual(con.execute("SELECT COUNT(*) FROM run_responses").fetchone()[0], 2)
+                self.assertEqual(con.execute("SELECT COUNT(*) FROM search_sources").fetchone()[0], 1)
                 rate = con.execute("SELECT visibility_rate FROM v_brand_visibility WHERE vendor_id='posthog'").fetchone()[0]
                 self.assertEqual(rate, 0.5)
                 zero_rate = con.execute("SELECT visibility_rate FROM v_brand_visibility WHERE vendor_id='pendo'").fetchone()[0]
