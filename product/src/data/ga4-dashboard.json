@@ -1,15 +1,19 @@
 {
   "schema_version": 1,
-  "status": "not_configured",
-  "updated_at": null,
-  "date_range": null,
+  "status": "ready",
+  "source": "GA4 Exploration CSV export",
+  "property": "ProductBench",
+  "updated_at": "2026-12-05T15:27:50.945634+00:00",
+  "date_range": {
+    "start_date": "2026-11-07",
+    "end_date": "2026-12-04"
+  },
   "metrics": {
     "total_users": 0,
     "sessions": 0,
     "page_views": 0,
     "engaged_sessions": 0,
-    "engagement_rate": null,
-    "average_session_duration": null
+    "engagement_rate": 0.0
   },
   "daily": [],
   "channels": [],
