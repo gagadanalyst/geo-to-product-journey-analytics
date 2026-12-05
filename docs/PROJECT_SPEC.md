@@ -29,7 +29,7 @@ Implemented events include:
 
 Event parameters are limited to useful interaction context such as capability ID, platform ID, resource type, selection action and source page. Free-form search text is not sent.
 
-GA4 data is exported manually from a saved Free-form Exploration and validated by `analytics_engineering/import_ga4_csv.py`. BigQuery export is deferred. The current published snapshot covers 7 November–4 December 2026 and reports zero users, sessions, page views and engaged sessions.
+GA4 data is exported manually from a saved Free-form Exploration and validated by `analytics_engineering/import_ga4_csv.py`. The current published snapshot covers 7 November–4 December 2026 and reports zero users, sessions, page views and engaged sessions.
 
 ## 4. GEO experiment
 
@@ -86,4 +86,4 @@ Raw responses, search snippets, GA4 source exports and credentials are not publi
 
 ## 8. Deferred scope
 
-BigQuery, dbt transformations, a custom backend, authentication, user accounts, live browser-to-database connections, scheduled GA4 API ingestion and causal GEO-to-traffic analysis are outside the current MVP.
+dbt transformations, a custom backend, authentication, user accounts, live browser-to-database connections, scheduled GA4 API ingestion and causal GEO-to-traffic analysis are outside the current MVP.
