@@ -48,7 +48,8 @@ const rightCounts = countStatuses("right");
 const statusClass = (status) => "status status-" + (status || "Unknown").toLowerCase();
 
 export function getStaticPaths() {
-  return Object.keys(pairs).map((slug) => ({ params: { slug }, props: {} }));
+  const slugs = ["posthog-vs-amplitude", "mixpanel-vs-amplitude", "posthog-vs-mixpanel"];
+  return slugs.map((slug) => ({ params: { slug }, props: {} }));
 }
 ---
 <SiteLayout title={pair.title} description={pair.description}>
