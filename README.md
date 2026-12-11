@@ -52,6 +52,12 @@ flowchart TB
 
 GEO prompt observations and GA4 visitor behaviour remain separate evidence streams. The project does not infer that AI mentions caused website visits or conversions.
 
+## AI use and research integrity
+
+AI tools supported parts of this portfolio project's planning, implementation, documentation and analysis. ChatGPT was used for collaborative planning and review, and Codex CLI assisted with scoped development tasks. The project author reviewed proposed changes, ran the available checks and remains responsible for the final implementation and conclusions.
+
+AI models were also the subjects of the GEO experiment, not sources of verified product facts. The benchmark collected responses from Groq (GPT-OSS 120B), Cloudflare Workers AI (Llama 3.3 70B) and Cohere (Command R7B), with Tavily search context in the search-assisted condition. These generated responses are experimental observations; they are not endorsements, verified vendor documentation or ground truth. Product capability assessments are maintained separately using linked vendor evidence. Automated candidate-claim extraction is heuristic, and its limitations are documented in the [GEO findings](docs/GEO_FINDINGS.md).
+
 ## Technology
 
 Astro · JavaScript · GitHub Pages · GA4 · Python · JSONL · DuckDB · Tavily · Groq · Cloudflare Workers AI · Cohere
