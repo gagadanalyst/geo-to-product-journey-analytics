@@ -102,7 +102,6 @@ const statusClass = (status) => "status status-" + (status || "Unknown").toLower
     <p class="comparison-page-footnote">ProductBench is independent research. No vendor pays for placement or influences assessment outcomes. <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">Browse research records ↗</a></p>
   </main>
 </SiteLayout>
----
 export function getStaticPaths() {
   return Object.keys(pairs).map((slug) => ({ params: { slug }, props: {} }));
 }
