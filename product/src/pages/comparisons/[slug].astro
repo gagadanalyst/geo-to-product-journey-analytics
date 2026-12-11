@@ -46,6 +46,10 @@ const countStatuses = (key) => rows.reduce((counts, row) => { const status = row
 const leftCounts = countStatuses("left");
 const rightCounts = countStatuses("right");
 const statusClass = (status) => "status status-" + (status || "Unknown").toLowerCase();
+
+export function getStaticPaths() {
+  return Object.keys(pairs).map((slug) => ({ params: { slug }, props: {} }));
+}
 ---
 <SiteLayout title={pair.title} description={pair.description}>
   <main id="main" class="head-to-head-page">
@@ -102,6 +106,3 @@ const statusClass = (status) => "status status-" + (status || "Unknown").toLower
     <p class="comparison-page-footnote">ProductBench is independent research. No vendor pays for placement or influences assessment outcomes. <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">Browse research records ↗</a></p>
   </main>
 </SiteLayout>
-export function getStaticPaths() {
-  return Object.keys(pairs).map((slug) => ({ params: { slug }, props: {} }));
-}
