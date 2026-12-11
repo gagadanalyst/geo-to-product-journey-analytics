@@ -65,3 +65,8 @@
   .vendor-assessment { padding: 12px 10px; }
   .assessment-heading { align-items: flex-start; flex-direction: column; }
 }
+
+.head-to-head-directory { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 8px 0 18px; padding: 11px 13px; border: 1px solid #dce5df; border-radius: 8px; background: rgba(255,254,250,.72); }
+.head-to-head-directory > span { color: #68747b; font-size: 11px; font-weight: 750; }
+.head-to-head-directory a { color: #a65342; font-size: 12px; font-weight: 700; text-decoration: none; }
+.head-to-head-directory a:hover { text-decoration: underline; }
