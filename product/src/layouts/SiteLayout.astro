@@ -2,6 +2,7 @@
 import "../styles/global.css";
 const { title = "ProductBench — Product Analytics Platform Comparison", description = "Benchmark product analytics platforms by capability. Compare independent assessments and inspect the evidence behind them." } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 const debugMode = import.meta.env.DEV;
 ---
@@ -16,6 +17,29 @@ const debugMode = import.meta.env.DEV;
     <meta property="og:site_name" content="ProductBench" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "ProductBench",
+          "url": new URL(baseUrl, Astro.site).href,
+          "description": "Independent, evidence-led comparison of product analytics platforms."
+        },
+        {
+          "@type": "WebPage",
+          "name": title,
+          "description": description,
+          "url": canonicalUrl,
+          "isPartOf": { "@type": "WebSite", "name": "ProductBench", "url": new URL(baseUrl, Astro.site).href }
+        }
+      ]
+    })} />
     <link rel="icon" type="image/svg+xml" href={baseUrl + "favicon.svg"} />
     <link rel="sitemap" type="application/xml" href={baseUrl + "sitemap-index.xml"} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
