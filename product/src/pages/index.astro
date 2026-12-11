@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { categories, vendors, vendorMeta, getAssessment, getVendorCounts } from "../data/vendors.js";
 import capabilityDocLinks from "../data/capability-doc-links.json";
+import "../styles/comparison-pages.css";
 const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const totalCapabilities = categories.reduce((total, category) => total + category.capabilities.length, 0);
 const totalAssessments = vendors.length * totalCapabilities;
@@ -25,6 +26,13 @@ const researchDateLabel = researchDate || "Date not established";
         </div>
       </div>
     </section>
+
+    <nav class="head-to-head-directory" aria-label="Popular platform comparisons">
+      <span>Head-to-head comparisons</span>
+      <a href={baseUrl + "comparisons/posthog-vs-amplitude/"}>PostHog vs Amplitude</a>
+      <a href={baseUrl + "comparisons/mixpanel-vs-amplitude/"}>Mixpanel vs Amplitude</a>
+      <a href={baseUrl + "comparisons/posthog-vs-mixpanel/"}>PostHog vs Mixpanel</a>
+    </nav>
 
     <div class="guide-reopen-row">
       <button type="button" class="guide-toggle-button" id="guide-toggle" aria-controls="usage-guide" aria-expanded="true">Hide guide</button>
