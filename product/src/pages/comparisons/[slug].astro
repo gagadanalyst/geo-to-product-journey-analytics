@@ -1,0 +1,108 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { categories, getAssessment, vendorMeta } from "../../data/vendors.js";
+import capabilityDocLinks from "../../data/capability-doc-links.json";
+import "../../styles/comparison-pages.css";
+
+const pairs = {
+  "posthog-vs-amplitude": {
+    left: "posthog",
+    right: "amplitude",
+    title: "PostHog vs Amplitude: Product Analytics Comparison",
+    description: "Compare PostHog and Amplitude across 15 product analytics capabilities, including segmentation, in-app guidance and warehouse integration. Evidence-led assessments with source links.",
+    intro: "PostHog and Amplitude both cover core product analytics, but the current evidence differs on a small number of capabilities beyond event analysis. This comparison highlights where the published assessments diverge and where both platforms have documented support.",
+    takeaway: "The clearest assessment differences are user segmentation, in-app guidance and data warehouse integration. In this research snapshot, Amplitude is assessed Full on all three while PostHog is Partial or Unknown. Unknown means the reviewed evidence did not establish support; it is not a finding that the product lacks the feature."
+  },
+  "mixpanel-vs-amplitude": {
+    left: "mixpanel",
+    right: "amplitude",
+    title: "Mixpanel vs Amplitude: Product Analytics Comparison",
+    description: "Compare Mixpanel and Amplitude across 15 product analytics capabilities, including feature flags, in-app guidance and surveys. Review independent assessments and vendor evidence.",
+    intro: "Mixpanel and Amplitude both provide broad product analytics, with several overlapping analysis capabilities. The most notable differences in this assessment set concern feature flags and native engagement workflows rather than the basic analytics categories.",
+    takeaway: "The current evidence distinguishes the platforms on feature flags, in-app guidance and surveys. Amplitude is assessed Full in those areas; Mixpanel is Unknown because the captured sources do not establish the complete native workflows. Partner integrations are not treated as native Mixpanel functionality."
+  },
+  "posthog-vs-mixpanel": {
+    left: "posthog",
+    right: "mixpanel",
+    title: "PostHog vs Mixpanel: Product Analytics Comparison",
+    description: "Compare PostHog and Mixpanel across 15 product analytics capabilities, including segmentation, feature flags, surveys and warehouse integration. Explore evidence behind each assessment.",
+    intro: "PostHog and Mixpanel both cover core product analytics and offer additional capabilities around behavioural analysis and experimentation. Their assessment differences are concentrated in a few areas where product boundaries or operational details matter.",
+    takeaway: "The clearest differences concern user segmentation, feature flags, surveys and warehouse integration. PostHog is assessed Full for feature flags and surveys, while Mixpanel is Full for user segmentation and warehouse integration. Several other apparent gaps remain Unknown rather than confirmed unavailable."
+  }
+};
+const pair = pairs[Astro.params.slug];
+const leftMeta = vendorMeta[pair.left];
+const rightMeta = vendorMeta[pair.right];
+const latestDate = categories.flatMap((category) => category.capabilities.map(([id]) => [getAssessment(pair.left, id)?.assessment_date, getAssessment(pair.right, id)?.assessment_date])).flat().filter(Boolean).sort().at(-1);
+const rows = categories.flatMap((category) => category.capabilities.map(([id, name, definition, why]) => ({
+  category, id, name, definition, why,
+  left: getAssessment(pair.left, id),
+  right: getAssessment(pair.right, id),
+  leftDocs: capabilityDocLinks[pair.left]?.[id]?.url,
+  rightDocs: capabilityDocLinks[pair.right]?.[id]?.url
+})));
+const differences = rows.filter((row) => row.left?.status !== row.right?.status);
+const countStatuses = (key) => rows.reduce((counts, row) => { const status = row[key]?.status || "Unknown"; counts[status] = (counts[status] || 0) + 1; return counts; }, {});
+const leftCounts = countStatuses("left");
+const rightCounts = countStatuses("right");
+const statusClass = (status) => "status status-" + (status || "Unknown").toLowerCase();
+---
+<SiteLayout title={pair.title} description={pair.description}>
+  <main id="main" class="head-to-head-page">
+    <header class="comparison-hero">
+      <p class="eyebrow">Independent product research · Head-to-head</p>
+      <h1>{leftMeta.name} vs {rightMeta.name}</h1>
+      <p class="hero-copy">{pair.intro}</p>
+      <div class="comparison-vendors">
+        <a href={leftMeta.url} target="_blank" rel="noreferrer">{leftMeta.name} <span aria-hidden="true">↗</span></a>
+        <span class="versus">vs</span>
+        <a href={rightMeta.url} target="_blank" rel="noreferrer">{rightMeta.name} <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="comparison-reviewed">Research last reviewed <strong>{latestDate}</strong> · {rows.length} capabilities · {rows.length * 2} assessments</p>
+    </header>
+
+    <section class="comparison-insight" aria-labelledby="key-differences">
+      <div><p class="eyebrow">What stands out</p><h2 id="key-differences">Where the assessments differ</h2></div>
+      <p>{pair.takeaway}</p>
+      <p class="difference-count"><strong>{differences.length}</strong> of {rows.length} capabilities have different status classifications in this snapshot.</p>
+      <ul class="difference-list">
+        {differences.map((row) => <li><a href={"#" + row.id}>{row.name}</a><span><b class={statusClass(row.left?.status)}>{row.left?.status || "Unknown"}</b><span aria-hidden="true"> → </span><b class={statusClass(row.right?.status)}>{row.right?.status || "Unknown"}</b></span></li>)}
+      </ul>
+    </section>
+
+    <section class="comparison-overview" aria-label="Assessment status totals">
+      <article><h2>{leftMeta.name}</h2><p class="status-total">{Object.entries(leftCounts).map(([status, count]) => <span><b class={statusClass(status)}>{status}</b> {count}</span>)}</p></article>
+      <article><h2>{rightMeta.name}</h2><p class="status-total">{Object.entries(rightCounts).map(([status, count]) => <span><b class={statusClass(status)}>{status}</b> {count}</span>)}</p></article>
+    </section>
+
+    <section class="head-to-head-table-section" aria-labelledby="capability-detail-title">
+      <div class="section-heading"><div><p class="eyebrow">Capability by capability</p><h2 id="capability-detail-title">Compare the evidence</h2></div><a href={import.meta.env.BASE_URL}>Open all four platforms ↗</a></div>
+      <p class="comparison-caveat">Full means documented support within the assessed scope. Partial indicates meaningful limitations or dependencies. None requires evidence of unavailability. Unknown means the available evidence is insufficient, ambiguous or conflicting—not that the capability is absent.</p>
+      {categories.map((category) => <section class="capability-group" aria-labelledby={"group-" + category.id}>
+        <div class="capability-group-heading"><h3 id={"group-" + category.id}>{category.name}</h3><span>{category.level}</span><p>{category.description}</p></div>
+        {rows.filter((row) => row.category.id === category.id).map((row) => <article class="capability-comparison" id={row.id}>
+          <div class="capability-title"><h4>{row.name}</h4><p>{row.definition} {row.why}</p></div>
+          {[["left", leftMeta, row.leftDocs], ["right", rightMeta, row.rightDocs]].map(([side, meta, docs]) => <div class="vendor-assessment">
+            <div class="assessment-heading"><strong>{meta.name}</strong><b class={statusClass(row[side]?.status)}>{row[side]?.status || "Unknown"}</b></div>
+            <p>{row[side]?.explanation || "The available assessment record does not provide an explanation."}</p>
+            {row[side]?.vendor_plan_and_availability && <p class="plan-note"><strong>Plan / availability:</strong> {row[side].vendor_plan_and_availability}</p>}
+            {row[side]?.directional_assessments && <p class="direction-note"><strong>Data direction:</strong> Inbound {row[side].directional_assessments.inbound?.status || "Not stated"} · Outbound {row[side].directional_assessments.outbound?.status || "Not stated"}</p>}
+            <div class="source-links">{(row[side]?.source_urls || []).map((url) => <a href={url} target="_blank" rel="noreferrer" data-analytics-event="evidence_link_clicked" data-platform-id={side === "left" ? pair.left : pair.right} data-capability-id={row.id}>Source ↗</a>)}{docs && <a href={docs} target="_blank" rel="noreferrer">Product docs ↗</a>}</div>
+          </div>)}
+        </article>)}
+      </section>)}
+    </section>
+
+    <section class="comparison-method-note">
+      <h2>How to use this comparison</h2>
+      <p>These classifications summarise the evidence captured for ProductBench; they are not product trials, quality scores or a recommendation for every team. Plan limits, add-ons, product boundaries and implementation requirements can change. Follow the source links and confirm important details with each vendor before making a purchasing decision.</p>
+      <p>There is no weighted score or automatic winner. The right platform depends on your event model, analytics workflow, engagement needs, data architecture, team skills and budget.</p>
+      <div class="comparison-page-links"><a href={import.meta.env.BASE_URL}>Compare all four platforms →</a><a href={import.meta.env.BASE_URL + "methodology/"}>Read the research methodology →</a></div>
+    </section>
+    <p class="comparison-page-footnote">ProductBench is independent research. No vendor pays for placement or influences assessment outcomes. <a href="https://github.com/gagadanalyst/geo-to-product-journey-analytics/tree/main/docs/research" target="_blank" rel="noreferrer">Browse research records ↗</a></p>
+  </main>
+</SiteLayout>
+---
+export function getStaticPaths() {
+  return Object.keys(pairs).map((slug) => ({ params: { slug }, props: {} }));
+}
