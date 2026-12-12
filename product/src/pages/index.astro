@@ -171,8 +171,8 @@ const researchDateLabel = researchDate || "Date not established";
                         {docLink && <a class="capability-doc-link" href={docLink.url} target="_blank" rel="noreferrer" data-analytics-event="evidence_link_clicked" data-platform-id={vendor.vendor_id} data-capability-id={id}>
                           Vendor docs ↗
                         </a>}
-                        {assessment && <details class="assessment-details" data-analytics-event="assessment_detail_opened" data-platform-id={vendor.vendor_id} data-capability-id={id}>
-                          <summary>Assessment details</summary>
+                        {assessment && <details class="assessment-details">
+                          <summary data-analytics-event="assessment_detail_opened" data-platform-id={vendor.vendor_id} data-capability-id={id}>Assessment details</summary>
                           <div class="assessment-detail-content">
                             {assessment.explanation && <p>{assessment.explanation}</p>}
                             {assessment.vendor_plan_and_availability && <p><strong>Plan and availability:</strong> {assessment.vendor_plan_and_availability}</p>}
