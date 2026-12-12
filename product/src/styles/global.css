@@ -288,3 +288,51 @@ tbody tr[data-capability-row]:hover > * { background: #e3f0f3; }
   .methodology-page .methodology-block > h2 { font-size: 19px; }
   .methodology-page .methodology-block h3 { font-size: 16px; }
 }
+
+
+/* Comparison matrix navigation and on-demand evidence */
+.comparison-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 10px; padding: 10px 12px; border: 1px solid #e1e7df; border-radius: 8px; background: rgba(255,254,250,.72); }
+.difference-filter { display: inline-flex; align-items: center; gap: 8px; color: #42545e; font-size: 12px; font-weight: 700; cursor: pointer; }
+.difference-filter input { width: 15px; height: 15px; margin: 0; accent-color: #b85f49; }
+.group-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.category-row th { padding: 0 !important; text-align: left !important; }
+.category-toggle { display: flex; width: 100%; align-items: center; gap: 14px; padding: 13px 16px; border: 0; background: linear-gradient(100deg, #dceaf0 0%, #eff5f5 58%, #f8f5ed 100%); color: #203b4d; text-align: left; cursor: pointer; }
+.category-toggle:hover { background: linear-gradient(100deg, #d2e5ec 0%, #e8f1f0 58%, #f5f0e6 100%); }
+.category-toggle:focus-visible { position: relative; z-index: 2; outline: 3px solid #a85d49; outline-offset: -3px; }
+.category-toggle-copy { flex: 1 1 auto; min-width: 0; }
+.category-toggle-title { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; color: #203b4d; font-size: 14px; font-weight: 800; }
+.category-toggle-title small { color: #617b87; font-size: 11px; font-weight: 650; }
+.category-toggle .category-description { margin: 4px 0 0; color: #607781; font-size: 11px; font-weight: 450; }
+.category-capability-count { flex: 0 0 auto; color: #607783; font-size: 11px; font-weight: 650; white-space: nowrap; }
+.category-toggle-chevron { flex: 0 0 auto; color: #a06b5b; font-size: 20px; transition: transform .15s ease; }
+.category-toggle[aria-expanded="true"] .category-toggle-chevron { transform: rotate(180deg); }
+.assessment-details { margin-top: 7px; text-align: left; }
+.assessment-details > summary { width: fit-content; color: #8d6658; cursor: pointer; font-size: 10px; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+.assessment-detail-content { min-width: 190px; max-width: 310px; margin: 7px auto 0; padding: 10px; border: 1px solid #e4e8e1; border-radius: 6px; background: #fbfaf6; color: #66727a; text-align: left; font-size: 11px; line-height: 1.5; }
+.assessment-detail-content p { margin: 0 0 7px; }
+.assessment-detail-content p:last-child { margin-bottom: 0; }
+.assessment-detail-content strong { color: #42545e; }
+.directional-notes { padding: 7px 0; border-top: 1px solid #e6e7df; border-bottom: 1px solid #e6e7df; }
+.assessment-source-links { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 8px; }
+.assessment-source-links a { color: #9b5c49; font-size: 10px; font-weight: 700; text-underline-offset: 2px; }
+#comparison-table thead .capability-column { position: sticky; left: 0; z-index: 3; }
+#comparison-table tbody .capability-name { position: sticky; left: 0; z-index: 1; background: #fffefa; box-shadow: 2px 0 4px rgba(38,63,80,.06); }
+#comparison-table tbody tr[data-capability-row]:nth-child(even) .capability-name { background: #eff5f5; }
+#comparison-table tbody tr[data-capability-row]:hover .capability-name { background: #e3f0f3; }
+@media (max-width: 760px) {
+  .comparison-controls { align-items: flex-start; flex-direction: column; }
+  .group-actions { margin-left: 23px; }
+  .category-toggle { gap: 8px; padding: 12px 10px; }
+  .category-capability-count { font-size: 10px; }
+  .category-toggle .category-description { max-width: 34ch; }
+  .assessment-detail-content { min-width: 160px; }
+}
+
+.matrix-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.matrix-filter { display: inline-flex; align-items: center; gap: 7px; color: #5d6b72; font-size: 11px; font-weight: 700; }
+.matrix-filter select { min-height: 32px; padding: 5px 25px 5px 8px; border: 1px solid #dedbd4; border-radius: 6px; background: #fffefa; color: #344652; font: inherit; font-weight: 550; }
+@media (max-width: 760px) {
+  .matrix-filters { align-items: flex-start; flex-direction: column; }
+  .matrix-filter { width: 100%; justify-content: space-between; }
+  .matrix-filter select { min-width: 140px; }
+}
