@@ -102,6 +102,12 @@ const debugMode = import.meta.env.DEV;
               if (target.matches("#capability-search") && target.value.trim()) {
                 trackProductBenchEvent("comparison_search", { search_active: true });
               }
+              if (target.matches("#differences-only")) {
+                trackProductBenchEvent("comparison_filter_used", {
+                  filter_action: "differences_only",
+                  enabled: target.checked
+                });
+              }
               if (target.matches('input[name="capability"]')) {
                 trackProductBenchEvent("comparison_filter_used", {
                   capability_id: target.value,
@@ -124,7 +130,7 @@ const debugMode = import.meta.env.DEV;
             }
             document.addEventListener("click", function (event) {
               const target = event.target;
-              const trackedLink = target.closest("a[data-analytics-event]");
+              const trackedLink = target.closest("[data-analytics-event]");
               if (trackedLink) {
                 const eventName = trackedLink.dataset.analyticsEvent;
                 const parameters = {};
@@ -132,6 +138,17 @@ const debugMode = import.meta.env.DEV;
                   parameters.platform_id = trackedLink.dataset.platformId;
                   parameters.capability_id = trackedLink.dataset.capabilityId;
                   parameters.resource_type = "vendor_documentation";
+                }
+                if (eventName === "assessment_detail_opened") {
+                  parameters.platform_id = trackedLink.dataset.platformId;
+                  parameters.capability_id = trackedLink.dataset.capabilityId;
+                }
+                if (eventName === "capability_group_toggled") {
+                  parameters.category_id = trackedLink.dataset.categoryToggle;
+                  parameters.expanded = trackedLink.getAttribute("aria-expanded") === "true";
+                }
+                if (eventName === "capability_groups_expanded" || eventName === "capability_groups_collapsed") {
+                  parameters.action = eventName === "capability_groups_expanded" ? "expand_all" : "collapse_all";
                 }
                 trackProductBenchEvent(eventName, parameters);
               }
