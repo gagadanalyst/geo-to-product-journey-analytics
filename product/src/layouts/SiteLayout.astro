@@ -108,6 +108,12 @@ const debugMode = import.meta.env.DEV;
                   enabled: target.checked
                 });
               }
+              if (target.matches("#capability-level-filter, #status-filter")) {
+                trackProductBenchEvent("comparison_filter_used", {
+                  filter_action: target.id,
+                  filter_value: target.value
+                });
+              }
               if (target.matches('input[name="capability"]')) {
                 trackProductBenchEvent("comparison_filter_used", {
                   capability_id: target.value,
