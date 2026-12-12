@@ -107,8 +107,8 @@ const researchDateLabel = researchDate || "Date not established";
         <div class="comparison-controls" aria-label="Comparison display controls">
           <label class="difference-filter"><input type="checkbox" id="differences-only" /> <span>Show differences only</span></label>
           <div class="group-actions">
-            <button type="button" class="text-button" id="expand-groups">Expand all groups</button>
-            <button type="button" class="text-button" id="collapse-groups">Collapse all groups</button>
+            <button type="button" class="text-button" id="expand-groups" data-analytics-event="capability_groups_expanded">Expand all groups</button>
+            <button type="button" class="text-button" id="collapse-groups" data-analytics-event="capability_groups_collapsed">Collapse all groups</button>
           </div>
         </div>
         <p class="comparison-footnote">No weighted score or automatic winner. The right fit depends on your team's requirements. <a href={baseUrl + "methodology/"}>Read the methodology</a>.</p>
