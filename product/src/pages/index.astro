@@ -104,6 +104,13 @@ const researchDateLabel = researchDate || "Date not established";
           </div>
           <p class="research-date">Assessment date: <time datetime={researchDate}>{researchDateLabel}</time></p>
         </div>
+        <div class="comparison-controls" aria-label="Comparison display controls">
+          <label class="difference-filter"><input type="checkbox" id="differences-only" /> <span>Show differences only</span></label>
+          <div class="group-actions">
+            <button type="button" class="text-button" id="expand-groups">Expand all groups</button>
+            <button type="button" class="text-button" id="collapse-groups">Collapse all groups</button>
+          </div>
+        </div>
         <p class="comparison-footnote">No weighted score or automatic winner. The right fit depends on your team's requirements. <a href={baseUrl + "methodology/"}>Read the methodology</a>.</p>
         <div class="table-scroll" tabindex="0" aria-label="Scrollable platform comparison table">
           <table id="comparison-table" aria-label="Product analytics platform capability comparison">
@@ -117,13 +124,20 @@ const researchDateLabel = researchDate || "Date not established";
                 </th>
               ))}
             </tr></thead>
-            {categories.map((category) => (
-              <tbody data-category-body={category.id}>
+            {categories.map((category, categoryIndex) => (
+              <tbody data-category-body={category.id} data-category-open={categoryIndex === 0 ? "true" : "false"}>
                 <tr class="category-row"><th colspan="5" scope="colgroup">
-                  <span>{category.name}</span><small>{category.level}</small><span class="category-description">{category.description}</span>
+                  <button type="button" class="category-toggle" data-category-toggle={category.id} data-analytics-event="capability_group_toggled" aria-expanded={categoryIndex === 0}>
+                    <span class="category-toggle-copy">
+                      <span class="category-toggle-title">{category.name}<small>{category.level}</small></span>
+                      <span class="category-description">{category.description}</span>
+                    </span>
+                    <span class="category-capability-count">{category.capabilities.length} capabilities</span>
+                    <span class="category-toggle-chevron" aria-hidden="true">⌄</span>
+                  </button>
                 </th></tr>
                 {category.capabilities.map(([id, name, definition, why]) => (
-                  <tr data-capability-row={id} data-search-text={[name, definition, why].join(" ").toLowerCase()}>
+                  <tr data-capability-row={id} data-search-text={[name, definition, why].join(" ").toLowerCase()} hidden={categoryIndex !== 0}>
                     <th scope="row" class="capability-name">
                       <span>{name}</span>
                       <details class="capability-help">
@@ -137,8 +151,23 @@ const researchDateLabel = researchDate || "Date not established";
                       return <td class="assessment-cell">
                         <span class={"status status-" + status.toLowerCase()}>{status}</span>
                         {docLink && <a class="capability-doc-link" href={docLink.url} target="_blank" rel="noreferrer" data-analytics-event="evidence_link_clicked" data-platform-id={vendor.vendor_id} data-capability-id={id}>
-                          View docs ↗
+                          Vendor docs ↗
                         </a>}
+                        {assessment && <details class="assessment-details" data-analytics-event="assessment_detail_opened" data-platform-id={vendor.vendor_id} data-capability-id={id}>
+                          <summary>Assessment details</summary>
+                          <div class="assessment-detail-content">
+                            {assessment.explanation && <p>{assessment.explanation}</p>}
+                            {assessment.vendor_plan_and_availability && <p><strong>Plan and availability:</strong> {assessment.vendor_plan_and_availability}</p>}
+                            {assessment.product_delivery_boundary && <p><strong>Product boundary:</strong> {assessment.product_delivery_boundary}</p>}
+                            {assessment.directional_assessments && <div class="directional-notes">
+                              {Object.entries(assessment.directional_assessments).map(([direction, detail]) => <p><strong>{direction === "inbound" ? "Inbound" : "Outbound"}:</strong> {detail.status}{detail.note ? " — " + detail.note : ""}</p>)}
+                            </div>}
+                            {assessment.unresolved_questions?.length > 0 && <p><strong>Still to verify:</strong> {assessment.unresolved_questions.join(" ")}</p>}
+                            {assessment.source_urls?.length > 0 && <div class="assessment-source-links">
+                              {assessment.source_urls.map((url, index) => <a href={url} target="_blank" rel="noreferrer">Source {index + 1} ↗</a>)}
+                            </div>}
+                          </div>
+                        </details>}
                       </td>;
                     })}
                   </tr>
@@ -158,6 +187,7 @@ const researchDateLabel = researchDate || "Date not established";
     const search = document.querySelector("#capability-search");
     const selectedCount = document.querySelector("#selected-count");
     const emptyState = document.querySelector("#empty-state");
+    const differencesOnly = document.querySelector("#differences-only");
     const usageGuide = document.querySelector("#usage-guide");
     const guideToggle = document.querySelector("#guide-toggle");
     const guideStorageKey = "productbench-guide-dismissed-v1";
@@ -185,17 +215,46 @@ const researchDateLabel = researchDate || "Date not established";
       const query = search.value.trim().toLowerCase();
       let visibleRows = 0;
       rows.forEach((row) => {
-        const visible = selected.has(row.dataset.capabilityRow) && row.dataset.searchText.includes(query);
-        row.hidden = !visible;
-        if (visible) visibleRows += 1;
+        const statuses = [...row.querySelectorAll(".status")].map((status) => status.textContent.trim());
+        const hasDifference = new Set(statuses).size > 1;
+        const matches = selected.has(row.dataset.capabilityRow)
+          && row.dataset.searchText.includes(query)
+          && (!differencesOnly.checked || hasDifference);
+        row.dataset.matches = String(matches);
+        const categoryOpen = row.closest("[data-category-body]")?.dataset.categoryOpen === "true";
+        row.hidden = !matches || !categoryOpen;
+        if (matches) visibleRows += 1;
       });
       categoryBodies.forEach((body) => {
-        body.hidden = !body.querySelector("tr[data-capability-row]:not([hidden])");
+        const matchingRows = [...body.querySelectorAll("tr[data-capability-row]")].filter((row) => row.dataset.matches === "true");
+        body.hidden = matchingRows.length === 0;
+        const toggle = body.querySelector("[data-category-toggle]");
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", body.dataset.categoryOpen === "true" ? "true" : "false");
+          toggle.querySelector(".category-capability-count").textContent = matchingRows.length === body.querySelectorAll("tr[data-capability-row]").length
+            ? matchingRows.length + " capabilities"
+            : matchingRows.length + " matching";
+        }
+        body.querySelectorAll("tr[data-capability-row]").forEach((row) => {
+          row.hidden = row.dataset.matches !== "true" || body.dataset.categoryOpen !== "true";
+        });
       });
       selectedCount.textContent = selected.size;
       emptyState.hidden = visibleRows > 0;
     }
 
+    function setGroupOpen(body, open) {
+      body.dataset.categoryOpen = String(open);
+      updateComparison();
+    }
+
+    categoryBodies.forEach((body) => {
+      const toggle = body.querySelector("[data-category-toggle]");
+      toggle?.addEventListener("click", () => setGroupOpen(body, body.dataset.categoryOpen !== "true"));
+    });
+    document.querySelector("#expand-groups").addEventListener("click", () => categoryBodies.forEach((body) => setGroupOpen(body, true)));
+    document.querySelector("#collapse-groups").addEventListener("click", () => categoryBodies.forEach((body) => setGroupOpen(body, false)));
+    differencesOnly.addEventListener("change", updateComparison);
     checkboxes.forEach((input) => input.addEventListener("change", updateComparison));
     search.addEventListener("input", updateComparison);
     document.querySelector("#select-all").addEventListener("click", () => {
