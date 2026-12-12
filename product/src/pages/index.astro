@@ -105,7 +105,25 @@ const researchDateLabel = researchDate || "Date not established";
           <p class="research-date">Assessment date: <time datetime={researchDate}>{researchDateLabel}</time></p>
         </div>
         <div class="comparison-controls" aria-label="Comparison display controls">
-          <label class="difference-filter"><input type="checkbox" id="differences-only" /> <span>Show differences only</span></label>
+          <div class="matrix-filters">
+            <label class="matrix-filter">Capability level
+              <select id="capability-level-filter">
+                <option value="all">All levels</option>
+                <option value="core">Core</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            <label class="matrix-filter">Any vendor status
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="Full">Full</option>
+                <option value="Partial">Partial</option>
+                <option value="None">None</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </label>
+            <label class="difference-filter"><input type="checkbox" id="differences-only" /> <span>Show differences only</span></label>
+          </div>
           <div class="group-actions">
             <button type="button" class="text-button" id="expand-groups" data-analytics-event="capability_groups_expanded">Expand all groups</button>
             <button type="button" class="text-button" id="collapse-groups" data-analytics-event="capability_groups_collapsed">Collapse all groups</button>
@@ -125,7 +143,7 @@ const researchDateLabel = researchDate || "Date not established";
               ))}
             </tr></thead>
             {categories.map((category, categoryIndex) => (
-              <tbody data-category-body={category.id} data-category-open={categoryIndex === 0 ? "true" : "false"}>
+              <tbody data-category-body={category.id} data-category-level={category.level.startsWith("Core") ? "core" : "advanced"} data-category-open={categoryIndex === 0 ? "true" : "false"}>
                 <tr class="category-row"><th colspan="5" scope="colgroup">
                   <button type="button" class="category-toggle" data-category-toggle={category.id} data-analytics-event="capability_group_toggled" aria-expanded={categoryIndex === 0}>
                     <span class="category-toggle-copy">
@@ -188,6 +206,8 @@ const researchDateLabel = researchDate || "Date not established";
     const selectedCount = document.querySelector("#selected-count");
     const emptyState = document.querySelector("#empty-state");
     const differencesOnly = document.querySelector("#differences-only");
+    const levelFilter = document.querySelector("#capability-level-filter");
+    const statusFilter = document.querySelector("#status-filter");
     const usageGuide = document.querySelector("#usage-guide");
     const guideToggle = document.querySelector("#guide-toggle");
     const guideStorageKey = "productbench-guide-dismissed-v1";
@@ -217,8 +237,11 @@ const researchDateLabel = researchDate || "Date not established";
       rows.forEach((row) => {
         const statuses = [...row.querySelectorAll(".status")].map((status) => status.textContent.trim());
         const hasDifference = new Set(statuses).size > 1;
+        const category = row.closest("[data-category-body]");
         const matches = selected.has(row.dataset.capabilityRow)
           && row.dataset.searchText.includes(query)
+          && (levelFilter.value === "all" || category?.dataset.categoryLevel === levelFilter.value)
+          && (statusFilter.value === "all" || statuses.includes(statusFilter.value))
           && (!differencesOnly.checked || hasDifference);
         row.dataset.matches = String(matches);
         const categoryOpen = row.closest("[data-category-body]")?.dataset.categoryOpen === "true";
@@ -255,6 +278,8 @@ const researchDateLabel = researchDate || "Date not established";
     document.querySelector("#expand-groups").addEventListener("click", () => categoryBodies.forEach((body) => setGroupOpen(body, true)));
     document.querySelector("#collapse-groups").addEventListener("click", () => categoryBodies.forEach((body) => setGroupOpen(body, false)));
     differencesOnly.addEventListener("change", updateComparison);
+    levelFilter.addEventListener("change", updateComparison);
+    statusFilter.addEventListener("change", updateComparison);
     checkboxes.forEach((input) => input.addEventListener("change", updateComparison));
     search.addEventListener("input", updateComparison);
     document.querySelector("#select-all").addEventListener("click", () => {
